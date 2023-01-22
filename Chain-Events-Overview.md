@@ -4,7 +4,13 @@ The chain-events service is split into 3 different servers as follows.
 
 ### ChainSubscriber
 
-This is the source of all blockchain data. This is where the chain-event listeners actually execute. From this server, the listeners subscribe to various blockchains and wait for events. Once an event is captured by a listener its data is processed. This process includes enriching the event with other data, removing unnecessary data, and formatting so that every event adheres to the same [CWEvent](https://github.com/hicommonwealth/commonwealth/blob/master/packages/chain-events/src/interfaces.ts#L98) interface. This server queries the main CW app in order to retrieve the chains it needs to listen too via the [getChainEventServiceData](https://github.com/hicommonwealth/commonwealth/blob/master/packages/commonwealth/server/routes/getChainEventServiceData.ts) route.
+This is the source of all blockchain data. This is where the chain-event listeners actually execute. This server queries the main CW app in order to retrieve the chains it needs to listen too via the [getChainEventServiceData](https://github.com/hicommonwealth/commonwealth/blob/master/packages/commonwealth/server/routes/getChainEventServiceData.ts) route. Once an event is captured by a listener its data is processed. This process includes enriching the event with other data, removing unnecessary data, and formatting so that every event adheres to the same [CWEvent](https://github.com/hicommonwealth/commonwealth/blob/master/packages/chain-events/src/interfaces.ts#L98) interface.
+
+The event cycle is as follows:
+1. An event is emitted on a blockchain that we listen to.
+2. The event is captured by a listener.
+3. The listener that captured the event processes it.
+4. Once processed the event is sent via the [ChainEventsQueue](https://github.com/hicommonwealth/commonwealth/blob/master/packages/common-common/src/rabbitmq/types/index.ts#L74) to the ChainEventsConsumer.
 
 ### ChainEventsConsumer
 
