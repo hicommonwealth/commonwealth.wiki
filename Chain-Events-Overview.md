@@ -3,7 +3,8 @@
 The chain-events service is split into 3 different servers as follows.
 
 ### ChainSubscriber
-
+- Source of all blockchain data
+- Where chain-event listeners (see [Listeners.ts][1]
 This is the source of all blockchain data. This is where the chain-event listeners actually execute. This server queries the main CW app in order to retrieve the chains it needs to listen too via the [getChainEventServiceData](https://github.com/hicommonwealth/commonwealth/blob/master/packages/commonwealth/server/routes/getChainEventServiceData.ts) route. Once an event is captured by a listener its data is processed. This process includes enriching the event with other data, removing unnecessary data, and formatting so that every event adheres to the same [CWEvent](https://github.com/hicommonwealth/commonwealth/blob/master/packages/chain-events/src/interfaces.ts#L98) interface.
 
 The event cycle is as follows:
@@ -14,10 +15,7 @@ The event cycle is as follows:
 
 ### ChainEventsConsumer
 
-Using the orginal name, `ChainEventsConsumer`, this server is responsible for 2 main functions:
-
-1. Consume/process chain-events from the ChainSubscriber (same as the old server)
-    1. This means running eventHandlers for each of the events it receives
+The ChainEventsConsumer consumes messages from the ChainEventsQueue. Each message is 
 
 ### App
 
@@ -41,3 +39,6 @@ In order to authenticate users the ChainEvents service has the same JWT_SECRET w
 - ServiceConsumer.ts
 - enforceDataConsistency.ts
 - getEntitiesWithEvents
+
+
+[1]: https://github.com/hicommonwealth/commonwealth/blob/master/packages/chain-events/src/Listener.ts
