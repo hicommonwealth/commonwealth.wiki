@@ -2,7 +2,7 @@
 
 The chain-events service is split into 3 different servers as follows.
 
-## ChainSubscriber
+## [ChainSubscriber][12]
 - Source of all blockchain data
 - Where chain-event listeners (see [Listeners.ts][1]) actually execute
 
@@ -12,7 +12,7 @@ The chain-events service is split into 3 different servers as follows.
 3. Listeners receive and process events. This process includes enriching the event with other data, removing unnecessary data, and formatting so that every event adheres to the same [CWEvent][2] interface.
 4. Once an event is processed it is sent via the [ChainEventsQueue][3] to the ChainEventsConsumer.
 
-## ChainEventsConsumer
+## [ChainEventsConsumer][13]
 - All database operations relevant to chain-events occur on this server
 
 #### Execution flow:
@@ -21,7 +21,7 @@ The chain-events service is split into 3 different servers as follows.
     - For events that are related to on-chain proposals, a [ChainEntity][6] is created or updated. Every new ChainEntity is published to the [ChainEntityCUDMainQueue][7] by the [Entity Archiver][8]
 3. Events are published to the [ChainEventNotificationsCUDMainQueue][9] by the [Notification handler][10].
 
-## App
+## [App][14]
 
 A simple express server that currently hosts 2 routes:
 
@@ -55,3 +55,6 @@ Given a chain this script searches every existing block for chain-events (thus c
 [9]: https://github.com/hicommonwealth/commonwealth/blob/master/packages/common-common/src/rabbitmq/types/index.ts#L76
 [10]: https://github.com/hicommonwealth/commonwealth/blob/master/packages/chain-events/services/ChainEventsConsumer/ChainEventHandlers/notification.ts#L62
 [11]: https://github.com/hicommonwealth/commonwealth/blob/master/packages/chain-events/scripts/migrateChainEntities.ts
+[12]: https://github.com/hicommonwealth/commonwealth/tree/master/packages/chain-events/services/ChainSubscriber
+[13]: https://github.com/hicommonwealth/commonwealth/tree/master/packages/chain-events/services/ChainEventsConsumer
+[14]: https://github.com/hicommonwealth/commonwealth/tree/master/packages/chain-events/services/app
