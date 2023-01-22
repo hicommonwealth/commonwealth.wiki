@@ -31,4 +31,4 @@ To link a new or existing chain-events service to a new commonwealth service fol
 [1]: https://us5.datadoghq.com/dashboard/yjx-n4h-z6a/chain-events?
 [2]:
 [3]: https://github.com/hicommonwealth/commonwealth/wiki/Chain-Events%20Overview#migrating-eventsentities
-[4]:
+[4]: https://github.com/hicommonwealth/commonwealth/wiki/Chain-Events-Overview#enforcing-chain-event-data-consistency
