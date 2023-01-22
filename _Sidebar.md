@@ -1,2 +1,2 @@
 **Chain-Events**<br>
-  * [Overview](overview)
+  - [Overview](overview)
