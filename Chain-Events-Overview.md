@@ -1,4 +1,4 @@
-## Servers
+# Servers
 
 The chain-events service is split into 3 different servers as follows.
 
