@@ -4,7 +4,7 @@ The chain-events service is split into 3 different servers as follows.
 
 ### ChainSubscriber
 
-This is the source of all blockchain data. This is where the chain-event listeners actually execute. From this server, the listeners subscribe to various blockchains and wait for events. Once an event is captured by a listener its data is processed. This process includes enriching the event with other data, removing unnecessary data, and formatting so that every event adheres to the same [CWEvent](packages/chain-events/src/interfaces.ts#L98) interface. This server queries the main CW app in order to retrieve the chains it needs to listen too.
+This is the source of all blockchain data. This is where the chain-event listeners actually execute. From this server, the listeners subscribe to various blockchains and wait for events. Once an event is captured by a listener its data is processed. This process includes enriching the event with other data, removing unnecessary data, and formatting so that every event adheres to the same [CWEvent](https://github.com/hicommonwealth/commonwealth/blob/master/packages/chain-events/src/interfaces.ts#L98) interface. This server queries the main CW app in order to retrieve the chains it needs to listen too.
 
 ### ChainEventsConsumer
 
