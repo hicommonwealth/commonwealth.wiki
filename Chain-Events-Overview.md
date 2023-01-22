@@ -31,7 +31,7 @@ A simple express server that currently hosts 2 routes:
 In order to authenticate users the ChainEvents service has the same JWT_SECRET which allows it to decode JWTs created by the main service.
 
 # Important Scripts
-## Migrating Events/Entities
+## [Migrating Events/Entities][11]
 Given a chain this script searches every existing block for chain-events (thus chain-entities) and adds any new/missing events to the database. This script is often used to onboard new communities that have on-chain contracts and want their proposals embedded on commonwealth.im. It is also used in the case of extended chain-events subscriber downtime in which case events may have been missed.
 
 ### Running the Script
@@ -54,3 +54,4 @@ Given a chain this script searches every existing block for chain-events (thus c
 [8]: https://github.com/hicommonwealth/commonwealth/blob/master/packages/chain-events/services/ChainEventsConsumer/ChainEventHandlers/entityArchival.ts#L96
 [9]: https://github.com/hicommonwealth/commonwealth/blob/master/packages/common-common/src/rabbitmq/types/index.ts#L76
 [10]: https://github.com/hicommonwealth/commonwealth/blob/master/packages/chain-events/services/ChainEventsConsumer/ChainEventHandlers/notification.ts#L62
+[11]: https://github.com/hicommonwealth/commonwealth/blob/master/packages/chain-events/scripts/migrateChainEntities.ts
