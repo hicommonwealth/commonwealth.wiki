@@ -42,7 +42,8 @@ Given a chain this script searches every existing block for chain-events (thus c
 1. Run Heroku Bash with `heroku run bash --a [app-name]`.
 2. In the bash terminal that opens follow the same two steps as above.
 
-## 
+## [Enforcing Chain-Event Data Consistency][15]
+
 
 [1]: https://github.com/hicommonwealth/commonwealth/blob/master/packages/chain-events/src/Listener.ts
 [2]: https://github.com/hicommonwealth/commonwealth/blob/master/packages/chain-events/src/interfaces.ts#L98
@@ -58,3 +59,4 @@ Given a chain this script searches every existing block for chain-events (thus c
 [12]: https://github.com/hicommonwealth/commonwealth/tree/master/packages/chain-events/services/ChainSubscriber
 [13]: https://github.com/hicommonwealth/commonwealth/tree/master/packages/chain-events/services/ChainEventsConsumer
 [14]: https://github.com/hicommonwealth/commonwealth/tree/master/packages/chain-events/services/app
+[15]: https://github.com/hicommonwealth/commonwealth/blob/master/packages/commonwealth/server/scripts/enforceDataConsistency.ts
