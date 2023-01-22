@@ -4,7 +4,7 @@
     - [Environment Variables](Chain-Events%20Environment%20Variables)
     - [DevOps](Chain-Events%20Service%20DevOps)
     - [FAQ](Chain-Events%20Service%20FAQ)
-    - [Common Errors](Chain-Events%20Service%20Common%Errors)
+    - [Common Errors](Chain-Events%20Service%20Common%20Errors)
 
 **RabbitMQ**
   - [DevOps](RabbitMQ%20DevOps)
