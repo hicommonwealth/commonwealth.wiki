@@ -2,42 +2,55 @@
 
 The chain-events service is split into 3 different servers as follows.
 
-### ChainSubscriber
+## ChainSubscriber
 - Source of all blockchain data
 - Where chain-event listeners (see [Listeners.ts][1]) actually execute
 
-Execution flow:
+#### Execution flow:
 1. The server queries the CW App API to retrieve the protocols (and their chain) it should be monitoring for events.
 2. A listener is started for every retrieved protocol. This means WebSocket connections are opened to all the different blockchains and event listening begins.
-3. Listeners receive and process events. This process includes enriching the event with other data, removing unnecessary data, and formatting so that every event adheres to the same [CWEvent](https://github.com/hicommonwealth/commonwealth/blob/master/packages/chain-events/src/interfaces.ts#L98) interface.
-4. Once an event is processed it is sent via the [ChainEventsQueue](https://github.com/hicommonwealth/commonwealth/blob/master/packages/common-common/src/rabbitmq/types/index.ts#L74) to the ChainEventsConsumer.
+3. Listeners receive and process events. This process includes enriching the event with other data, removing unnecessary data, and formatting so that every event adheres to the same [CWEvent][2] interface.
+4. Once an event is processed it is sent via the [ChainEventsQueue][3] to the ChainEventsConsumer.
 
-### ChainEventsConsumer
+## ChainEventsConsumer
+- All database operations relevant to chain-events occur on this server
 
-The ChainEventsConsumer consumes messages from the ChainEventsQueue (linked above). Each message is 
+#### Execution flow:
+1. Consumes messages from the ChainEventsQueue (linked above).
+2. Each event is saved to the database in the [ChainEvents table][4] by the [Storage handler][5]
+    - For events that are related to on-chain proposals, a [ChainEntity][6] is created or updated. Every new ChainEntity is published to the [ChainEntityCUDMainQueue][7] by the [Entity Archiver][8]
+3. Events are published to the [ChainEventNotificationsCUDMainQueue][9] by the [Notification handler][10].
 
-### App
+## App
 
 A simple express server that currently hosts 2 routes:
 
 - entities: formerly `bulkEntities`, this route fetches entities to be merged with ChainEntityMeta on the client
 - events: formerly, `viewChainActivity` retrieves all chain-events for a specific chain
 
-In order to authenticate users the ChainEvents service has the same JWT_SECRET which allows it to decode JWT created by the main service.
+In order to authenticate users the ChainEvents service has the same JWT_SECRET which allows it to decode JWTs created by the main service.
 
-## Directory structure/code displacement
+# Important Scripts
+## Migrating Events/Entities
+Given a chain this script searches every existing block for chain-events (thus chain-entities) and adds any new/missing events to the database. This script is often used to onboard new communities that have on-chain contracts and want their proposals embedded on commonwealth.im. It is also used in the case of extended chain-events subscriber downtime in which case events may have been missed.
 
-- ALL RabbitMQ source code moved to `common-common/src/rabbitmq`
-    - includes types, RabbitMQController, RabbitMQConfig, RabbitMQ relevant scripts/helpers, and helpful docs in the [README.md](http://readme.md/)
-- RedisCache moved to `common-common/src/`
-- Several eventHanders used in the original ChainEventsConsumer script have been moved to the new ChainEvents service ChainEventsConsumer.
-- More details soon 😛
+### Running the Script
+#### Locally
+1. Navigate to the chain-events package.
+2. Run `CHAIN_ID=[some_chain_id] yarn migrate-events` to migrate events for a specific chain or `yarn migrate-events` to migrate events for all chains we have listeners for.
+#### Heroku
+1. Run Heroku Bash with `heroku run bash --a [app-name]`.
+2. In the bash terminal that opens follow the same two steps as above.
 
-## New Classes/Scripts (more details soon 😛)
-
-- ServiceConsumer.ts
-- enforceDataConsistency.ts
-- getEntitiesWithEvents
-
+## 
 
 [1]: https://github.com/hicommonwealth/commonwealth/blob/master/packages/chain-events/src/Listener.ts
+[2]: https://github.com/hicommonwealth/commonwealth/blob/master/packages/chain-events/src/interfaces.ts#L98
+[3]: https://github.com/hicommonwealth/commonwealth/blob/master/packages/common-common/src/rabbitmq/types/index.ts#L74
+[4]: https://github.com/hicommonwealth/commonwealth/blob/master/packages/chain-events/services/database/models/chain_event.ts
+[5]: https://github.com/hicommonwealth/commonwealth/blob/master/packages/chain-events/services/ChainEventsConsumer/ChainEventHandlers/storage.ts#L139
+[6]: https://github.com/hicommonwealth/commonwealth/blob/master/packages/chain-events/services/database/models/chain_entity.ts
+[7]: https://github.com/hicommonwealth/commonwealth/blob/master/packages/common-common/src/rabbitmq/types/index.ts#L75
+[8]: https://github.com/hicommonwealth/commonwealth/blob/master/packages/chain-events/services/ChainEventsConsumer/ChainEventHandlers/entityArchival.ts#L96
+[9]: https://github.com/hicommonwealth/commonwealth/blob/master/packages/common-common/src/rabbitmq/types/index.ts#L76
+[10]: https://github.com/hicommonwealth/commonwealth/blob/master/packages/chain-events/services/ChainEventsConsumer/ChainEventHandlers/notification.ts#L62
