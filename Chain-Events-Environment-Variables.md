@@ -18,7 +18,7 @@ These environment variables may be set locally but they will have unknown side-e
   - The Rollbar token for the appropriate environment/app.
 - **CHAIN_SUBSCRIBER_INDEX** <a name="CHAIN_SUBSCRIBER_INDEX"></a>
   - Required in production
-  - This value indicates the index of the ChainSubscriber dyno. The index of a ChainSubscriber determines which chains it will listen to. See the [`getChainEventServiceData.ts` query][1] for more info.
+  - This value indicates the index of the ChainSubscriber dyno. The index of a ChainSubscriber determines which chains it will listen to. See the `getChainEventServiceData.ts` [query][1] for more info.
 - **NUM_CHAIN_SUBSCRIBERS**
   - Required in production
   - 
