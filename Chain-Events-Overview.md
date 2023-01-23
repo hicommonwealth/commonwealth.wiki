@@ -8,6 +8,7 @@ The chain-events service is split into 3 different servers as follows.
 ## [ChainSubscriber][12]
 - Source of all blockchain data
 - Where chain-event listeners (see [Listeners.ts][1]) actually execute
+- Can be executed with `yarn start-subscriber`
 
 #### Execution flow:
 1. The server periodically queries the CW App API to retrieve the protocols (and their chain) it should be monitoring for events. See the [`REPEAT_TIME` env var][16] for info on how to control how often the query executes (currently set to every 10 minutes)
@@ -17,6 +18,7 @@ The chain-events service is split into 3 different servers as follows.
 
 ## [ChainEventsConsumer][13]
 - All database operations relevant to chain-events occur on this server
+- Can be executed with `yarn start-consumer`
 
 #### Execution flow:
 1. Consumes messages from the ChainEventsQueue (linked above).
@@ -25,6 +27,7 @@ The chain-events service is split into 3 different servers as follows.
 3. Events are published to the [ChainEventNotificationsCUDMainQueue][9] by the [Notification handler][10].
 
 ## [App][14]
+- Can be executed with `yarn start-app`
 
 A simple express server that currently hosts 2 routes:
 
