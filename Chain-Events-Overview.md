@@ -3,7 +3,7 @@ Please direct unanswered questions about the Chain-Event Services to Timothee or
 # Servers
 
 The chain-events service is split into 3 different servers as follows.
-[Diagram Comming Soon]
+[Diagram coming Soon]
 
 ## [ChainSubscriber][12]
 - Source of all blockchain data
