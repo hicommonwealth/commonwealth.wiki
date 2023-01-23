@@ -19,7 +19,7 @@ These environment variables may be set locally but they will have unknown side-e
 - **ROLLBAR_SERVER_TOKEN**
   - Required in production
   - The Rollbar token for the appropriate environment/app.
-- **CHAIN_SUBSCRIBER_INDEX**
+- **CHAIN_SUBSCRIBER_INDEX** {: #CHAIN_SUBSCRIBER_INDEX}
   - Required in production
   - This value indicates the index 
 
