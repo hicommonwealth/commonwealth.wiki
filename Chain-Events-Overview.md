@@ -45,6 +45,7 @@ Given a chain this script searches every existing block for chain-events (thus c
 2. In the bash terminal that opens follow the same two steps as above.
 
 ## [Enforcing Chain-Event Data Consistency][15]
+## Vultr Scripts
 
 
 [1]: https://github.com/hicommonwealth/commonwealth/blob/master/packages/chain-events/src/Listener.ts
