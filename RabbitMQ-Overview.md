@@ -15,13 +15,13 @@ A proper data flow between the services requires 3 essential parts:
 
 1. A message producer.
     1. The producers use the `publish` or `safePublish` RabbitMQController methods to push messages to a queue.
-    2. See the [rabbitmq/README.md](5) specified above for examples of producers
+    2. See the RabbitMQ [README](5) for examples of producers
 2. A queue.
-    1. A queue linked to an exchange. See [rabbitmq/README.md](5) for a description of the queues
+    1. A queue linked to an exchange. See the RabbitMQ [README](5) for a description of the queues
 3. A message consumer.
     1. The consumers subscribe to a queue or in our case a Rascal Subscription using the `startSubscription` RabbitMQController method.
     2. ALL of the consumer functions can be found in MessageProcessor directories.
-    3. Again, see the [rabbitmq/README.md](5) specified above for examples of consumers
+    3. See the RabbitMQ [README](5) for examples of consumers
 
 To ensure consistent data sharing over queues, every message that is sent to a queue is typed. This type is checked on the receiving end. If a message with an unknown type is sent to a queue, the receiver/processor will send the message to a deadLetterQueue.
 
