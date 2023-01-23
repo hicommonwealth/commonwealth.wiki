@@ -1,3 +1,5 @@
+Please direct unanswered questions about the Chain-Event Services to Timothee or Jake.
+
 # Servers
 
 The chain-events service is split into 3 different servers as follows.
