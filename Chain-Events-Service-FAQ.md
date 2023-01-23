@@ -8,6 +8,7 @@
 
 ## Some proposals are missing from the client. How do I fix this?
 1. Run the [event migration][1] on the database instance pointed to by your `ENTITIES_URL`. For example, if your `ENTITIES_URL` is set to `https://chain-events-staging.herokuapp.com/api` that means you should the migration on a one-off dyno inside the `chain-events-staging` app e.g. `heroku run bash -a chain-events-staging`
+2. If (1) did not resolve your issue message Timothee or Jake as this may indicate a chain-events bug.
 
 
 [1]: https://github.com/hicommonwealth/commonwealth/wiki/Chain-Events%20Overview#migrating-eventsentities
