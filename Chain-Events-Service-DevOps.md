@@ -1,4 +1,4 @@
-# Monitoring Production
+# Monitoring
 ### Production
 - To monitor the state of chain-event listeners, events received, and server metrics visit the [Chain-Events Datadog dashboard][1].
 - To view logs check the [Datadog logstream][5]
