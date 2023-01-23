@@ -1,3 +1,4 @@
+[WIP]
 More RabbitMQ info can be found in the README located at [`common-common/src/rabbitmq/README.md`][2]
 
 # Important Definitions
