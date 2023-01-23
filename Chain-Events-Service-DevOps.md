@@ -7,10 +7,14 @@
 - View Heroku logs
 
 # Scaling
-### Number of Dynos
-1. Update the `NUM_CHAIN_SUBSCRIBERS` env var to the number of wanted dynos.
-2. Scale the number of dynos as normal.
-### Dyno Size
+## Number of Dynos
+### App or ChainEventsConsumer
+Scale like normal using Heroku sliders.
+### ChainSubscriber
+1. Update the `NUM_CHAIN_SUBSCRIBERS` env var to the number of desired dynos.
+2. Add the number of desired dynos to the Procfile. Ensure that `CHAIN_SUBSCRIBER_INDEX` is set for every dyno (see [here][7]).
+
+## Dyno Size
 Scaling the dyno size requires no secondary actions. That is all you need to do is change the dyno size on Heroku. Note that the Node memory option [max-old-space-size][6] which controls the size of the available Node heap is set automatically relative to the size of the dyno. This is thanks to the get-memory-size-limit.sh script which retrieves the dynos maximum available RAM and adjusts the memory limit accordingly.
 
 #### Note on the memory script
@@ -57,3 +61,4 @@ To link a new or existing chain-events service to a new commonwealth service fol
 [4]: https://github.com/hicommonwealth/commonwealth/wiki/Chain-Events-Overview#enforcing-chain-event-data-consistency
 [5]: https://us5.datadoghq.com/logs?query=-service%3A%28cmn_staging%20OR%20cmn_prod%20OR%20commonbot-ui%20OR%20commonbot%20OR%20commonbot-ui-staging%29&cols=host%2Cservice&index=%2A&messageDisplay=inline&stream_sort=time%2Cdesc&viz=stream&from_ts=1674383847840&to_ts=1674384747840&live=true
 [6]: https://nodejs.org/api/cli.html#--max-old-space-sizesize-in-megabytes
+[7]: https://github.com/hicommonwealth/commonwealth/wiki/Chain-Events-Environment-Variables#heroku
