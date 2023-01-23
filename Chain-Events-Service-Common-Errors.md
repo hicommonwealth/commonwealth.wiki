@@ -12,7 +12,7 @@ ClientRequest.<anonymous>()@/home/timolegros/Projects/commonwealth/packages/chai
   processTicksAndRejections()@internal/process/task_queues.js:82:21
 2023-01-23 06:39:42,927 INFO [chainSubscriber.ts] No cached chains. Retrying in 1 minute(s)
 ```
-This error indicates the Commonwealth App API/Server cannot be reached.
+This error indicates the Commonwealth App API/Server cannot be reached. If you are running chain-events locally and just need to quickly test chain-events with a specific chain consider using the `CHAIN` env var like this: `CHAIN=edgeware yarn start-all`. This will bypass the HTTP request and thus avoid any issues with the CW API.
 1. Check that you have the correct [`CW_SERVER_URL`][1] set.
 2. Check that the CW API at the logged URL is active + working.
 3. Check CW API logs for any errors.
