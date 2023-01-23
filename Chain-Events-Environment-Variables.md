@@ -3,7 +3,7 @@ The environment variables listed here (including the VULTR Env var) should be se
 
 - **PGPASSWORD**
   - Optional
-  - The password of the chain-events database. Should be set to 'edgeware'
+  - The password of the chain-events database. Should be set to 'edgeware'. Having this set avoids having to manually input the database password when executing database commands such as `yarn reset-db` or `yarn load-db`.
 ### Vultr Env
 For more information on how to use or get these environment variables see [here][2].
 These environment variables are all optional if you are not using a Vultr instance of Redis or RabbitMQ.
