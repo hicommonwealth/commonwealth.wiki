@@ -7,7 +7,7 @@ The chain-events service is split into 3 different servers as follows.
 - Where chain-event listeners (see [Listeners.ts][1]) actually execute
 
 #### Execution flow:
-1. The server queries the CW App API to retrieve the protocols (and their chain) it should be monitoring for events.
+1. The server periodically queries the CW App API to retrieve the protocols (and their chain) it should be monitoring for events. See [here] for info on how to control how often the query executes (currently set to every 10 minutes)
 2. A listener is started for every retrieved protocol. This means WebSocket connections are opened to all the different blockchains and event listening begins.
 3. Listeners receive and process events. This process includes enriching the event with other data, removing unnecessary data, and formatting so that every event adheres to the same [CWEvent][2] interface.
 4. Once an event is processed it is sent via the [ChainEventsQueue][3] to the ChainEventsConsumer.
@@ -60,3 +60,4 @@ Given a chain this script searches every existing block for chain-events (thus c
 [13]: https://github.com/hicommonwealth/commonwealth/tree/master/packages/chain-events/services/ChainEventsConsumer
 [14]: https://github.com/hicommonwealth/commonwealth/tree/master/packages/chain-events/services/app
 [15]: https://github.com/hicommonwealth/commonwealth/blob/master/packages/commonwealth/server/scripts/enforceDataConsistency.ts
+[16]: 
