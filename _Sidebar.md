@@ -7,6 +7,7 @@
     - [Common Errors](Chain-Events%20Service%20Common%20Errors)
 
 **RabbitMQ**
+  - [Overview](RabbitMQ%20Overview)
   - [DevOps](RabbitMQ%20DevOps)
   - [Management Panel](RabbitMQ%20Management%20Panel)
   - [Preventing Data Loss](RabbitMQ%20Preventing%20Data%20Loss)
