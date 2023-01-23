@@ -2,7 +2,7 @@
 - Check that chains are actually being listened to by check the `active listeners` log.
 - If the above is correct it may be that the chains you are listening to are not currently producing events. Protocols such as Aave or tokens such as USDC (usd-coin) emit lots of events while Substrate chains may emit less.
 
-## I don't see proposals on the client. How do I debug?
+## I don't see any proposals on the client. How do I debug?
 1. Check the `/entities` route with browser dev tools. Did it return the entities you expect? If not, check your `ENTITIES_URL` env var (link coming soon). If the `ENTITIES_URL` env var is correct then you may need migrate the existing entities into the chain-events database. See the [`migrateEvents` docs][1] for instructions on migrating the missing events. Make sure that the database you are migrating matches the app that the `ENTITIES_URL` points to.
 2. Check the `/getEntityMeta` route with browser dev tools. Did it return the entities you expected? If not, you may not have migrated the most updated EntityMeta into your database. See [here][1] for instructions on how to migrate the missing EntityMeta into your local database. Note this will have no effect if (1) is not completed first.
 
