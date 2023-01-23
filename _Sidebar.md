@@ -9,3 +9,4 @@
 **RabbitMQ**
   - [DevOps](RabbitMQ%20DevOps)
   - [Management Panel](RabbitMQ%20Management%20Panel)
+  - [Preventing Data Loss](RabbitMQ%20Preventing%20Data%20Loss)
