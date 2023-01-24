@@ -1,20 +1,20 @@
 **Engineering Praxis**
   - [Agile Development](agile-development)
-  - [DevOps](RabbitMQ)
+  - [Code Requirements](code-requirements)
   - [Management Panel](RabbitMQManagementPanel)
-  - [Preventing Data Loss](RabbitMQPreventing%20DataLoss)
+  - [Preventing Data Loss](RabbitMQPreventingDataLoss)
   - [FAQ](RabbitMQFAQ)
 
 **Chain Events**
     - [Overview](Chain-Events-Overview)
     - [Environment Variables](Chain-Events-Environment-Variables)
-    - [DevOps](Chain-Events-Service)
+    - [Chain Events](Chain-Events-Service)
     - [FAQ](Chain-Events-Service-FAQ)
     - [Common Errors](Chain-Events-Service-Common-Errors)
 
 **RabbitMQ**
   - [Overview](RabbitMQ-Overview)
-  - [DevOps](RabbitMQ)
+  - [RabbitMQ](RabbitMQ)
   - [Management Panel](RabbitMQManagementPanel)
   - [Preventing Data Loss](RabbitMQPreventing%20DataLoss)
   - [FAQ](RabbitMQFAQ)
