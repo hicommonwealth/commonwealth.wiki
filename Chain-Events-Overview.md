@@ -49,7 +49,9 @@ Given a chain this script searches every existing block for chain-events (thus c
 2. In the bash terminal that opens follow the same two steps as above.
 
 ## [Enforcing Chain-Event Data Consistency][15]
-This script pulls entities from the given chain-events database and populates the `ChainEntityMeta` table in the CW database. Thus this script should be run from `packages/commonwealth` (if running locally) or from the staging/production environment/app e.g. `heroku run bash -a commonwealth-staging`.
+This script pulls entities from the given chain-events database and populates the `ChainEntityMeta` table in the CW database. Thus this script should be run from `packages/commonwealth` (if running locally) or from the staging/production environment/app e.g. `heroku run bash -a commonwealth-staging`. So when might we use this?
+- When a new chain is added to the database and we want to retrieve historical proposals/entities.
+- When switching between chain-event services as sources of entities. For example, suppose I have been running chain-events locally but now I want to use `chain-events-staging` to retrieve proposals. I would need to update my `ENTITIES_URL` and follow the instructions below to retrieve the new entities and copy them into my local CW database.
 #### Locally
 If you want to copy chain-entities from your local chain-events database use `yarn sync-entities-local`. If you want to copy chain-entities from a Heroku app use `yarn sync-entities [app-name]`
 #### Heroku
