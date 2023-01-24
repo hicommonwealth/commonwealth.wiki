@@ -1,8 +1,15 @@
+**Engineering-Praxis**
+- [Ways of Working]
+- [Agile Development]
+- [Code Requirements] 
+
+**Current-Roadmap**
+- [Milestones (Epics)](Milestones)
+
 **Chain-Events**
-  * Services
     - [Overview](Chain-Events%20Overview)
     - [Environment Variables](Chain-Events%20Environment%20Variables)
-    - [DevOps](Chain-Events%20Service%20DevOps)
+    - [DevOps](Chain-Events%20Service)
     - [FAQ](Chain-Events%20Service%20FAQ)
     - [Common Errors](Chain-Events%20Service%20Common%20Errors)
 
