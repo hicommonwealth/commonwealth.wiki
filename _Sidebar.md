@@ -3,6 +3,10 @@
   - [Code Requirements](code-requirements)
   - [Ways of Working](ways-of-working)
 
+
+**Chain Events**
+    - [Overview](Chain-Events-Overview)
+
 **Chain Events**
     - [Overview](Chain-Events-Overview)
     - [Environment Variables](Chain-Events-Environment-Variables)
