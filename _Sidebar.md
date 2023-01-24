@@ -1,11 +1,3 @@
-**Engineering Praxis**
-  - [Agile Development](agile-development)
-  - [Code Requirements](code-requirements)
-  - [Ways of Working](ways-of-working)
-
-
-**Current Roadmap**
-    - [Milestones](milestones)
 
 **Chain Events**
     - [Overview](Chain-Events-Overview)
