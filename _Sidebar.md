@@ -1,9 +1,7 @@
 **Engineering Praxis**
   - [Agile Development](agile-development)
   - [Code Requirements](code-requirements)
-  - [Management Panel](RabbitMQManagementPanel)
-  - [Preventing Data Loss](RabbitMQPreventingDataLoss)
-  - [FAQ](RabbitMQFAQ)
+  - [Ways of Working](ways-of-working)
 
 **Chain Events**
     - [Overview](Chain-Events-Overview)
