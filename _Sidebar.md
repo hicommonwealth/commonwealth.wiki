@@ -5,7 +5,7 @@
 
 
 **Current Roadmap**
-    - [Milestones](milestones)
+- [Milestones](milestones)
 
 
 **Chain Events**
