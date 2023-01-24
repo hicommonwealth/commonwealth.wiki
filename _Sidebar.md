@@ -1,10 +1,3 @@
-**Engineering-Praxis**
-    - [Ways of Working](ways-of-working)
-    - [Agile Development](agile-development)
-    - [Code Requirements](code-requirements)
-
-**Current-Roadmap**
-    - [Milestones (Epics)](milestones)
 
 **Chain-Events**
     - [Overview](Chain-Events-Overview)
