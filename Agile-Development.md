@@ -4,7 +4,7 @@
 * Slack nag bot runs every day asking for your update in Slack, don't fall for it. 
 * Daily standups have not been ruled out, but 2 days/week currently serving its purpose. 
 
-## # How to use / **How we use** Github
+## How to use / **How we use** Github
 
 _- Most teams use **Linear scales…** But, those who use Fibonacci scales tend to have better analytics_
 
