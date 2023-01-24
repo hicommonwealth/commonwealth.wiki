@@ -49,6 +49,13 @@ Given a chain this script searches every existing block for chain-events (thus c
 2. In the bash terminal that opens follow the same two steps as above.
 
 ## [Enforcing Chain-Event Data Consistency][15]
+This script pulls entities from the given chain-events database and populates the `ChainEntityMeta` table in the CW database. Thus this script should be run from `packages/commonwealth` (if running locally) or from the staging/production environment/app e.g. `heroku run bash -a commonwealth-staging`.
+#### Locally
+If you want to copy chain-entities from your local chain-events database use `yarn sync-entities-local`. If you want to copy chain-entities from a Heroku app use `yarn sync-entities [app-name]`
+#### Heroku
+1. Run Heroku Bash with `heroku run bash -a [app-name]`.
+2. `yarn sync-entities [app-name]`
+
 ## Vultr Scripts
 
 
