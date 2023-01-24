@@ -1,5 +1,5 @@
 **Engineering Praxis**
-  - [Overview](RabbitMQ-Overview)
+  - [Agile Development](agile-development)
   - [DevOps](RabbitMQ)
   - [Management Panel](RabbitMQManagementPanel)
   - [Preventing Data Loss](RabbitMQPreventing%20DataLoss)
