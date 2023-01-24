@@ -45,7 +45,7 @@ Given a chain this script searches every existing block for chain-events (thus c
 1. Navigate to the chain-events package.
 2. Run `CHAIN_ID=[some_chain_id] yarn migrate-events` to migrate events for a specific chain or `yarn migrate-events` to migrate events for all chains we have listeners for.
 #### Heroku
-1. Run Heroku Bash with `heroku run bash --a [app-name]`.
+1. Run Heroku Bash with `heroku run bash -a [app-name]`.
 2. In the bash terminal that opens follow the same two steps as above.
 
 ## [Enforcing Chain-Event Data Consistency][15]
