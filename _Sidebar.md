@@ -1,10 +1,9 @@
 **Engineering Praxis**
-    - [Ways of Working](ways-of-working)
-    - [Agile Development](agile-development)
-    - [Code Requirements](code-requirements)
-
-**Current Roadmap**
-- milestones
+  - [Overview](RabbitMQ-Overview)
+  - [DevOps](RabbitMQ)
+  - [Management Panel](RabbitMQManagementPanel)
+  - [Preventing Data Loss](RabbitMQPreventing%20DataLoss)
+  - [FAQ](RabbitMQFAQ)
 
 **Chain Events**
     - [Overview](Chain-Events-Overview)
