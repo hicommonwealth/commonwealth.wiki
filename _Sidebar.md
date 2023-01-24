@@ -4,16 +4,16 @@
   - [Ways of Working](ways-of-working)
 
 
+**Current Roadmap**
+    - [Milestones](milestones)
+
+
 **Chain Events**
     - [Overview](Chain-Events-Overview)
     - [Environment Variables](Chain-Events-Environment-Variables)
     - [Chain Events](Chain-Events-Service)
     - [FAQ](Chain-Events-Service-FAQ)
     - [Common Errors](Chain-Events-Service-Common-Errors)
-
-**Current Roadmap**
-    - [Milestones](milestones)
-
 
 
 **RabbitMQ**
