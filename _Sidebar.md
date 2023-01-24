@@ -6,6 +6,7 @@
 
 **Current Roadmap**
 - [Milestones](milestones)
+- [Front End Kaizen](front-end)
 
 
 **Chain Events**
