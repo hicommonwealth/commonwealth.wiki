@@ -22,5 +22,5 @@
   - [Overview](RabbitMQ-Overview)
   - [RabbitMQ](RabbitMQ)
   - [Management Panel](RabbitMQManagementPanel)
-  - [Preventing Data Loss](RabbitMQPreventing%20DataLoss)
+  - [Preventing Data Loss](RabbitMQ-Preventing-Data-Loss)
   - [FAQ](RabbitMQFAQ)
