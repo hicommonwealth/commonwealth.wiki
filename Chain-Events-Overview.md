@@ -40,6 +40,10 @@ In order to authenticate users the ChainEvents service has the same JWT_SECRET w
 ## [Migrating Events/Entities][11]
 Given a chain this script searches every existing block for chain-events (thus chain-entities) and adds any new/missing events to the database. This script is often used to onboard new communities that have on-chain contracts and want their proposals embedded on commonwealth.im. It is also used in the case of extended chain-events subscriber downtime in which case events may have been missed.
 
+### Requirements
+- Running RabbitMQ instance. If running the script locally you can use `yarn start-rmq` from root to start a local RabbitMQ instance with Docker (requires Docker to be installed).
+- Running CW app. You can run the app with `yarn start` from `packages/commonwealth`
+
 ### Running the Script
 #### Locally
 1. Navigate to the chain-events package.
