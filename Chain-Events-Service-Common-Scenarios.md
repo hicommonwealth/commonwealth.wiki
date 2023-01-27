@@ -7,7 +7,7 @@ Unless otherwise specified, commands should be run from `packages/chain-events`.
 5. If you used a database dump instead of migrating run `yarn sync-entities-local` as described [here][1].
 6. To run all of the chain-event servers use `yarn start-all`. This will run the consumer and subscribers which may be more than what you need. If all you need is the api simply run `yarn start-app`.
 
-## Connecting to a remote Chain-Events instance
+## Using a remote Chain-Events instance
 With this method, front-end events and proposals will load correctly but you will not receive real-time chain-event updates. This is the same as running ONLY `yarn start-app` to start the chain-events API locally.
 1. Set the `ENTITIES_URL` to the chain-events app you want to use e.g. `https://chain-events-staging.herokuapp.com/api`
 2. Now you need to sync the chain-events app database with your local database. See [here][4] for instructions on how to do that.
