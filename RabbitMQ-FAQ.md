@@ -3,7 +3,7 @@ The answer depends on which RabbitMQ instance is being used:
   - Locally install RabbitMQ
     - http://localhost:15672/
   - Local Docker RabbitMQ
-    - http://localhost:15672/
+    - http://127.0.0.1:15672/
   - Remote Vultr RabbitMQ
     - Combine the `VULTR_IP` env var with the `VULTR_RABBITMQ_MANAGEMENT_CONTAINER_PORT` env var e.g. http://45.32.87.222:40837/
   - Staging/Production-env CLOUDAMQP Plugin
