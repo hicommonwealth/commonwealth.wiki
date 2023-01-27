@@ -17,4 +17,13 @@ This error indicates the Commonwealth App API/Server cannot be reached. If you a
 2. Check that the CW API at the logged URL is active + working.
 3. Check CW API logs for any errors.
 
+## Could not detect network
+```
+2023-01-27 09:14:15,661 ERROR [subscribeFunc.ts::aave] Aave 0x7E9B1672616FF6D6629Ef2879419aaE79A9018D2 at wss://eth-mainnet.alchemyapi.io/v2/BCNLWCaGqaXwCDHlZymPy3HpjXSxK7j_ failure: could not detect network (event="noNetwork", code=NETWORK_ERROR, version=providers/5.4.3)
+```
+This error usually occurs if you are using the production Alchemy API URLs from your local environment. To fix this you can either set `ETH_ALCHEMY_API_KEY` in `packages/commonwealth/.env` and run `yarn load-db` (the script will automatically update the Alchemy URLs) or you can run the query directly (replace `ETH_ALCHEMY_API_KEY` with the appropriate API key for local dev):
+```SQL
+UPDATE "ChainNodes" SET url = 'wss://eth-mainnet.g.alchemy.com/v2/[ETH_ALCHEMY_API_KEY]', alt_wallet_url = 'https://eth-mainnet.g.alchemy.com/v2/[ETH_ALCHEMY_API_KEY]' WHERE eth_chain_id = 1;
+```
+
 [1]: https://github.com/hicommonwealth/commonwealth/wiki/Chain-Events%20Environment%20Variables#heroku
