@@ -57,7 +57,8 @@ This script pulls entities from the given chain-events database and populates th
 - When a new chain is added to the database and we want to retrieve historical proposals/entities.
 - When switching between chain-event services as sources of entities. For example, suppose I have been running chain-events locally but now I want to use `chain-events-staging` to retrieve proposals. I would need to update my `ENTITIES_URL` and follow the instructions below to retrieve the new entities and copy them into my local CW database.
 #### Locally
-If you want to copy chain-entities from your local chain-events database use `yarn sync-entities-local`. If you want to copy chain-entities from a Heroku app use `yarn sync-entities [app-name]`
+- If you want to copy chain-entities from your local chain-events database use `yarn sync-entities-local`. 
+- If you want to copy chain-entities from a Heroku app to your local database use `yarn sync-entities [app-name]`
 #### Heroku
 1. Run Heroku Bash with `heroku run bash -a [app-name]`.
 2. `yarn sync-entities [app-name]`
