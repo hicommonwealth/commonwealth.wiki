@@ -13,6 +13,7 @@
 - [Overview](Chain-Events-Overview)
 - [Environment Variables](Chain-Events-Environment-Variables)
 - [Chain Events](Chain-Events-Service)
+- [Common Scenarios](Chain-Events-Service-Common-Scenarios)
 - [FAQ](Chain-Events-Service-FAQ)
 - [Common Errors](Chain-Events-Service-Common-Errors)
 
