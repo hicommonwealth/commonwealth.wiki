@@ -7,6 +7,7 @@
 **Current Roadmap**
 - [Milestones](milestones)
 - [Front End Kaizen](front-end)
+- [Bouncing in Pure React](bounceybouncey)
 
 
 **Chain Events**
