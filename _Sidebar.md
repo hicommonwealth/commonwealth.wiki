@@ -7,7 +7,7 @@
 **Current Roadmap**
 - [Milestones](milestones)
 - [Front End Kaizen](front-end)
-- [Bouncing in Pure React](bounceybouncey)
+
 
 
 **Chain Events**
@@ -25,3 +25,7 @@
   - [Management Panel](RabbitMQ-Management-Panel)
   - [Preventing Data Loss](RabbitMQ-Preventing-Data-Loss)
   - [FAQ](RabbitMQ-FAQ)
+
+**Pattern Library**
+- [Bouncing in Pure React](bounceybouncey)
+- [Quill React Component](quill-component)
