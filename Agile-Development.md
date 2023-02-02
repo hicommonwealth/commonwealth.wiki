@@ -8,7 +8,7 @@ _Most teams use **Linear scales…** But, those who use Fibonacci scales tend 
 
 ## How to use / **How we use** Github
 1. When you start working on a ticket move it to in progress (Seems obvious but you'd be surprised) 
-1. Always make sure issue has point label when you start it. (Or, to avoid races conditions, before you start it.)
+1. Always make sure issue has point label when you start it. (Or, to avoid race conditions, before you start it.)
 1. The associated branch name should be the Github issue number, prepended to your name and followed by the title slug. 
 1. When you create PR, add issue # to PR (under development) which should automagically move your card on the board (as well as other useful side effects.) 
 
