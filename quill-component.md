@@ -1,4 +1,4 @@
-```Tyepscript
+```Typescript
 import React, { useRef, useEffect } from "react";
 import Quill from "quill";
 
