@@ -1,5 +1,5 @@
 ## Could not fetch chain-event service data
-```Terminal
+```
 2023-01-23 06:39:42,925 ERROR [chainSubscriber.ts] Could not fetch chain-event service data
 FetchError: request to http://localhost:8080/api/getChainEventServiceData failed, reason: connect ECONNREFUSED 127.0.0.1:8080
 @
