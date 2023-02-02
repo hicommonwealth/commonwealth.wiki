@@ -24,3 +24,6 @@ This is the starter page for the Commonwealth Code Style Guide. Here we document
 - `shared/`
 
     **********************************************Do not import `server/` on the client.**
+
+## Linting
+## Formatting
