@@ -7,8 +7,10 @@
 **Current Roadmap**
 - [Milestones](milestones)
 - [Front End Kaizen](front-end)
-
-
+- [Templating Engine](template-engine)
+-- [Templating Engine](template-engine)
+- [Rules Engine](rules-engine) 
+- [React Conversion](reactification)
 
 **Chain Events**
 - [Overview](Chain-Events-Overview)
