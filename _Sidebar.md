@@ -8,7 +8,8 @@
 - [Milestones](milestones)
 - [Front End Kaizen](front-end)
 - [Templating Engine](template-engine)
-  - [template-schema](template-schema)
+  - [JSON Schema](template-schema)
+  - [Example Template: Treasury Spend](templates/treasury-spend)
 - [Rules Engine](rules-engine) 
 - [React Conversion](reactification)
 
