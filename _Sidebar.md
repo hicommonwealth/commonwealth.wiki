@@ -8,7 +8,7 @@
 - [Milestones](milestones)
 - [Front End Kaizen](front-end)
 - [Templating Engine](template-engine)
- - [template-schema](template-schema)
+  - [template-schema](template-schema)
 - [Rules Engine](rules-engine) 
 - [React Conversion](reactification)
 
