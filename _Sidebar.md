@@ -9,7 +9,7 @@
 - [Front End Kaizen](front-end)
 - [Templating Engine](template-engine)
   - [JSON Schema](template-schema)
-  - [Treasury Spend example](templates/treasury-spend)
+  - [Treasury Spend example](treasury-spend-ex)
 - [Rules Engine](rules-engine) 
 - [React Conversion](reactification)
 
