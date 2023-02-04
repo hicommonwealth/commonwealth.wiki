@@ -16,3 +16,6 @@ _Most teams use **Linear scales…** But, those who use Fibonacci scales tend 
 1. We use fibonacci points. (Not T-shirt sizes, nor "Chakra" points.) 
 1. Stories of any point value ***may*** be broken out into subtasks.
 1. Stories of more than 3 points ***must*** be broken out into subtasks.
+
+### Blockers
+A story is not considered to be blocked unless it is marked as such. So the statement  “so-and-so is blocked on x” is nonsensical if the issue doesn’t have the blocked label. One reason for this is that in the majority of cases, it’s not that the developer is blocked and the story just wasn’t updated, but rather work is not actually blocked, but rather someone mistakenly believes work is block owing to a miscommunication. 
