@@ -33,7 +33,7 @@
   - [Preventing Data Loss](RabbitMQ-Preventing-Data-Loss)
   - [FAQ](RabbitMQ-FAQ)
 
-**Pattern Library**
+**Pattern Library &etc**
 - [Bouncing in Pure React](bounceybouncey)
 - [Debouncing in Pure React](debounce)
 - [Quill React Component](quill-component)
