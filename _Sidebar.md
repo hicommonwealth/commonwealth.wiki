@@ -14,6 +14,7 @@
   - [Treasury Spend example](treasury-spend-ex)
   - [Parameter Change example](param-change-ex)
   - [Template Parser](template-parser)
+  - [Proposal Form Handler](proposal-onclick-handler)
 - [Rules Engine](rules-module)
 
 
