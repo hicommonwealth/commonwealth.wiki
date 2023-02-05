@@ -1,7 +1,7 @@
 ```openapi: 3.0.0
 info:
   title: Community Contract Template API
-  version: 1.0.0
+  version: I 0.0.1
 servers:
   - url: https://api.common.xyz/v1
 paths:
