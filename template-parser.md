@@ -80,18 +80,5 @@ function parseTemplate(json: any): { formFields: FormField[]; txTemplate: TxTemp
   const formFields = json.form_fields as FormField[];
   const txTemplate = json.tx_template as TxTemplate;
 
-  // Marshal the JSON values into the method signature in the calldata field
-  const marshalledValues = formFields.reduce((acc, formField) => {
-    const fieldRef = formField.field_ref;
-    const fieldValue = formField.field_value;
-    if (fieldValue) {
-      acc[fieldRef] = fieldValue;
-    }
-    return acc;
-  }, {} as { [key: string]: string });
-
-  const marshalledCalldata = txTemplate.args.calldata.map((field) => {
-    return marshalledValues[field];
-  });
-
+ 
 ```
