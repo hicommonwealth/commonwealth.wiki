@@ -15,6 +15,8 @@
   - [Parameter Change example](param-change-ex)
   - [Template Parser](template-parser)
   - [Proposal Form Handler](proposal-onclick-handler)
+  - [Contract Components Kit](cck)
+
 - [Rules Engine](rules-module)
 
 
