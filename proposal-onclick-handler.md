@@ -1,4 +1,4 @@
- // Marshal the JSON values into the method signature in the calldata field
+``` // Marshal the JSON values into the method signature in the calldata field
   const marshalledValues = formFields.reduce((acc, formField) => {
     const fieldRef = formField.field_ref;
     const fieldValue = formField.field_value;
@@ -11,3 +11,4 @@
   const marshalledCalldata = txTemplate.args.calldata.map((field) => {
     return marshalledValues[field];
   });
+```
