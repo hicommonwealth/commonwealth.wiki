@@ -2,7 +2,7 @@ To switch which url kong is gating, go into the services hub:
 <img width="233" alt="Screenshot 2023-02-05 at 11 47 36 AM" src="https://user-images.githubusercontent.com/14794654/216841309-bde025ac-48d9-47be-ae47-44ba72b1760a.png">
 
 
-Then go to this service:
+Then go to this gateway:
 
 <img width="1115" alt="Screenshot 2023-02-05 at 11 47 53 AM" src="https://user-images.githubusercontent.com/14794654/216841324-ecafcaac-f375-41de-9397-fc55b6186707.png">
 
