@@ -3,6 +3,10 @@
   - [Code Requirements](code-requirements)
   - [Ways of Working](ways-of-working)
 
+**API Gateway**
+  - [Kong](kong)
+  - [Swagger](swagger)
+  - [Express to OpenAPI](express-openapi-generator)
 
 **Current Roadmap**
 - [All Milestones](milestones)
