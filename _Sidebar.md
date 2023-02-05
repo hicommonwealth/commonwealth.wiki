@@ -12,6 +12,7 @@
   - [Templating JSON Schema](template-schema)
   - [Treasury Spend example](treasury-spend-ex)
   - [Parameter Change example](param-change-ex)
+  - [Template Parser](template-parser)
 - [Rules Engine](rules-module)
 
 
