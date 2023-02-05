@@ -3,7 +3,7 @@ info:
   title: Community Contract Template API
   version: 1.0.0
 servers:
-  - url: https://api.communitycontracttemplate.com/v1
+  - url: https://api.common.xyz/v1
 paths:
   /communitycontracttemplate:
     post:
