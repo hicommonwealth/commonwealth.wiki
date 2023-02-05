@@ -5,8 +5,14 @@
 
 
 **Current Roadmap**
-- [Milestones](milestones)
+- [All Milestones](milestones)
 - [Front End Kaizen](front-end)
+- [React Conversion](react-milestone)
+- [Template Engine](template-module)
+ - [Templating JSON Schema](template-schema)
+ - [Treasury Spend example](treasury-spend-ex)
+ - [Parameter Change example](param-change-ex)
+- [Rules Engine](rules-module)
 
 
 
