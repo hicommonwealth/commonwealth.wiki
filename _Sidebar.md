@@ -9,6 +9,7 @@
 - [Front End Kaizen](front-end)
 - [React Conversion](react-milestone)
 - [Template Engine](template-module)
+  - [Template API Routes](template-oas)
   - [Templating JSON Schema - HEAD](template-schema)
   - [Templating JSON Schema (legacy/v.0.1)](template-schema-v0.1)
   - [Treasury Spend example](treasury-spend-ex)
