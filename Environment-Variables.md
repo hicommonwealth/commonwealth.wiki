@@ -5,8 +5,8 @@ ENTITIES_URL=https://chain-events.herokuapp.com/api \
 DATABASE_URI=postgresql://commonwealth:edgeware@localhost/commonwealth \
 DISCORD_OAUTH_CALLBACK=https://commonwealth.im \
 GITHUB_OAUTH_CALLBACK=https://commonwealth.im \
-DISABLE_REDIRECT_URL - Disables redirect to heroku from certain URL. Used to disable kong from redirecting to cloudflare.\
-HEROKU_APP_NAME - The subdomain of the heroku app hosting the server\
+DISABLE_REDIRECT_URL - `Disables redirect to heroku from certain URL. Used to disable kong from redirecting to cloudflare.`\
+HEROKU_APP_NAME - `The subdomain of the heroku app hosting the server`\
 CHAIN_EVENT_SERVICE_SECRET='secret'\
 MAGIC_DEFAULT_CHAIN='ethereum'\
 SESSION_SECRET \
