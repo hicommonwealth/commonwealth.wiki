@@ -22,7 +22,7 @@
   - [Proposal Form Handler](proposal-onclick-handler)
   - [Contract Components Kit](cck)
 - [Rules Engine](rules-module)
-- [Environment Variables] (Environment-Variables)
+- [Environment Variables](https://github.com/hicommonwealth/commonwealth/wiki/Environment-Variables)
 
 
 **Chain Events**
