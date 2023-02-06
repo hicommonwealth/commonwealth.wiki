@@ -1,108 +1,155 @@
-```{
+```javascript
+{
   "$schema": "https://json-schema.org/draft/2019-09/schema",
   "type": "object",
-  "definitions": {
-    "template": {
-      "type": "object",
-      "properties": {
-        "field_name": {
-          "type": "string"
-        },
-        "field_label": {
-          "type": "string",
-          "optional": true
-        },
-        "field_type": {
-          "type": "string",
-          "enum": [
-            "input",
-            "divider",
-            "h1",
-            "h2"
-          ]
-        },
-        "field_ref": {
-          "type": "string",
-          "optional": true
-        },
-        "field_value": {
-          "type": "string",
-          "optional": true
-        },
-        "formatter": {
-          "type": "string",
-          "optional": true,
-          "enum": [
-            "string",
-            "address",
-            "token"
-          ]
-        }
-      },
-      "required": [
-        "field_name",
-        "field_type",
-      ]
-    }
-  },
+
+  /* top level object */
   "properties": {
     "form_fields": {
       "type": "array",
-      "items": {
-        "$ref": "#/definitions/template"
-      }
+      "items": { 
+	      "oneOf": [
+	        { "$ref": "#/$defs/divider" },
+	        { "$ref": "#/$defs/text" },
+	        { "$ref": "#/$defs/input" },
+	        { "$ref": "#/$defs/dropdown" }
+	      ]
+			}
     },
     "tx_template": {
       "type": "object",
       "properties": {
-        "method": {
-          "type": "string"
-        },
-        "args": {
-          "type": "object",
-          "properties": {
-            "target": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "calldata": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "values": {
-              "type": "array",
-              "items": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              }
-            },
-            "description": {
-              "type": "string",
-              "optional": true
-            }
-          },
-          "required": [
-            "target",
-            "calldata",
-            "values"
-          ]
-        }
+        "method": { "type": "string" },
+        "args": { "type": "object" }
       },
-      "required": [
-        "method",
-        "args"
-      ]
+      "required": [ "method" ],
+      "additionalProperties": false
     }
   },
   "required": [
     "form_fields",
     "tx_template"
-  ]
+  ],
+  "additionalProperties": false,
+
+  /* component definitions */
+  "$defs": {
+    /* shared formatter property, used in input and dropdown*/
+    "formatter": {
+      "type": "string",
+      "enum": [
+        "number",
+        "string",
+        "address",
+        "token"
+      ]
+    },
+    "divider": {
+      "type": "object",
+      "properties": {
+        "divider": {
+          "type": "object",
+          "properties": {
+            "field_name": { "type": "string" }
+          },
+          "required": [
+            "field_name"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [ "divider" ],
+      "additionalProperties": false
+    },
+    "text": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "object",
+          "properties": {
+            "field_name": { "type": "string" },
+            "field_value": { "type": "string" },
+            "field_type": {
+              "type": "string",
+              "enum": [
+                "h1",
+                "h2",
+                "h3",
+                "text"
+              ]
+            }
+          },
+          "required": [
+            "field_name",
+            "field_value"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [ "text" ],
+      "additionalProperties": false
+    },
+    "input": {
+      "type": "object",
+      "properties": {
+        "input": {
+          "type": "object",
+          "properties": {
+            "field_name": { "type": "string" },
+            "field_label": { "type": "string" },
+            "field_value": { "type": "string" },
+            "field_ref": { "type": "string" },
+            "formatter": { "$ref": "#/$defs/formatter" }
+          },
+          "required": [
+            "field_name",
+            "field_label",
+            "field_ref"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [ "input" ],
+      "additionalProperties": false
+    },
+    "dropdown": {
+      "type": "object",
+      "properties": {
+        "dropdown": {
+          "type": "object",
+          "properties": {
+            "field_name": { "type": "string" },
+            "field_label": { "type": "string" },
+            "field_value": { "type": "string" },
+            "field_ref": { "type": "string" },
+            "formatter": { "$ref": "#/$defs/formatter" },
+            "field_options": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "field_name",
+            "field_label",
+            "field_ref",
+            "field_options"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [ "dropdown" ],
+      "additionalProperties": false
+    }
+  }
 }
 ```
