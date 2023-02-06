@@ -8,13 +8,13 @@
     "form_fields": {
       "type": "array",
       "items": { 
-	      "oneOf": [
-	        { "$ref": "#/$defs/divider" },
-	        { "$ref": "#/$defs/text" },
-	        { "$ref": "#/$defs/input" },
-	        { "$ref": "#/$defs/dropdown" }
-	      ]
-			}
+	"oneOf": [
+	  { "$ref": "#/$defs/divider" },
+	  { "$ref": "#/$defs/text" },
+	  { "$ref": "#/$defs/input" },
+	  { "$ref": "#/$defs/dropdown" }
+	]
+      }
     },
     "tx_template": {
       "type": "object",
