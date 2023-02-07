@@ -1,7 +1,7 @@
 ```
 import React, { useState, useEffect } from 'react';
 
-const MyComponent = () => {
+const debouncer = () => {
   const [inputValue, setInputValue] = useState('');
 
   useEffect(() => {
