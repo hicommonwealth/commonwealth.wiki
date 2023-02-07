@@ -1,20 +1,21 @@
 ```
 import React, { useState, useEffect } from 'react';
 
-const debouncer = () => {
+const Debouncer = () => {
   const [inputValue, setInputValue] = useState('');
 
+  // useEffect hook for debouncing function so it's only created once. 
   useEffect(() => {
     let timerId;
     const handleInputChange = (e) => {
       clearTimeout(timerId);
       timerId = setTimeout(() => {
         setInputValue(e.target.value);
-      }, 500);
+      }, 500); // obvi we need to find the right time value for debouncing. 1/2 sec seems like good place to start. 
     };
 
     return () => {
-      clearTimeout(timerId);
+      clearTimeout(timerId); // we should clear timer when component unmounts to prevent memory leaks
     };
   }, []);
 
@@ -23,5 +24,5 @@ const debouncer = () => {
   );
 };
 
-export default MyComponent;
+export default Debouncer;
 ```
