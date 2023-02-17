@@ -1,5 +1,5 @@
 ```
-class MyComponent extends React.Component {
+class ShadowSubtreeComponent extends React.Component {
   constructor(props) {
     super(props);
     this.ref = React.createRef();
