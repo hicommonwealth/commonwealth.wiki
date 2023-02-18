@@ -8,6 +8,7 @@
 5. Run the command printed by (3) in the same terminal as (3).
 6. Open [localhost:8080/hardhat-local][1]
 7. Vote on the created proposal!
+8. Run `yarn clean-up-bravo` to remove the database records related to `hardhat-local`.
 
 
 [1]: http://localhost:8080/hardhat-local/
