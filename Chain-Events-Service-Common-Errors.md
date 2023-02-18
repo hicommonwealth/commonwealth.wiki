@@ -34,5 +34,35 @@ This error indicates that the chain-events service cannot be reached. You have 2
 1. Run the chain-events app locally by running `yarn start-app` or `yarn start-all` from `packages/chain-events`
 2. Set the `ENTITIES_URL` env var which will tell the client to use a remote chain-event service e.g. `ENTITIES_URL=https://chain-events.herokuapp.com/api`. Note that to use this method you want to ensure you local CW database is in sync with the remote chain-events db you will be using. Instructions for syncing can be found [here][2].
 
+## Sequelize Validation Error for Entity_Meta
+```
+SequelizeUniqueConstraintError: Validation error
+@
+Query.run()@/home/timolegros/Projects/commonwealth/node_modules/sequelize/src/dialects/postgres/query.js:76:25
+  {anonymous}()@/home/timolegros/Projects/commonwealth/node_modules/sequelize/src/sequelize.js:643:28
+  processTicksAndRejections()@node:internal/process/task_queues:95:5
+  PostgresQueryInterface.insert()@/home/timolegros/Projects/commonwealth/node_modules/sequelize/src/dialects/abstract/query-interface.js:773:21
+  model.save()@/home/timolegros/Projects/commonwealth/node_modules/sequelize/src/model.js:4046:35
+  Function.create()@/home/timolegros/Projects/commonwealth/node_modules/sequelize/src/model.js:2253:12
+  Object.processChainEntityCUD()@/home/timolegros/Projects/commonwealth/packages/commonwealth/server/CommonwealthConsumer/messageProcessors/chainEntityCUDQueue.ts:13:5
+...
+  errors: [
+    ValidationErrorItem {
+      message: 'ce_id must be unique',
+      type: 'unique violation',
+      path: 'ce_id',
+      value: '2501',
+      origin: 'DB',
+      instance: [ChainEntityMeta],
+      validatorKey: 'not_unique',
+      validatorName: null,
+      validatorArgs: []
+    }
+  ],
+```
+This occurs because your chain-events database is behind (in terms of entities fetched from the chain) i.e. your commonwealth database contains entities (or really ChainEntityMeta) that don't yet exist in chain-events. To fix this you need your chain-events database to be in-sync or ahead of the commonwealth database. You have 2 choices to fix this issue:
+1. Get a new chain-events dump with the most recent entities and load it into your local chain-events database (`yarn dump-db` & `yarn load-db`).
+2. Run the event migration for all current chains with `yarn migrate-events` (the CW API must be running i.e. `yarn start` in `packages/commonwealth`).
+
 [1]: https://github.com/hicommonwealth/commonwealth/wiki/Chain-Events%20Environment%20Variables#heroku
 [2]: https://github.com/hicommonwealth/commonwealth/wiki/Chain-Events-Overview#enforcing-chain-event-data-consistency
