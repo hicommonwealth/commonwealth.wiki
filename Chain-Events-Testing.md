@@ -9,4 +9,4 @@
 7. Vote on the created proposal!
 
 
-[1]: localhost:8080/hardhat-local
+[1]: https://www.google.com
