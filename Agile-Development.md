@@ -13,9 +13,18 @@ _Most teams use **Linear scales…** But, those who use Fibonacci scales tend 
 1. When you create PR, add issue # to PR (under development) which should automagically move your card on the board (as well as other useful side effects.) 
 
 ### Story Points
-1. We use fibonacci points. (Not T-shirt sizes, nor "Chakra" points.) 
+1. We use fibonacci points. (Not "Chakra" points.) 
 1. Stories of any point value ***may*** be broken out into subtasks.
 1. Stories of more than 3 points ***must*** be broken out into subtasks.
 
 ### Blockers
 A story is not considered to be blocked unless it is marked as such. So the statement  “so-and-so is blocked on x” is nonsensical if the issue doesn’t have the blocked label. One reason for this is that in the majority of cases, it’s not that the developer is blocked and the story just wasn’t updated, but rather work is not actually blocked, but rather someone mistakenly believes work is block owing to a miscommunication. 
+
+### Fibonacci Points
+NB. Points != Time! Points are an estimate of complexity, not time. Having said that, complexity may roughly map to time, IF there are no other dependencies:
+1 point ~= 1-2 hour task (extra small t-shirt)
+2 points ~= 1/2 day task (small t-shirt) 
+3 points ~= all day task (medium t-shirt)
+5 points ~= multiple day task (large t-shirt) 
+8 points ~= 1 sprint / 1 week task (XL t-shirt) 
+13 points ~= more than a single sprint (XXL t-shirt) 
