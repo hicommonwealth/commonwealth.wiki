@@ -8,7 +8,8 @@
   - [Swagger](swagger)
   - [Express to OpenAPI](express-openapi-generator)
 
-**Front End**
+**Services & Tooling**
+  - [Discobot](discobot)
   - [React Notes](react-notes)
 
 **Current Roadmap**
