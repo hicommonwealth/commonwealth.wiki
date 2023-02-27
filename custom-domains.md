@@ -1,3 +1,21 @@
+## Local Testing
+
+Configure a `Chain` to use a custom domain (via the `custom_domain` column) at `whateveryouwant.com`.
+
+Add an entry to /etc/hosts:
+```
+127.0.0.1 whateveryouwant.com
+```
+
+Run a local SSL proxy:
+```
+npm install -g local-ssl-proxy
+local-ssl-proxy --source 443 --target 8080
+```
+
+Go to whateveryouwant.com and verify that it loads as expected.
+
+## Heroku
 
 1. Go to heroku > settings > custom domain section
 1. get [whatever].herokudns.com ⇒ then "use wherever"
