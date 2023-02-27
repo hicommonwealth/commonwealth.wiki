@@ -1,6 +1,6 @@
 ## Local Testing
 
-Configure a `Chain` to use a custom domain (via the `custom_domain` column) at `whateveryouwant.com`.
+Configure a `Chain` in the database to use a custom domain (via the `custom_domain` column) at `whateveryouwant.com`.
 
 Add an entry to /etc/hosts:
 ```
