@@ -13,7 +13,7 @@ npm install -g local-ssl-proxy
 local-ssl-proxy --source 443 --target 8080
 ```
 
-Go to whateveryouwant.com and verify that it loads as expected.
+Go to https://whateveryouwant.com and verify that it loads as expected (you might need to bypass the cert restrictions).
 
 ## Heroku
 
