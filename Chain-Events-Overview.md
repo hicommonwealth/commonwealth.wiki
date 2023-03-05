@@ -1,5 +1,8 @@
 Please direct unanswered questions about the Chain-Event Services to Timothee or Jake.
 
+# Architecture Diagram
+![chain-events-architecture drawio (2)](https://user-images.githubusercontent.com/62490329/222942650-2915985d-15a3-4f4a-bdb1-2d09daefd87a.png)
+
 # Servers
 
 The chain-events service is split into 3 different servers as follows.
