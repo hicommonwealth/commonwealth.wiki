@@ -2,6 +2,7 @@
   - [Agile Development](agile-development)
   - [Code Requirements](code-requirements)
   - [Ways of Working](ways-of-working)
+  - [Sprint Cadence](sprint-cadence)
 
 **API Gateway**
   - [Kong](kong)
