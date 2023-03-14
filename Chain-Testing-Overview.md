@@ -114,10 +114,66 @@ Token
 ```
 </details>
 
-`POST /erc20/transfer`\
-`POST /erc20/approve`\
-`POST /erc20/dex/getTokens`\
-Governance Routes\
+<details>
+ <summary><code>POST /erc20/transfer</code></summary>
+
+##### Request
+
+```javascript
+{
+    "tokenAddress": "0xc00e94Cb662C3520282E6f5717214004A7f26888",
+    "to": "0x8D9A235C32d37490D7a31190FFDb61341993F310",
+    "amount": "30000", //in ether
+    "fromBank": true // get most erc20 tokens from 
+}
+```
+
+##### Response
+
+200
+
+</details>
+
+<details>
+ <summary><code>POST /erc20/approve</code></summary
+
+##### Request
+
+```javascript
+{
+      "tokenAddress": "0x123...",
+      "spender": "0x123..."
+      "amount": "10000", // in wei
+      "accountIndex": 0 // Account to approve from indexed to eth.GetAccounts() endpoint
+}
+```
+
+##### Response
+
+200
+
+</details>
+
+<details>
+ <summary><code>POST /erc20/dex/getTokens</code></summary>
+
+##### Request
+
+```javascript
+{
+    "tokens": ["0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984"],
+    "value": ["1000000000000000000"] // in ether
+}
+```
+
+##### Response
+
+200
+
+</details>
+
+Governance Routes
+
 `GET /gov/compound/createProposal`\
 `POST /gov/compound/cancelProposal`\
 `POST /gov/compound/castVote`\
