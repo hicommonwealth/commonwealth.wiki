@@ -31,7 +31,7 @@ To run each service locally the follow this process from the chain-testing dir:
 The following API routes are available(descriptions coming soon):
 Post request types can be found in `src/types.ts`
 
-Chain Info/Interaction
+#### Chain Info/Interaction
 <details>
  <summary><code>GET /chain/accounts</code></summary>
 
@@ -90,7 +90,7 @@ See response here https://web3js.readthedocs.io/en/v1.2.11/web3-eth.html#id59
 
 </details>
 
-Token
+#### Token
 
 <details>
  <summary><code>POST /erc20/balance</code></summary>
@@ -172,7 +172,7 @@ Token
 
 </details>
 
-Governance Routes
+#### Governance Routes
 
 <details>
  <summary><code>GET /gov/compound/createProposal</code></summary>
@@ -181,12 +181,14 @@ Governance Routes
 ```javascript
 {
     "proposalId": 123
-}```
+}
+```
 
 </details>
 
 <details>
  <summary><code>POST /gov/compound/cancelProposal</code></summary>
+
 ##### Request
 
 ```javascript
