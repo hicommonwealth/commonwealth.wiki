@@ -312,3 +312,22 @@ See response here https://web3js.readthedocs.io/en/v1.2.11/web3-eth.html#id59
 200
 
 </details>
+
+### Private Chain Customization
+
+Features of the private chain can be adjusted to work for different use cases.
+
+A set of deployment params as follows can be found in both `package.json` and `docker-compose.yml`
+`--fork --miner.blockTime 12 --wallet.unlockedAccounts 0xF977814e90dA44bFA03b6295A0616a897441aceC --wallet.unlockedAccounts 0xfA9b5f7fDc8AB34AAf3099889475d47febF830D7`
+Here the following params can be defined as
+* fork - Fork the ETH mainnet(uses built in infura endpoint) at latest block
+* miner.blockTime - the time between mining each block 
+* wallet.unlockedAccounts - This unlocks the following address for use in the 'from' field of an eth tx. ie allows user to access this wallet.
+
+#### Potential Modifications
+1. fork from a block or other evm network
+   * Any ETH block can be selected as the starting block via `--fork [blockNumber]`
+   * Any network can be forked by providing the RPC provider `--fork rpc.somePolygonRPC.com@[blockNumber]`
+2. Changing block time or insta-mining
+   * The block time behind updated by modifying the value after `miner.blockTime`
+   * Removing `miner.blockTime` will switch to insta-mining(good for contract unit tests)  
