@@ -174,12 +174,139 @@ Token
 
 Governance Routes
 
-`GET /gov/compound/createProposal`\
-`POST /gov/compound/cancelProposal`\
-`POST /gov/compound/castVote`\
-`POST /gov/compound/castVote`\
-`POST /gov/compound/proposalDetails`\
-`POST /gov/compound/getVotes`\
-`POST /gov/compound/queue`\
-`POST /gov/compound/execute`\
-`GET /gov/compound/runFullCylce`\
+<details>
+ <summary><code>GET /gov/compound/createProposal</code></summary>
+
+##### Response
+```javascript
+{
+    "proposalId": 123
+}```
+
+</details>
+
+<details>
+ <summary><code>POST /gov/compound/cancelProposal</code></summary>
+##### Request
+
+```javascript
+{
+    "proposalId": 154
+}
+```
+
+##### Response
+
+200
+
+</details>
+
+<details>
+ <summary><code>POST /gov/compound/castVote</code></summary>
+
+##### Request
+
+```javascript
+{
+    "proposalId": 154,
+    "accountIndex": 7,
+    "forAgainst": true
+}
+```
+
+##### Response
+
+200
+
+</details>
+
+<details>
+ <summary><code>POST /gov/compound/proposalDetails</code></summary>
+
+##### Request
+
+```javascript
+{
+    "proposalId": 154,
+}
+```
+
+##### Response
+
+```javascript
+{
+  "id": 154
+  "proposer": [0x2B384212EDc04Ae8bB41738D05BA20E33277bf33]
+  "eta": 0
+  "startBlock": 16821773
+  "endBlock": 16841483
+  "forVotes": [92699399205203655279650]
+  "againstVotes": 0
+  "abstainVotes": 0
+  "canceled": false
+  "executed": false
+}
+```
+
+</details>
+
+<details>
+ <summary><code>POST /gov/compound/getVotes</code></summary>
+
+##### Request
+
+```javascript
+{
+    "accountIndex": 7,
+    "numberOfVotes": "120000"
+}
+```
+
+##### Response
+
+200
+
+</details>
+
+<details>
+ <summary><code>POST /gov/compound/queue</code></summary>
+
+##### Request
+
+```javascript
+{
+    "proposalId": 154
+}
+```
+
+##### Response
+
+200
+
+</details>
+
+<details>
+ <summary><code>POST /gov/compound/execute</code></summary>
+
+##### Request
+
+```javascript
+{
+    "proposalId": 154
+}
+```
+
+##### Response
+
+200
+
+</details>
+
+<details>
+ <summary><code>GET /gov/compound/runFullCylce</code></summary>
+
+##### Response
+
+200
+
+</details>
