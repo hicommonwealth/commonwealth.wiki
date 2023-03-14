@@ -31,13 +31,89 @@ To run each service locally the follow this process from the chain-testing dir:
 The following API routes are available(descriptions coming soon):
 Post request types can be found in `src/types.ts`
 
-Chain Info/Interaction\
-`GET /chain/accounts`\
-`GET /chain/block`\
-`POST /chain/advanceTime`\
-`POST /chain/getEth`\
-Token\
-`POST /erc20/balance`\
+Chain Info/Interaction
+<details>
+ <summary><code>GET /chain/accounts</code></summary>
+
+##### Response
+
+```javascript
+[
+"0x123",
+....
+]
+```
+</details>
+
+<details>
+ <summary><code>GET /chain/block</code></summary>
+
+##### Response
+
+See response here https://web3js.readthedocs.io/en/v1.2.11/web3-eth.html#id59
+
+</details>
+
+<details>
+ <summary><code>POST /chain/advanceTime</code></summary>
+
+##### Request
+
+```javascript
+{
+    "seconds": 86400
+}
+```
+
+##### Response
+
+```javascript
+{
+    "preTime": (timestamp),
+    "postTime": (timestamp)
+}
+```
+
+</details>
+
+<details>
+ <summary><code>POST /chain/getEth</code></summary>
+
+##### Request
+
+```javascript
+{
+    "toAddress": "0x123...",
+    "amount": "50"
+}
+```
+
+</details>
+
+Token
+
+<details>
+ <summary><code>POST /erc20/balance</code></summary>
+
+##### Request
+
+```javascript
+{
+    "tokenAddress": "0xc00e94Cb662C3520282E6f5717214004A7f26888",
+    "address": "0x8D9A235C32d37490D7a31190FFDb61341993F310",
+    "convert": True // Convert balance from wei
+}
+```
+
+##### Response
+
+```javascript
+{
+    "balance": "1000"
+}
+```
+</details>
+
 `POST /erc20/transfer`\
 `POST /erc20/approve`\
 `POST /erc20/dex/getTokens`\
