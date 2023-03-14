@@ -313,11 +313,11 @@ See response here https://web3js.readthedocs.io/en/v1.2.11/web3-eth.html#id59
 
 </details>
 
-### Private Chain Customization
+## Private Chain Customization
 
 Features of the private chain can be adjusted to work for different use cases.
 
-A set of deployment params as follows can be found in both `package.json` and `docker-compose.yml`
+A set of deployment params as follows can be found in both `package.json` and `docker-compose.yml`\
 `--fork --miner.blockTime 12 --wallet.unlockedAccounts 0xF977814e90dA44bFA03b6295A0616a897441aceC --wallet.unlockedAccounts 0xfA9b5f7fDc8AB34AAf3099889475d47febF830D7`
 Here the following params can be defined as
 * fork - Fork the ETH mainnet(uses built in infura endpoint) at latest block
@@ -330,4 +330,8 @@ Here the following params can be defined as
    * Any network can be forked by providing the RPC provider `--fork rpc.somePolygonRPC.com@[blockNumber]`
 2. Changing block time or insta-mining
    * The block time behind updated by modifying the value after `miner.blockTime`
-   * Removing `miner.blockTime` will switch to insta-mining(good for contract unit tests)  
+   * Removing `miner.blockTime` will switch to insta-mining(good for contract unit tests)
+3. Modify available wallets/accounts
+   * set a value for `--wallet.totalAccounts` to include more generated accounts(defaults to 10)   
+   * set a value for `--wallet.defaultBalance` to set the amount of ether to start each account with(defaults to 1000)
+   * Add an unlocked wallet via an additional `--wallet.unlockAccounts`. This is helpful for emulating actions of other users/wallets etc
