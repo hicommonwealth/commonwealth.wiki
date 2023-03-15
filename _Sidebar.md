@@ -12,7 +12,7 @@
 **Services & Tooling**
   - [Discobot](discobot)
   - [React Notes](react-notes)
-  - [Pacakge.json Scripts](Package.json Scripts)
+  - [Package.json Scripts](https://github.com/hicommonwealth/commonwealth/wiki/Package.json-Scripts)
 
 **Current Roadmap**
 - [All Milestones](milestones)
