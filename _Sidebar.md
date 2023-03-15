@@ -12,6 +12,7 @@
 **Services & Tooling**
   - [Discobot](discobot)
   - [React Notes](react-notes)
+  - [Pacakge.json Scripts](Package.json Scripts)
 
 **Current Roadmap**
 - [All Milestones](milestones)
