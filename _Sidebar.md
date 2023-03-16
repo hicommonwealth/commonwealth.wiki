@@ -40,6 +40,8 @@
 - [FAQ](Chain-Events-Service-FAQ)
 - [Common Errors](Chain-Events-Service-Common-Errors)
 
+**Chain Testing**
+- [EVM Overview and Docs](Chain-Testing-Overview)
 
 **RabbitMQ**
   - [Overview](RabbitMQ-Overview)
