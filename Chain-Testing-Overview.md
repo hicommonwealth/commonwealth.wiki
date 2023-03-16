@@ -389,43 +389,97 @@ Get voting power via ERC20 token for a given wallet.</summary>
 
 </details>
 
-createProposal(accountIndex: number)
-Creates an arbitrary Compound proposal.
+<details>
+<summary><code>createProposal(accountIndex: number)</code>
+Creates an arbitrary Compound proposal.</summary>
 
-Arguments
-accountIndex (number): The account index.
-Returns
-Promise<string>: The proposalId of create Proposal.
-cancelProposal(proposalId: string)
-Cancel a proposal.
+##### Arguments
 
-Arguments
-proposalId (string): The proposal Id to cancel.
-Returns
-Promise<string>: The proposalId of cancelled.
-castVote(proposalId: string, accountIndex: number, forAgainst: boolean)
-Cast a vote for an account on a proposal.
+* `accountIndex (number)`: The account index.
 
-Arguments
-proposalId (string): The proposal to vote on.
-accountIndex (number): The account index to vote.
-forAgainst (boolean): Vote for or against.
-queueProposal(proposalId: string)
-Queue a proposal for execution.
+##### Returns
+`Promise<string>`: The proposalId of create Proposal.
 
-Arguments
-proposalId (string): The proposalId.
-executeProposal(proposalId: string)
-Execute a passed proposal.
+</details>
 
-Arguments
-proposalId (string): The proposalId.
-runProposalCycle(accountIndex: number, numberOfVotes: string)
+<details>
+<summary><code>cancelProposal(proposalId: string)</code>
+Cancel a proposal.</summary>
+
+##### Arguments
+
+* `proposalId (string)`: The proposal Id to cancel.
+
+##### Returns
+`Promise<string>`: The proposalId of cancelled.
+
+</details>
+
+<details>
+<summary><code>castVote(proposalId: string, accountIndex: number, forAgainst: boolean)</code>
+Cast a vote for an account on a proposal.</summary>
+
+##### Arguments
+
+* `proposalId (string)`: The proposal to vote on.
+* `accountIndex (number)`: The account index to vote.
+* `forAgainst (boolean)`: Vote for or against.
+
+</details>
+
+<details>
+<summary><code>queueProposal(proposalId: string)</code>
+Queue a proposal for execution.</summary>
+
+##### Arguments
+
+* `proposalId (string)`: The proposalId.
+
+</details>
+
+<details>
+<summary><code>executeProposal(proposalId: string)</code>
+Execute a passed proposal.</summary>
+
+##### Arguments
+* `proposalId (string)`: The proposalId.
+
+</details>
+
+`runProposalCycle()`
 Runs a full proposal cycle from getting voting power to execution.
 
-Arguments
-accountIndex (number): The account index of the test chain to get tokens.
-numberOfVotes (string): The amount of votes/tokens to receive. 
+<details>
+<summary><code>getProposalDetails(proposalId: string)</code>
+Gets proposal Details from contract</summary>
+
+##### Arguments
+
+* `proposalId (string)`: The proposalId
+
+##### Response
+
+JSON formatted proposal Details
+
+</details>
+
+<details>
+<summary><code>getBlock()</code>Gets the latest block details</summary>
+</details>
+
+<details>
+<summary><code>getETH(toAddress: string, amount: string)</code>Get ETH to a given account</summary>
+
+##### Arguments
+* `toAddress (string)`: The address to send ETH to
+* `amount (string)`: The amount of eth in ether to receive
+
+</details>
+
+<details>
+<summary><code>getProvider()</code>Gets a web3 provider instance for the running test chain</summary>
+Returns an instance of a web3.js provider for the current test chain(HTTP)
+</details>
 
 ## Private Chain Customization
 
