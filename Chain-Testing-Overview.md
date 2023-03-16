@@ -183,6 +183,7 @@ See response here https://web3js.readthedocs.io/en/v1.2.11/web3-eth.html#id59
 {
     "accountIndex": 0
 }
+```
 
 ##### Response
 ```javascript
@@ -319,6 +320,112 @@ See response here https://web3js.readthedocs.io/en/v1.2.11/web3-eth.html#id59
 200
 
 </details>
+
+## SDK
+
+The Chain Testing Suite includes an SDK which wraps API calls into methods to be used in typescript code to further abstract.
+
+#### Methods
+
+<details>
+<summary><code>constructor(host: string)</code>
+Creates a ChainTesting SDK instance.</summary>
+
+##### Arguments
+
+* `host (string)`: The chain-testing API host.
+
+</details>
+
+<details>
+<summary><code>getBalance(tokenAddress: string, address: string, convert?: boolean)</code>
+Get the balance of a given wallet for any ERC20.</summary>
+
+##### Arguments
+
+* `tokenAddress (string)`: The address of ERC20 Token.
+* `address (string)`: The address to check balance.
+* `convert (boolean, optional)`: Convert from wei to ether? Default is undefined.`
+
+##### Returns
+`Promise<string>`: The token balance.
+
+</details>
+
+<details>
+<summary><code>transferErc20(tokenAddress: string, to: string, amount: string, from?: string, accountIndex?: number)</code>
+Transfer an ERC20 token between addresses.</summary>
+
+##### Arguments
+
+* `tokenAddress (string)`: ERC20 token address.
+* `to (string)`: The address to transfer to.
+* `amount (string)`: The amount in ether to transfer.
+* `from (string, optional)`: The account to transfer from (erc20.transferFrom).
+* `accountIndex (number, optional)`: The account index to create transfer tx from (erc20.transfer).
+
+</details>
+
+<details>
+<summary><code>getErc20(tokenAddress: string, to: string, amount: string)</code>
+Gets ERC20 tokens from a 'Bank Wallet'.</summary>
+
+##### Arguments
+
+* `tokenAddress (string)`: ERC20 token address.
+* `to (string)`: The address to transfer to.
+* `amount (string)`: The amount in ether to receive.
+
+</details>
+
+<details>
+<summary><code>getVotingPower(accountIndex: number, numberOfVotes: string)</code>
+Get voting power via ERC20 token for a given wallet.</summary>
+
+##### Arguments
+
+* `accountIndex (number)`: The account index of the test chain to get tokens.
+* `numberOfVotes (string)`: The amount of votes/tokens to receive.
+
+</details>
+
+createProposal(accountIndex: number)
+Creates an arbitrary Compound proposal.
+
+Arguments
+accountIndex (number): The account index.
+Returns
+Promise<string>: The proposalId of create Proposal.
+cancelProposal(proposalId: string)
+Cancel a proposal.
+
+Arguments
+proposalId (string): The proposal Id to cancel.
+Returns
+Promise<string>: The proposalId of cancelled.
+castVote(proposalId: string, accountIndex: number, forAgainst: boolean)
+Cast a vote for an account on a proposal.
+
+Arguments
+proposalId (string): The proposal to vote on.
+accountIndex (number): The account index to vote.
+forAgainst (boolean): Vote for or against.
+queueProposal(proposalId: string)
+Queue a proposal for execution.
+
+Arguments
+proposalId (string): The proposalId.
+executeProposal(proposalId: string)
+Execute a passed proposal.
+
+Arguments
+proposalId (string): The proposalId.
+runProposalCycle(accountIndex: number, numberOfVotes: string)
+Runs a full proposal cycle from getting voting power to execution.
+
+Arguments
+accountIndex (number): The account index of the test chain to get tokens.
+numberOfVotes (string): The amount of votes/tokens to receive. 
 
 ## Private Chain Customization
 
