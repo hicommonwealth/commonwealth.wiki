@@ -10,7 +10,12 @@ The EVM testing tools provide an out of the box environment for testing various 
     * Self-serve ERC20/ETH actions + Bank 
     * Get info and alter the chain(blocks and timestamps)
     * Create governance actions
-    * A full-feature SDK to abstract API calls and use types 
+    * A full-feature SDK to abstract API calls and use types
+
+[Setup](#Setup) - 
+[API](#API) - 
+[SDK](#SDK) - 
+[Chain Customization](#Private-chain-customization)
  
 ## Setup 
 
