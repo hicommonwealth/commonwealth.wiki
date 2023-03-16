@@ -323,7 +323,20 @@ See response here https://web3js.readthedocs.io/en/v1.2.11/web3-eth.html#id59
 
 ## SDK
 
-The Chain Testing Suite includes an SDK which wraps API calls into methods to be used in typescript code to further abstract.
+The Chain Testing Suite includes an SDK which wraps API calls into methods to be used in typescript code to further abstract use of chain automations. Transactions can be built into any ts project as easy as:
+```typescript
+import { ChainTesting } from './sdk/chainTesting';
+
+const sdk = new ChainTesting('http://127.0.0.1:8080');
+
+sdk.getErc20(
+    '0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984', // A token Address
+    '0xE64309301c49E77Cd73596977ebF0BCA929C406D', // A wallet Address
+    '1000' // Amount
+  );
+
+sdk.createProposal(0); // Create a Compound proposal
+```
 
 #### Methods
 
