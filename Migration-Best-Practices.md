@@ -1,0 +1,1 @@
+This is the new page we discussed during Chain Events office hours today, to collect our migrations best practices in a single place. 
