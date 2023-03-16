@@ -175,7 +175,14 @@ See response here https://web3js.readthedocs.io/en/v1.2.11/web3-eth.html#id59
 #### Governance Routes
 
 <details>
- <summary><code>GET /gov/compound/createProposal</code></summary>
+ <summary><code>POST /gov/compound/createProposal</code></summary>
+
+##### Request
+
+```javascript
+{
+    "accountIndex": 0
+}
 
 ##### Response
 ```javascript
