@@ -42,7 +42,57 @@ A model definition consists of the following parts:
 
 ### Defining the Model
 
-TODO
+In our model files, we expose a factory function, which defines the model. Models themselves are defined using Sequelize's `define()` call, followed by an `associate()` call which defines associations. `define()` first takes a model name (should be the same as the file name, capitalized), then a set of attributes, followed by an options object.
+
+#### Attributes
+
+`Attributes` define the columns of the Table as an object `{ column_name: { configuration } }`. The following configuration keys are commonly used:
+- `type`: a mandatory field defining the type of the column. This should map onto the type defined in the `Attributes` object earlier in the file. Commonly used types: `INTEGER`, `STRING`, `DATE`, `BOOLEAN`, `JSONB` (binary-encoded JSON blob). [Sequelize docs for more info](https://sequelize.org/docs/v6/core-concepts/model-basics/#data-types).
+- `primaryKey`: true if the field is the primary key.
+- `autoIncrement`: used with `primaryKey` to rely on an integer sequence for automatically defining row primary keys. Note that the primary key will need to be optional in the `Attributes` type if `autoIncrement` is true (as it cannot be passed into the `create()` call).
+- `allowNull`: if true, the field can be `null`. Should be optional in the `Attributes` type.
+- `defaultValue`: defines the default value for the field. Should be optional in the `Attributes` type.
+
+#### Options
+
+The `ModelOptions` type in Sequelize defines the possible options, but we tend to use the following settings:
+- `tableName` allows for specifying the table name in the database, which should be the pluralized model name (e.g. `Address` becomes `Addresses`).
+- `timestamps: true` means the database will maintain creation and update times in the columns specified in the `createdAt` and `updatedAt` (and `deletedAt` if `paranoid: true`) options.
+- `createdAt: 'created_at'` and `updatedAt: 'updated_at'` tracks the creation and update times. Define the attributes as follows:
+    ```
+      created_at: { type: dataTypes.DATE, allowNull: false },
+      updated_at: { type: dataTypes.DATE, allowNull: false },
+    ```
+- `underscored: true` converts camelCased column names to underscored in the database.
+- `indexes` defines an array of indexes e.g. `[ { fields: ['address', 'chain'], unique: true } ... ]`.
+- `defaultScope: { attributes: { exclude: ['verification_token', ...] } }` excludes the list of columns from the data returned by sequelize queries. This is used to hide private data such as identifying information.
+- `scopes: { withPrivateData: {} }` is the conventional way to define an additional `withPrivateData` scope that allows access to all columns. Example of invoking the scope: `models.Address.scope('withPrivateData').findOne(...)`. Used to read or modify sensitive data.
+
+#### Associations
+
+The associate function is our convention for declaring associations between tables. This takes place after table definition.
+
+Sequelize supports four different types of associations (see [docs](https://sequelize.org/docs/v6/core-concepts/assocs/)): `belongsTo`, `hasOne`, `belongsToMany`, and `hasMany`. By convention, we define foreign keys as `other_table_id`.
+
+Example of an explicit association:
+
+```
+models.Address.belongsTo(models.User, {
+  foreignKey: 'user_id',
+  targetKey: 'id',
+});
+```
+
+Sequelize supports many-to-many associations via "through tables", where a third table stores many-to-many relationship mappings between two tables. Sequelize supports this directly via the `through` syntax, e.g.:
+
+```
+models.Address.belongsToMany(models.Thread, {
+  through: models.Collaboration,
+  as: 'collaboration',
+});
+```
+
+**The use of new through tables for many-to-many associations is discouraged. Documentation here is for legacy purposes.**
 
 ## Model Usage
 
