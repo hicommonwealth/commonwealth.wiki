@@ -13,3 +13,10 @@ Sprints are grouped into 2 cycles of 6 sprints each in a quarter plus an extra s
 
 # Submitting PRs 
 
+Once the story you are working on is ready to be merged into the codebase, put up a Pull Request, making sure to add which story the PR closes (under the development sidebar on the right of the PR page.) If the PR closes multiple stories, even better, however, please do not add 'additional' stories to a PR, but only if a given change resolves multiple issues. 
+
+In general, PRs should be atomic and "as simple as possible (but no simpler)" to quote Einstein [1933] and all open PRs should be fully mergeable without leaving anything in a broken state. 
+
+NB. We are using the new "Unchanged Files Check Annotations" which means that annotations you did not change in your commits has errors and needs to be corrected. Generally these will be unused imports or types that will need to be fixed. As we have repeatedly said WRT code cleanup, if your code is touching something that needs debugging or just makes you unhappy, please fix and include in your PR. 
+
+So, please do catch any errors that are raised in CICD Check Annotations, and resubmit your PR. 
