@@ -15,6 +15,7 @@
   - [React Notes](react-notes)
   - [Package.json Scripts](https://github.com/hicommonwealth/commonwealth/wiki/Package.json-Scripts)
   - [Custom Domains](custom-domains)
+  - [Testing Environments](testing-environments)
 
 **Current Roadmap**
 - [All Milestones](milestones)
