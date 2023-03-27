@@ -27,7 +27,7 @@ From here API routes can be used and the private chain can be used as an RPC hos
 
 To run each service locally the follow this process from the chain-testing dir:
 1. run `npm install`
-2. Add the host `chain   127.0.0.1` to `/etc/hosts`
+2. Add the host `127.0.0.1       chain` to `/etc/hosts`
 3. run `yarn run ganache`
 4. Specify Host port for API ie `export CHAIN_PORT=3000`
 5. Specify that ganache should be used `export RPC_HOST=ganache`
