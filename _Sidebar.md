@@ -11,6 +11,7 @@
   - [Express to OpenAPI](express-openapi-generator)
 
 **Services & Tooling**
+  - [Sequelize](sequelize)
   - [Discobot](discobot)
   - [React Notes](react-notes)
   - [Package.json Scripts](https://github.com/hicommonwealth/commonwealth/wiki/Package.json-Scripts)
