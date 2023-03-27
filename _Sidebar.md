@@ -3,7 +3,7 @@
   - [Code Requirements](code-requirements)
   - [Ways of Working](ways-of-working)
   - [Sprint Cadence](sprint-cadence)
-  - [Migration Best Practices](migration-best-practices)
+  - [Migration Best Practices](database-migrations)
 
 **API Gateway**
   - [Kong](kong)
