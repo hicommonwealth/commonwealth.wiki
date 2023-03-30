@@ -1,9 +1,9 @@
-t/k
-
-299
-https://dashboard.heroku.com/apps/commonwealth-staging2/activity/releases/299
+This page t/k. In the intirim, a few guideposts: 
 
 
-## Things we don't do:
-- Close your own PR
-- Change the title or description of someone else's Github story without telling them. 
+
+### Things we hope are obvious.
+
+- Everything being worked on must be associated with a ticket, and it must be set to in progress. 
+- Close your own PR, if it's ready for QA, mention a reviewer in a comment specifically, or complain in the channel. 
+- Please don't mutate the title or description of someone else's Github story, espesh without telling them. 
