@@ -12,10 +12,13 @@ _Most teams use **Linear scales…** But, those who use Fibonacci scales tend 
 1. The associated branch name should be the Github issue number, prepended to your name and followed by the title slug. 
 1. When you create PR, add issue # to PR (under development) which should automagically move your card on the board (as well as other useful side effects.) 
 
-### Story Points
+### Story Point Estimation
 1. We use fibonacci points. (Not "Chakra" points.) 
 1. Stories of any point value ***may*** be broken out into subtasks.
 1. Stories of more than 3 points ***must*** be broken out into subtasks.
+1. Please add point estimations to your stories before moving them to In Progress. 
+1. Better if you can have all your Teed Up stories estimated. 
+1. When you complete the work* if original estimation was off, do not mutate it in place. Instead, add the correct estimation as a comment to the issue with a short explanation. 
 
 ### Blockers
 A story is not considered to be blocked unless it is marked as such. So the statement  “so-and-so is blocked on x” is nonsensical if the issue doesn’t have the blocked label. One reason for this is that in the majority of cases, it’s not that the developer is blocked and the story just wasn’t updated, but rather work is not actually blocked, but rather someone mistakenly believes work is blocked owing to a miscommunication. 
