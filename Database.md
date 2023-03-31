@@ -1,9 +1,13 @@
 ## Heroku
 
-## Heroku Database plans
+## Current Data Plans & Tiers
+**Heroku Database plans**
 https://devcenter.heroku.com/articles/heroku-postgres-plans
 
-We are definit
+**Our Current Plan**
+https://data.heroku.com/.  
+<img width="800" alt="image" src="https://user-images.githubusercontent.com/4791635/229220173-867abd05-ba40-456a-93a5-3e910e4ffe2b.png">
+
 
 ### Scenario: Add follower DB
 - provision new database using `heroku addons:create` use `--follow` flag to indicate master & specify target environment for new database using `-a`
