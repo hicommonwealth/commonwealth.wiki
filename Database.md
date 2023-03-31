@@ -1,5 +1,10 @@
 ## Heroku
 
+## Heroku Database plans
+https://devcenter.heroku.com/articles/heroku-postgres-plans
+
+We are definit
+
 ### Scenario: Add follower DB
 - provision new database using `heroku addons:create` use `--follow` flag to indicate master & specify target environment for new database using `-a`
 - Database provisioning will take 3-5 minutes and additional 10-15 minutes to catch up to master
@@ -20,5 +25,6 @@ heroku pg:info -a commonwealth-beta
 
 ## Scenario: Change DB Plan Heroku
 https://devcenter.heroku.com/articles/updating-heroku-postgres-databases
+Need small maintenance downtime
 
 
