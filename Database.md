@@ -1,0 +1,24 @@
+## Heroku
+
+### Scenario: Add follower DB
+- provision new database using `heroku addons:create` use `--follow` flag to indicate master & specify target environment for new database using `-a`
+- Database provisioning will take 3-5 minutes and additional 10-15 minutes to catch up to master
+
+```bash
+# find `Add on` name of DATABASE_URL - using pg:info on prod app
+heroku pg:info -a commonwealthapp
+
+# provision & marks it master with --follow, using `Add on` property from previous command
+heroku addons:create heroku-postgresql:standard-0 --follow postgresql-clear-46785 -a commonwealth-beta
+
+# confirm new color name of database provisioned in previous command eg - HEROKU_POSTGRESQL_MAROON_URL
+heroku config:set CW_READ_DB $(heroku config:get HEROKU_POSTGRESQL_MAROON_URL -a commonwealth-beta)
+
+# check status of follower - `Behind By:` info from the following command output
+heroku pg:info -a commonwealth-beta
+```
+
+## Scenario: Change DB Plan Heroku
+https://devcenter.heroku.com/articles/updating-heroku-postgres-databases
+
+
