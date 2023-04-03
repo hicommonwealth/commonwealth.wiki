@@ -32,3 +32,12 @@ https://devcenter.heroku.com/articles/updating-heroku-postgres-databases
 Need small maintenance downtime
 
 
+## Scenario: Destroy / Delete a Database
+https://devcenter.heroku.com/articles/heroku-postgresql#removing-the-add-on
+<img width="771" alt="image" src="https://user-images.githubusercontent.com/4791635/229538904-f4a1f169-453f-4c64-8ff1-231d480ebacf.png">
+
+## Backups & Schedule
+https://devcenter.heroku.com/articles/heroku-postgres-backups
+
+
+
