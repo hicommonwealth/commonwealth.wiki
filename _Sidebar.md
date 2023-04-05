@@ -18,6 +18,7 @@
   - [Custom Domains](custom-domains)
   - [Testing Environments](testing-environments)
   - [Database](database)
+  - [Wallet Support](wallet-support)
 
 **Current Roadmap**
 - [All Milestones](milestones)
