@@ -39,5 +39,8 @@ https://devcenter.heroku.com/articles/heroku-postgresql#removing-the-add-on
 ## Backups & Schedule
 https://devcenter.heroku.com/articles/heroku-postgres-backups
 
+## HEROKU DATADOG DATABASE MONITORING HEROKU GUIDE
+https://docs.datadoghq.com/database_monitoring/guide/heroku-postgres/#pagetitle
+
 
 
