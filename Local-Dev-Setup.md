@@ -13,6 +13,9 @@ brew install node yarn postgresql
 brew install rabbitmq
 brew install nvm
 arch -arm64 brew install python@3.9
+
+# install psql & rabbitmqctl in your path
+export PATH=/opt/homebrew/bin/psql:/usr/local/opt/rabbitmq/sbin:$PATH
 ```
 
 
