@@ -25,6 +25,21 @@ This is the starter page for the Commonwealth Code Style Guide. Here we document
 
     **********************************************Do not import `server/` on the client.**
 
+## Commenting 
+- Use comments to provide context and explain _why_ something is being done, not just 'what' is being done. This helps future developers understand the purpose and intent of the code.
+
+- Use descriptive variable and function names to reduce the need for comments by making the code more self-explanatory.
+
+- Place comments above the code they describe. 
+
+- Use inline comments for explaining complex or non-obvious code, sparingly, and only when necessary.
+
+- Use JSDoc comments to document functions, classes, and interfaces. This includes describing the purpose of the function or class, the parameters it takes, the return value (if any), and any exceptions it may throw. This will allow us to automatically generate codebase documentation. 
+
+- Use consistent formatting for comments. We don't yet have a code commenting style guide for Commonwealth, so it's up to you to maintain consistency (until we get that.) 
+
+- We also use Prettier library to format our codebase. t/k adding documentation for how Prettier runs in CICD and how to format/lint code locally. 
+
 ## Linting
 ### Commands
 All linting commands should be run from root.
