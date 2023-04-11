@@ -42,8 +42,3 @@ The smart contracts currently supported for Contract Action Templates are:
         - Proposal Processing
         - Rage Quit
         - Update Delegates
-    
-    [[Default Templates for Launch](https://www.notion.so/Default-Templates-for-Launch-8d81b1823dcc4a66837af98349880ec5)](https://www.notion.so/Default-Templates-for-Launch-8d81b1823dcc4a66837af98349880ec5)
-    
-- Design Decision Made
-    - Contract Address required for usage (needs to know where the tx, created by the template, is going to be directed)
