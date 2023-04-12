@@ -28,13 +28,11 @@ docker-compose up --scale compose-db=1 -d # this will install postgres,mq,redis
 ### Install Packages & Load Data
 Setup 3.9 python as default - before install node packages using pipfile in root folder
 ```bash
-pipenv shell
+pipenv shell #equivalent of NVM for node - to select default python in shell
 cd packages/commonwealth
 yarn install
 yarn dump-db
-yarn reset-db
-yarn load-db
-yarn migrate-db # optional if using latest dump
+yarn db-all #yarn reset-db;yarn load-db; yarn migrate-db;
 ```
 
 ### Setup Environment Variables
@@ -47,5 +45,6 @@ NO_CLIENT=false #if you like to run local react app
 ### Start
 
 ```bash
-yarn start #listen port 8080
+yarn build-all
+yarn start-all #listen port 8080
 ```
