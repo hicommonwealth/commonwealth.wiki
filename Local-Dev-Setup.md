@@ -38,13 +38,17 @@ yarn db-all #yarn reset-db;yarn load-db; yarn migrate-db;
 ### Setup Environment Variables
 In .env
 
-```
+```bash
 NO_CLIENT=false #if you like to run local react app
+```
+
+### Build
+```bash
+yarn build-all
 ```
 
 ### Start
 
 ```bash
-yarn build-all
 yarn start-all #listen port 8080
 ```
