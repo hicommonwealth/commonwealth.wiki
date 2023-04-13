@@ -90,10 +90,9 @@ select * from FROM pg_stat_statements
 SELECT * FROM pg_locks
 
 -- table stats
-select schemaname,relname,seq_scan,idx_scan 
+select * 
 from pg_stat_all_tables 
 where schemaname='public'
-
 
 ```
 
@@ -147,11 +146,18 @@ join pg_class on pg_locks.relation = pg_class.oid
 join pg_stat_activity on pg_locks.pid = pg_stat_activity.pid
 
 --tables with most activity
-select schemaname,relname,seq_scan,idx_scan 
+select schemaname,relname,seq_scan,idx_scan
 from pg_stat_all_tables 
 where schemaname='public'
 order by coalesce(seq_scan,0)+coalesce(idx_scan,0) desc 
 limit 5;
+
+-- tables missing idx fetch
+select relid, schemaname, relname, seq_scan, seq_tup_read, idx_scan, idx_tup_fetch
+from pg_stat_all_tables 
+where schemaname='public'
+and  idx_tup_fetch=0
+order by seq_tup_read DESC
 
 -- 
 select datname, count(*) from pg_stat_activity group by datname;
