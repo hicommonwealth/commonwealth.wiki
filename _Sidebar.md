@@ -19,6 +19,7 @@
   - [Testing Environments](testing-environments)
   - [Local Dev Setup](local-dev-setup)
   - [Database](database)
+  - [Database Monitoring](database-monitoring)
   - [Wallet Support](wallet-support)
 
 **Current Roadmap**
