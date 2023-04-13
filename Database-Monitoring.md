@@ -10,6 +10,15 @@ cd packages/commonwealth
 yarn datadog-db-setup commonwealth-staging
 ```
 
+## Datadog Postgres Dashboards
+[Postgres Metrics Dashboard](https://us5.datadoghq.com/dash/integration/150/postgres---metrics)
+<img width="1429" alt="image" src="https://user-images.githubusercontent.com/4791635/231848762-461e4a24-845c-4cc8-bf41-54a9fc8c1687.png">
+
+[Postgres Overview](https://us5.datadoghq.com/dash/integration/149/postgres---overview)
+- TODO: No data in - Resource Utilization, Locks, Throughput, Replication, Checkpoints, Logs
+<img width="1429" alt="image" src="https://user-images.githubusercontent.com/4791635/231849089-4ff8e39c-af59-4363-83b5-d6fe1f0fb23f.png">
+
+
 ## Local Database Monitoring
 
 ### [PGAdmin4](https://www.pgadmin.org/docs/pgadmin4/development/tabbed_browser.html)
