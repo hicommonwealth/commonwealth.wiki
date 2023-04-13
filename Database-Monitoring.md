@@ -1,3 +1,40 @@
+## PSQL Schema Inspection
+
+### How to connect
+```bash
+heroku pg:psql postgresql-clear-46785 -a commonwealth-staging
+```
+
+### About DB
+We are currently using Postgres 13.10
+```SQL
+-- general info
+SELECT current_database(), current_user, inet_server_addr(), inet_server_port(), version()
+
+-- uptime
+select extract(epoch from current_timestamp - pg_postmaster_start_time()) as uptime
+```
+
+### Schema
+```
+-- schema definition of particular object
+\d "Subscriptions"
+
+-- all foreign keys
+SELECT conrelid::regclass AS table_name,  
+conname AS foreign_key, 
+pg_get_constraintdef(oid)  
+FROM   pg_constraint                                                                                                                                                                                        WHERE  contype = 'f'                                                                                                                                                                                        AND    connamespace = 'public'::regnamespace                                                                                                                                                                
+ORDER  BY conrelid::regclass::text, contype DESC;
+
+-- all indexes
+SELECT                                                                                                                                                                              tablename,                                                                                                                                                                                                  indexname,                                                                                                                                                                                                  indexdef                                                                                                                                                                                                FROM                                                                                                                                                                                                            pg_indexes                                                                                                                                                                                              WHERE                                                                                                                                                                                                           schemaname = 'public'                                                                                                                                                                                   ORDER BY                                                                                                                                                                                                        tablename,                                                                                                                                                                                                  indexname;
+
+```
+
+
+
+
 ## Setup Datadog-Heroku Postgres Monitoring 
 [Heroku Postgres Datadog Setup Guide](https://docs.datadoghq.com/database_monitoring/guide/heroku-postgres/#pagetitle)
  - Added new Datadog folder - with postgres config `datadog/conf.d/postgres.yaml` and `prerun.sh` to grab right credentials for Datadog at runtime.
@@ -36,6 +73,8 @@ https://dba.stackexchange.com/a/193239
 
 
 ## Helper Queries
+
+https://www.postgresql.org/docs/current/monitoring-stats.html
 
 ### Major Tables
 
@@ -112,5 +151,11 @@ from pg_stat_all_tables
 where schemaname='public'
 order by coalesce(seq_scan,0)+coalesce(idx_scan,0) desc 
 limit 5;
+
+-- 
+select datname, count(*) from pg_stat_activity group by datname;
+
+-- 
+SELECT mode,COUNT(mode) FROM pg_locks GROUP BY mode ORDER BY mode;
 ```
 
