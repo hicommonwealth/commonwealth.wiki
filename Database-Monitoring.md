@@ -28,6 +28,7 @@ yarn datadog-db-setup commonwealth-staging
 <img width="1188" alt="image" src="https://user-images.githubusercontent.com/4791635/231845127-67082082-04c3-4dc6-8013-c1e9e4191e47.png">
 
 - Table Stats
+https://dba.stackexchange.com/a/193239
 <img width="1430" alt="image" src="https://user-images.githubusercontent.com/4791635/231845241-03319fef-ee70-4af6-ad46-3b17e5a651f0.png">
 
 - Dashboard - based of pg_activity
@@ -47,6 +48,13 @@ select * from FROM pg_stat_statements
 
 -- locks table
 SELECT * FROM pg_locks
+
+-- table stats
+select schemaname,relname,seq_scan,idx_scan 
+from pg_stat_all_tables 
+where schemaname='public'
+
+
 ```
 
 ### Queries - Using tables above
@@ -97,5 +105,12 @@ select
 from pg_locks
 join pg_class on pg_locks.relation = pg_class.oid
 join pg_stat_activity on pg_locks.pid = pg_stat_activity.pid
+
+--tables with most activity
+select schemaname,relname,seq_scan,idx_scan 
+from pg_stat_all_tables 
+where schemaname='public'
+order by coalesce(seq_scan,0)+coalesce(idx_scan,0) desc 
+limit 5;
 ```
 
