@@ -21,6 +21,7 @@
   - [Database](database)
   - [Database Monitoring](database-monitoring)
   - [Wallet Support](wallet-support)
+  - [Devnet](devnet)
 
 **Current Roadmap**
 - [All Milestones](milestones)
