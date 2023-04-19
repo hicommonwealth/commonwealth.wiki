@@ -23,3 +23,14 @@ How to [deploy updates](https://dashboard.heroku.com/apps/cosmos-devnet/deploy/h
 3. Commit any changes you want to make to the dockerfile, bootstrap.sh, etc.
 4. To apply your changes to the heroku app, `git push heroku main`
 5. A new build and deployment will be triggered.
+
+Local Dev CSDK:   
+If you ever require to run devnet locally on your machine, there are three helper scripts
+```
+yarn cosmos:build # build & start first time only
+yarn cosmos:start # start - if you have pre-built image
+yarn cosmos:stop  # stop container
+```
+Browse to these
+* http://localhost:5050/rpc
+* http://localhost:5050/lcd/
