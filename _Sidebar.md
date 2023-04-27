@@ -39,6 +39,8 @@
   - [Contract Components Kit](cck)
 - [Rules Engine](rules-module)
 - [Environment Variables](https://github.com/hicommonwealth/commonwealth/wiki/Environment-Variables)
+- [Caching](caching)
+
 
 
 **Chain Events**
