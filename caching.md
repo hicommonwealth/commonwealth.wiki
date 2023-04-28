@@ -2,18 +2,18 @@
 <img width="658" alt="image" src="https://user-images.githubusercontent.com/4791635/235123601-d3cc3342-64b8-48fb-b42c-36c6049490ae.png">
 
 ## Cache Opportunities
-- Route Level eg. query responses to user queries /api/viewGlobalActivity
+- App Route Level responses eg. query responses to user queries /api/viewGlobalActivity
 - Blockchain Query Responses - Snapshots/Linked Proposals etc
 - Database Query Responses
 
 ## Caching Consideration
-
 [Amazon General Redis Caching Doc](https://docs.aws.amazon.com/whitepapers/latest/database-caching-strategies-using-redis)
 
-Caching in general can provide performance improvements but does not guarantee correctness.
-
+- Caching in general can provide performance improvements but does not guarantee correctness.
 As famous saying goes:
 "There are only two hard things in Computer Science: cache invalidation and naming things."
+
+- Reading "Stale Data" from cache - can create many hard to find bugs and potential bad persistent data
 
 ### Route Level
 - Choosing a right TTL could be very important, as app data is highly transactional
@@ -30,9 +30,12 @@ As famous saying goes:
   await req.user.save();
 ```
 
-- 
-   - Breakdown hybrid endpoints eg. /api/status is one of most frequently called endpoint
-   - `/api/status` contains both large amount of generic data + small amount of user related
+- Hybrid Data - Generic Data + User specific data
+   - Breakdown hybrid data endpoints eg. `/api/status` is one of most frequently called endpoint
+   - `/api/status` contains both large amount of generic data + small amount of user related data eg. its contains subscriptions data, user can join new community and if cache response using random TTL, we will keep showing him 0 communities joined
+   - Potential refactoring - Breakdown request to two endpoints
+     - /api/status -> to contain only generic app data - which can be cached more effectively at route level
+     - /api/user/status -> to contain only user specific data - which can be query
 
 - Don't break permission model
 ```
