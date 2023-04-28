@@ -1,5 +1,9 @@
-
 # Query Optimization
+
+## Frequent queries
+- Potential Caching Opportunity 
+  - if stale data is fine, decide on TTL & cache 
+  Eg. /viewGlobalActivity
 
 ## Slow Deletes
 - Refactor foreign key constraints to prevent slow cascade delete
