@@ -81,10 +81,10 @@ models.Chain.findAll({
 
 ## Cache Strategies
 https://docs.aws.amazon.com/whitepapers/latest/database-caching-strategies-using-redis/caching-patterns.html
-- Cache-Aside (Lazy Loading)
- - Read cache if data hit else miss
-- Write-Through
- - on updates updates cache too
+- Cache-Aside (Lazy Loading).   
+  - Read cache if data hit else miss
+- Write-Through. 
+  - on updates updates cache too
 
 
 ## Cache Invalidation Techniques
