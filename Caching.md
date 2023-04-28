@@ -37,7 +37,7 @@ As famous saying goes:
      - /api/status -> to contain only generic app data - which can be cached more effectively at route level
      - /api/user/status -> to contain only user specific data - which can be query
 
-- Don't break permission model
+- Don't break permission model eg. don't serve cached response to non-logged in user if endpoint needs to be protected for logged in user only
 ```
 if (!req.user) {
     return next(new AppError(Errors.NotLoggedIn));
