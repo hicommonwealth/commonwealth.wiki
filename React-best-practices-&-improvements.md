@@ -1,4 +1,3 @@
-# React best practices & improvements
 
 - ⚠️ This file intentionally does not say anything about the state management as this is a different story
 
