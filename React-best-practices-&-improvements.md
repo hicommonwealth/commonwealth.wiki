@@ -74,8 +74,13 @@ Suggestions for change:
 ```tsx
 // file Component.ts
 
-const Component = ({ title, id }: Interface) => {
-  const { items, loadItems } = useComponent;
+interface ComponentProps = {
+  title: string;
+  id: number;
+}
+
+const Component = ({ title, id }: ComponentProps) => {
+  const { items, loadItems } = useComponent();
 
   const handleClick = () => {
     loadItems();
