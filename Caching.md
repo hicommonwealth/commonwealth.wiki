@@ -90,3 +90,78 @@ https://docs.aws.amazon.com/whitepapers/latest/database-caching-strategies-using
 ## Cache Invalidation Techniques
 - **TTL based** - can be error prone
 - **Write-through** - invalidate related entries on updates to underlying data
+
+
+# USAGE
+
+## Config
+It is enabled by default, `DISABLE_CACHE=TRUE` in while deploying your app will disable caching middleware
+
+## Route Level Caching Example Usage
+
+**TTL**    
+- Duration specify in seconds
+- return duration as null to skip caching for particular request
+- return duration as 0 to cache forever
+
+**Key**     
+- default key for any path is `req.originalUrl`
+- return key as null to skip caching for particular request
+
+**Namespace: Scope of caching**. 
+- Key Names follow pattern <GLOBAL_NAMESPACE>[<USER_NAMESPACE>]route_path_or_someotheridentifier
+   - Global
+     Example All keys for Routes starts with `ROUTE_RESPONSE`, if response is global and same for all users eg `ROUTE_RESPONSE_/viewGlobalActivity`
+   - User Level     
+     If query response is user specific consider adding user specific info to key example `ROUTE_RESPONSE:User<req.user.id>` eg. `ROUTE_RESPONSE:User1279_viewUserActivity`
+  
+**Key Generator Functions**.  
+There three utility functions available as sample, feel free to add your own custom function 
+- defaultKeyGenerator 
+  - Good for global routes eg. `/viewGlobalActivity` 
+  - It return `${req.originalUrl}` as key and get combined with namespace to generate full key
+
+- defaultUserKeyGenerator
+   - User specific response consider this as your key generator function eg `/viewUserActitivity`
+   - If user is logged in auth middleware will attach user to req object.   
+     It checks for `req.user` object if it finds that it returns `user:${user.id}_${req.originalUrl}` 
+
+- lookupKeyDurationInReq
+  - You may require `req.body` or `req.params` to generate dynamic Key & Duration based on request object
+  - Add your own middleware to generate custom key and duration and attach it to request object
+  - This function will look for `req.cacheKey` & `req.cacheDuration` properties attach to request object by previous middleware, if either is null, will skip caching response of that particular request
+  
+**Basic Usage**    
+Add caching as middleware while setting up your route handler
+Here is `cacheDecorator.cacheMiddleware(3)`, it will cache values for 3 seconds
+```
+  app.get(CACHE_ENDPOINTS.JSON, cacheDecorator.cacheMiddleware(3), async (req, res) => {
+    log.info(`${CACHE_ENDPOINTS.JSON} called`);
+    res.json({ 'message': 'cachedummy response' });
+  });
+```
+
+**Customize key & duration**    
+Example customize key & duration based on route body or param
+- Use `lookupKeyDurationInReq` as key generator
+- Attach `cacheKey` & `cacheDuration` to request object
+```
+  app.post(CACHE_ENDPOINTS.CUSTOM_KEY_DURATION, (req: CustomRequest, res, next) => {
+    log.info(`${CACHE_ENDPOINTS.CUSTOM_KEY_DURATION} called`);
+    const body = req.body;
+    if (!body || !body.duration || !body.key) {
+      return next();
+    }
+    req.cacheKey = body.key;
+    req.cacheDuration = body.duration;
+    return next();
+  }, cacheDecorator.cacheMiddleware(3, lookupKeyDurationInReq), async (req, res) => {
+    res.json(req.body);
+  });
+```
+
+**Skip Cache**     
+Use Cache control header to skip caching 
+`Cache-Control: no-cache` caching can be disabled for particular request by adding this request header to your request.     
+- It can provide a quick way to skip caching, without changing code.  
+- Example - while writing tests you would like to skip caching, add this header to all your requests from tests if you would like
