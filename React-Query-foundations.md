@@ -35,7 +35,7 @@ Like any solution, React-Query has its strengths and weaknesses.
 
 ## Gameplan
 
-At first glance, React-Query does not seem to be too complicated to use. On the other hand, it has a lot of configuration possibilities. Then there is the issue of how to replace controllers and stores, and how to build a proper structure of directories, files, etc. [[This short PR](https://github.com/hicommonwealth/commonwealth/pull/3741)](https://github.com/hicommonwealth/commonwealth/pull/3741) presents the migration of a small piece of store and shows how much things need to be thought through to properly implement React-Query. That's why the first PRs are crucial to properly prepare the foundation for broader implementation.
+At first glance, React-Query does not seem to be too complicated to use. On the other hand, it has a lot of configuration possibilities. Then there is the issue of how to replace controllers and stores, and how to build a proper structure of directories, files, etc. [This short PR](https://github.com/hicommonwealth/commonwealth/pull/3741) presents the migration of a small piece of store and shows how much things need to be thought through to properly implement React-Query. That's why the first PRs are crucial to properly prepare the foundation for broader implementation.
 
 - [ ]  Decide on which part of store we want to transfer first.
 (From our perspective - Malik&Marcin - `topics` seems to be good shot, because it is not super complicated, but in the same time it has all CRUD operations so we can figure out both queries and mutations.)
@@ -52,16 +52,16 @@ At first glance, React-Query does not seem to be too complicated to use. On the 
 (This is not final - it should be incrementally adjusted)
 
 - we do not want to use react-query hooks in the components. From now on, we want the components to be responsible for rendering the data, not for handling the business logic. Thus, we want to create custom hooks that will expose react-query hooks and mutations and will be used in the components. For example `useTopics` will have all queries and mutations related to `topics` endpoints.
-[[Example here](https://github.com/hicommonwealth/commonwealth/pull/3741/files#diff-089b03d43833900fae3040e6a7279eb567973b0ec5739153ee05292e0f0ac414)](https://github.com/hicommonwealth/commonwealth/pull/3741/files#diff-089b03d43833900fae3040e6a7279eb567973b0ec5739153ee05292e0f0ac414)
+[Example here](https://github.com/hicommonwealth/commonwealth/pull/3741/files#diff-089b03d43833900fae3040e6a7279eb567973b0ec5739153ee05292e0f0ac414)
 - Each query is identified by the `queryKey`. We need to build an easy approach to use queryKey effectively. There is an idea how to do this, but it needs evaluation:
-    - Each backend route as a base for the query key: [[check comment](https://github.com/hicommonwealth/commonwealth/pull/3741/files#r1186838388)](https://github.com/hicommonwealth/commonwealth/pull/3741/files#r1186838388)
+    - Each backend route as a base for the query key: [check comment](https://github.com/hicommonwealth/commonwealth/pull/3741/files#r1186838388)
 - We must not use jQuery for API calls. We use axios and we want to get rid of jQuery eventually.
 - optimistic update seems to add boilerplate and complexity to the code. Ideally, we should have custom hook which will be used instead of `useMutation` and it will be responsible for handling optimistic update by default eg `useOptimisticMutation`
-[[See the comment](https://github.com/hicommonwealth/commonwealth/pull/3741/files#r1186518881)](https://github.com/hicommonwealth/commonwealth/pull/3741/files#r1186518881)
+[See the comment](https://github.com/hicommonwealth/commonwealth/pull/3741/files#r1186518881)
 - naming convention for queries and mutations:
     - Queries are for GET, so `const getTopicQuery = useQuery()`
     - Mutations are for PUT, POST and DELETE so const `editTopicMutation = useMutation()`, `const createTopicMutation = useMutation()` etc
 - we should create and use methods for modifying arrays to avoid repeating code over and over again eg in optimistic updates. We can use methods from loadash.
-[[See comment](https://github.com/hicommonwealth/commonwealth/pull/3741/files#r1186842517)](https://github.com/hicommonwealth/commonwealth/pull/3741/files#r1186842517)
+[See comment](https://github.com/hicommonwealth/commonwealth/pull/3741/files#r1186842517)
 - we should use default `staleTime` and `cacheTime` at the beginning as they work pretty nice out of the box. Later on we can play around with these values to adjust it to our needs.
-[[See comment](https://github.com/hicommonwealth/commonwealth/pull/3741/files#r1186839947)](https://github.com/hicommonwealth/commonwealth/pull/3741/files#r1186839947)
+[See comment](https://github.com/hicommonwealth/commonwealth/pull/3741/files#r1186839947)
