@@ -27,4 +27,9 @@ Go to https://whateveryouwant.com and verify that it loads as expected (you migh
 Airplane has a [task](https://app.airplane.dev/runbooks/rbk20220809zm9b1vxoi7e) set up to automate the process of adding a custom domain in 3 stages. 
 1. Updates the Chain entry to reflect the new custom domain.
 2. Hit heroku /domains endpoint, which spins up a DNS target and is returned to the airplane user. At this step, the DNS target must be shared with the customer and a confirmation that they have added a CNAME record must be obtained.
-3. Refreshes the Heroku ACM via the heroku CLI. This is manually performed after step 2 is complete. 
+3. Refreshes the Heroku ACM via the heroku CLI. This is manually performed after step 2 is complete.
+
+## Workflow
+1. A DNS target is made for the custom domain in heroku.
+2. The domain is put in the "Chains" table under the custom_domain column
+3. When a client makes a request to the custom domain, our customDomainRoutes.tsx routes paths to not need the scope, passes scope into the component
