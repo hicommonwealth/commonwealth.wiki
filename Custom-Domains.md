@@ -15,6 +15,14 @@ local-ssl-proxy --source 443 --target 8080
 
 Go to https://whateveryouwant.com and verify that it loads as expected (you might need to bypass the cert restrictions).
 
+## Staging Testing
+
+1. In heroku, for some staging environment create a custom domain for [custom-domain]
+
+2. In the DNS manager for [custom-domain], add a CNAME to point it to the staging environments custom domain
+
+3. Run ```heroku pg:psql -c "update \"Chains\" set custom_domain = '[custom-domain]' where id = '[chain-to-test]' -a [staging-environment-name]"```
+
 ## Heroku
 
 1. Go to heroku > settings > custom domain section
