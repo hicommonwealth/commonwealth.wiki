@@ -21,7 +21,7 @@ Go to https://whateveryouwant.com and verify that it loads as expected (you migh
 
 2. In the DNS manager for [custom-domain], add a CNAME to point it to the staging environments custom domain
 
-3. Run ```heroku pg:psql -c "update \"Chains\" set custom_domain = '[custom-domain]' where id = '[chain-to-test]' -a [staging-environment-name]"```
+3. Run ```heroku pg:psql -c "update \"Chains\" set custom_domain = '[custom-domain]' where id = '[chain-to-test]' -app=[staging-environment-name]"```
 
 ## Heroku
 
