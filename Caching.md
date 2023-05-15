@@ -165,3 +165,109 @@ Use Cache control header to skip caching
 `Cache-Control: no-cache` caching can be disabled for particular request by adding this request header to your request.     
 - It can provide a quick way to skip caching, without changing code.  
 - Example - while writing tests you would like to skip caching, add this header to all your requests from tests if you would like
+
+
+## Wrap Functions for caching
+
+**Scenario 1:** `Slow Function`
+If we have a slow function, which is good candidate for caching or prefetching then consider wrapping the function.
+Cache wrapping will check cache first before re-executing the slow query.
+```
+const slowGoodCachingCandidateFn = async () => 'new-result';
+const key = 'test-key';
+const duration = 60;
+
+const wrapFn = cacheDecorator.cacheWrap(
+            false,
+            slowGoodCachingCandidateFn,
+            key,
+            duration,
+            RedisNamespaces.Function_Response
+);
+```
+`wrapFn` can be used as drop-in replacement of original function.
+
+
+**Scenario 2:** `Decompose Function` - slow + fast
+There is a function which has both slow parts which are cacheable, and fast parts which are not cacheable.
+And function can easily be broken down into two parts:
+
+Example:
+```
+fn(args){
+  compute_slow_parts inline
+    ....
+  compute_fast_parts inline
+    ....
+  return {
+    slowPartResult,
+    fastPartResult
+  }
+}
+```
+
+**Refactor function above like this:**
+```
+compute_slow_parts_fn(args) {
+..body
+}
+const wrapFn = cacheDecorator.cacheWrap(...)
+
+fn(args){
+  // drop-in replacement 
+  // wrapFn will read result from cache
+     -  will be read from cache if not expired, 
+     - and will be written back when computed fresh again automatically
+  const slowPartResult =  = wrapFn()
+  compute_slow_parts inline
+    ....
+  compute_fast_parts inline
+    ....
+  return {
+    slowPartResult,
+    fastPartResult
+  }
+}
+```
+
+
+
+## Background Task Runner - Pre-fetching/ Refreshing result periodically
+
+**Scenario:** Good candidate to be run in background.
+- We don't need to compute this for every user
+- Endpoint is not parameterized, we don't need user input to compute the result
+- eg. Global Activity - can be fetched periodically on schedule - to always serve seemingly fresh result to user
+
+Using `caheWrap` example from above:
+First parameter of `cacheWrap` is boolean, if we want to skip cache lookup and instead want to override result in cache
+We can call `cacheWrap` with first parameter as `true`
+```
+const wrapFnOverride = cacheDecorator.cacheWrap(
+            true,
+            slowGoodCachingCandidateFn,
+            key,
+            duration,
+            RedisNamespaces.Function_Response
+);
+
+daemon.startTask(
+        'myWrapFnLabel',
+        async () => await this.wrapFnOverride(...args),
+        duration
+      );
+```
+
+
+
+```
+
+
+
+
+
+
+
+
+
+
