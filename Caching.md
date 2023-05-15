@@ -241,7 +241,9 @@ fn(args){
 
 Using `caheWrap` example from above:
 First parameter of `cacheWrap` is boolean, if we want to skip cache lookup and instead want to override result in cache
-We can call `cacheWrap` with first parameter as `true`
+
+**Prepare Function to run as background task**
+call `cacheWrap` with first parameter as `true`
 ```
 const wrapFnOverride = cacheDecorator.cacheWrap(
             true,
@@ -250,7 +252,12 @@ const wrapFnOverride = cacheDecorator.cacheWrap(
             duration,
             RedisNamespaces.Function_Response
 );
+```
 
+**Start a background task**
+- It adds function to run on fixed interval
+- It also run it immediately for the first time
+```
 daemon.startTask(
         'myWrapFnLabel',
         async () => await this.wrapFnOverride(...args),
@@ -258,9 +265,25 @@ daemon.startTask(
       );
 ```
 
-
-
+**Task Signature**
+Daemon can only accept function with no param
+- basically, args need to be bound in advance
+- change your function to format, here `..args` are bound from closure/context from where we call `daemon.startTask`
 ```
+() => wrapOverrideFn(..args)
+```
+
+**Daemon Error Handling**
+It clears the task automatically in case of failure
+
+**Re-adding Daemon Task**
+Re-adding task with same label will cancel the old task & setup new task with same label
+
+**Cancel Task**
+Task can be cancelled using same label if required  `daemon.cancelTask(label)`
+
+
+
 
 
 
