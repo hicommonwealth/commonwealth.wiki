@@ -61,5 +61,13 @@ On comment
 - Adding a comment will trigger `/createComment` and on response we increment the `numOfComments` for the thread in the `store` substore in `threads.ts`
 - Removing a comment will trigger `/deleteComment` and on response we decrement the `numOfComments` for the thread in the `store` substore in `threads.ts`
 
-On creating a poll
-- `/createPoll` api will trigger and on response we update the thread with the active poll status
+On poll
+- The `/getPolls` api will trigger on visit to the thread view page and on response we update the local state of the thread view page.
+- On the `/createPoll` api response we update the thread with the active poll status + the `polls.ts` store. This api is triggered from the thread view page.
+- On the `/deletePoll` api response we update the `polls.ts` store. This api is triggered from the thread view page.
+
+On thread linking
+- The `linking/getLinks` will get triggered on the view threads page. The response is stored in local component state
+- The `linking/addThreadLinks` will add a linked thread to the current thread. The updated state is reflected in the `listingStore` in `threads.ts`
+- The `linking/deleteLinks` will remove a linked thread from the current thread. The updated state is reflected in the `listingStore` in `threads.ts`
+
