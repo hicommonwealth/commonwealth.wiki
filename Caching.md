@@ -230,6 +230,10 @@ fn(args){
 }
 ```
 
+**Dynamic Keys & TTL duration**
+`key` param of `cacheWrap` function can be a key to either return string, or `key(..args)` which returns either string or {cacheKey, cacheDuration}.
+Same arguments as wrapped fn will be passed to custom key generator function.
+
 
 
 ## Background Task Runner - Pre-fetching/ Refreshing result periodically
@@ -281,6 +285,9 @@ Re-adding task with same label will cancel the old task & setup new task with sa
 
 **Cancel Task**
 Task can be cancelled using same label if required  `daemon.cancelTask(label)`
+
+**Constraints**
+- Running background task could be resource intensive, currently background task can be repeated with allowed interval of a 60 seconds or over
 
 
 
