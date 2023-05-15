@@ -1,10 +1,10 @@
-### Purpose
+## Purpose
 This doc describes the current state of thread flow + process logic, in as much detail as possible. 
 
 Providing a solution to improve existing thread workflows is a non-goal of this document.
 
-### Code Audit
-#### Threads init
+## Code Audit
+### Threads init
 
 In `state.ts`
 - The `/status` api responds with recent threads (`recentThreads`) that get stored in `recent_activity.ts` and then used in different parts of the app to sort the communities/chains based on threads count.
