@@ -185,8 +185,8 @@ const wrapFn = cacheDecorator.cacheWrap(
             RedisNamespaces.Function_Response
 );
 ```
-`wrapFn` can be used as drop-in replacement of original function.
 
+`wrapFn` can be used as `drop-in replacement` of original `fn`.
 
 **Scenario 2:** `Decompose Function` - slow + fast
 There is a function which has both slow parts which are cacheable, and fast parts which are not cacheable.
