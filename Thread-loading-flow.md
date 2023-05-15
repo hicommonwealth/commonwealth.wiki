@@ -11,12 +11,8 @@ In `state.ts`
 
 In `IChainAdapter.ts`
 - The `/bulkOffChain` api responds with `numTotalThreads` (used on the `/:community/discussions` page to show the total threads count) and `numVotingThreads` (used on the `/:community/discussions` page on the stages menu filter)
-
-`IChainAdapter.ts` calls a method in `recent_activity.ts`
-- The `/activeThreads` api responds with threads that get stored in the `threads.ts` store in the `overviewStore` sub store key and get used in the `/:community/overview` page to show monthly threads count.
-
-`IChainAdapter.ts` calls a method in `threadsUsersCountAndAvatars.ts`
-- The `/threadsUsersCountAndAvatars` api if given threads as payload will respond with unique users for list of threads(thread_id), first 2 avatars for each group of users and lastly some latest comments. However when called from IChainAdapter this api responds with an empty array since it uses the `listingStore` sub store from `threads.ts` to get pinned threads as payload but at this time the listing store mostly has no pinned threads.
+- `IChainAdapter.ts` calls a method in `recent_activity.ts` -> The `/activeThreads` api responds with threads that get stored in the `threads.ts` store in the `overviewStore` sub store key and get used in the `/:community/overview` page to show monthly threads count.
+- `IChainAdapter.ts` calls a method in `threadsUsersCountAndAvatars.ts` -> The `/threadsUsersCountAndAvatars` api if given threads as payload will respond with unique users for list of threads(thread_id), first 2 avatars for each group of users and lastly some latest comments. However when called from IChainAdapter this api responds with an empty array since it uses the `listingStore` sub store from `threads.ts` to get pinned threads as payload but at this time the listing store mostly has no pinned threads.
 
 `DiscussionsPage.tsx` calls a method in `threads.ts`
 - The `bulkThreads` api responds with 20 threads paginated based on the params provided in payload. These threads are then added to the `store` and `listingStore` substores in the `threads.ts` store which are then used on the `/:community/overview` and on the `/:community/discussions` (only on the `/:community/discussions` page the `store` substore in threads is used as cached data). And more threads on the `/overview` and `/discussions` pages are loaded by this same api. New responses are concatenated with existing ones + duplicates are removed.
