@@ -215,11 +215,7 @@ const wrapFn = cacheDecorator.cacheWrap(...)
 
 fn(args){
   // drop-in replacement 
-  // wrapFn will read result from cache
-     -  will be read from cache if not expired, 
-     - and will be written back when computed fresh again automatically
   const slowPartResult =  = wrapFn()
-  compute_slow_parts inline
     ....
   compute_fast_parts inline
     ....
@@ -289,15 +285,40 @@ Task can be cancelled using same label if required  `daemon.cancelTask(label)`
 **Constraints**
 - Running background task could be resource intensive, currently background task can be repeated with allowed interval of a 60 seconds or over
 
+## Activity - Decorator Helper class
+It hides both cache wrap & daemon from user, it declares both:
+- cacheWrap
+- cacheWrapOverride
+- startTask method - by internally calling daemon.startTask
 
+**Sample Usage:**
+**Method to Wrap**
+```
+const getChainStatus = async (models: DB) => {
+       body....
+}
+```
 
+**Generate Wrapper**
+```
+export const getChainActivity = new Activity(
+  'getChainStatus', //cache label
+  getChainStatus,//method to wrap
+  'getChainStatus', //cache key
+  60 * 5, // 5 minutes ttl
+  RedisNamespaces.Global_Response //namespace
+);
+```
 
+**Drop-In Wrapper**
+```
+  getChainActivity.queryWithCache(models);
+```
 
-
-
-
-
-
+**Start Daemon Task**
+```
+  getChainActivity.startTask(models);
+```
 
 
 
