@@ -13,6 +13,8 @@ Zustand and React Query serve different purposes and excel in different areas. Z
 # Zustand
 We should use Zustand for things that are connected to the UI and that have nothing to do with the API. A good example of this is the sidebar, which can be visible or hidden and in addition can have different content. All this logic is temporary, client-only, not stored in any way on the backend.
 
+**Please take a look on [this PR](https://github.com/hicommonwealth/commonwealth/pull/3893) to see the examples of below practices.**
+
 ## Directory structure
 - There is a `state` folder that divides state for `ui` and `api`. In `ui` we keep Zustand files, while `api` is for React-Query.
 - Unlike the old state, we will be creating several small stores instead of one big store. 
