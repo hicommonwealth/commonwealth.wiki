@@ -42,5 +42,8 @@ https://devcenter.heroku.com/articles/heroku-postgres-backups
 ## HEROKU DATADOG DATABASE MONITORING HEROKU GUIDE
 https://docs.datadoghq.com/database_monitoring/guide/heroku-postgres/#pagetitle
 
+## HEROKU BUILD AGENT CONF VARIABLES
+https://docs.datadoghq.com/agent/basic_agent_usage/heroku/#configuration
+
 
 
