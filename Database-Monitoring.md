@@ -43,9 +43,8 @@ WHERE schemaname = 'public'                                                     
   It creates new Datadog user credentials for DATABASE_URL & also create new DATADOG schema in postgres to collect metrics
 
 ```bash
-cd packages/commonwealth
 # yarn datadog-db-setup <app-name>
-yarn datadog-db-setup commonwealth-staging
+yarn --packages/commonwealth datadog-db-setup commonwealth-staging packages/commonwealth/datadog
 ```
 
 ## Datadog Postgres Dashboards
