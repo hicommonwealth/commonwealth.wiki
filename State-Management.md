@@ -11,7 +11,7 @@ At the moment, the state management we have is from the time when we used Mithri
 Zustand and React Query serve different purposes and excel in different areas. Zustand is a lightweight state management library that focuses on managing local state within a component or a small portion of the application. It provides a simple and intuitive API for managing state without the need for a global store. On the other hand, React Query is a powerful data fetching library that handles remote data fetching, caching, and synchronization with minimal boilerplate. It means that Zustand and React Query can help separate concerns in our application. Zustand can handle UI-related state concerns such as form inputs, sidebars, modals, and local component state. React Query, on the other hand, can focus on handling API requests, caching responses, and managing the global data state. This separation can lead to cleaner and more maintainable code, as each library is responsible for its specific domain.
 
 # Zustand
-We should use Zustand for things that are connected to the UI and that have nothing to do with the API. A good example of this is the sidebar, which can be visible or hidden and in addition can have different content. All this logic is temporary, client-only, not stored in any way on the backend.
+We should use Zustand for things that are related to the UI and that have nothing to do with the API. A good example of this is the sidebar, which can be visible or hidden and in addition can have different content. All this logic is temporary, client-only, not stored in any way on the backend.
 
 **Please take a look on [this PR](https://github.com/hicommonwealth/commonwealth/pull/3893) to see the examples of below practices.**
 
