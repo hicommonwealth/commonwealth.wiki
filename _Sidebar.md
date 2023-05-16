@@ -22,6 +22,7 @@
   - [Wallet Support](wallet-support)
   - [Devnet](devnet)
   - [Initialization Flow](initialization-flow)
+  - [Notifications](notifications)
 
 **Current Roadmap**
 - [All Milestones](milestones)
