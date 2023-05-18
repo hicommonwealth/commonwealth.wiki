@@ -41,3 +41,8 @@ Airplane has a [task](https://app.airplane.dev/runbooks/rbk20220809zm9b1vxoi7e) 
 1. A DNS target is made for the custom domain in heroku.
 2. The domain is put in the "Chains" table under the custom_domain column
 3. When a client makes a request to the custom domain, our customDomainRoutes.tsx routes paths to not need the scope, passes scope into the component
+
+## External Dependencies
+When adding a new custom domain, ensure you update the following external whitelists:
+- For Login: magic.link
+- For Chain Data: alchemy.com (ETH mainnet) or quicknode.com (BSC, Fantom)
