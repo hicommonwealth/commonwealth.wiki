@@ -21,12 +21,21 @@ Threads
 
 Comments
 - 📄`/createComment`
-    - With parent comment ID, thread ID and text passed via body, creates a comment and attachments, then creates subscription between author and reactions/comments.
+  - With parent comment ID, thread ID and text passed via body, creates a comment and attachments, creates subscription between author and reactions/comments, emits `NewMention` notification to new mentions, then updates author `last_active` timestamp and thread `last_commented_on` timestamp.
 - 👁 `/viewComments`
+  - With thread ID passed via query params, will return all comments for the specified thread/chain, starting with the most recent.
+  - Suggestion:
+    - With some threads potentially having many comments, perhaps this should be paginated.
 - ✏️ `/editComment`
+  - Updates comment, adds attachments, emits `CommentEdit` notification 
 - ❌ `/deleteComment`
+  - With comment ID, will delete comment subscription and comment.
 - 👁 `/bulkComments`
+  - Returns all comments by chain ID.
+  - Suggestions:
+    - This endpoint is not used by the frontend and can be removed.
 - 👁 `/searchComments`
+   - With a search term passed via query params, returns comments with matching search index data.
 
 Reactions
 - 📄`/createReaction`
@@ -35,7 +44,8 @@ Reactions
 - 👁 `/bulkReactions`
 - 👁 `/reactionsCounts`
 
----
+--
 
 General Suggestions:
-- Across multiple endpoints, it is common to update the user's `last_active` column when the user performs an action. Since it's a common pattern, this can be changed into a middleware or helper utility.
+- Found a common pattern where the user's `last_active` column is updated when various actions are performed. Change into a middleware or helper utility function?
+- Found a common pattern where the text of a thread/comment is parsed for mentions and new mentions are notified. Move logic into helper utility function?
