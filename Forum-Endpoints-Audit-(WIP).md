@@ -1,9 +1,4 @@
-# Forum Endpoints Audit
-
-📄 = Create
-👁 = Read
-✏️ = Update
-❌  = Delete
+📄 = Create // 👁 = Read // ✏️ = Update // ❌  = Delete
 
 Threads
 - 📄`/createThread`
