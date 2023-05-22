@@ -8,6 +8,11 @@ The image below shows an example of stories inside folders following the [atomic
 
 ![image](https://github.com/hicommonwealth/commonwealth/assets/30223098/5673a1de-243e-4e3f-8b5d-46fa794de145)
 
+The location of all stories can be defined on Storybook main config file, as follows:
+
+![image](https://github.com/hicommonwealth/commonwealth/assets/30223098/4cf33e27-1440-4046-9d3e-312d4fcc2346)
+
+
 
 
 Next page: [Component Story Format](https://github.com/hicommonwealth/commonwealth/wiki/Component-Story-Format)
