@@ -1,4 +1,4 @@
-# Table of contents
+## Table of contents
 
 1. [Definition](#definition)
 2. [Example](#example)
@@ -28,7 +28,6 @@ The image below shows an example of stories inside folders following the [atomic
 The location of all stories can be defined on Storybook main config file, as follows:
 
 ![image](https://github.com/hicommonwealth/commonwealth/assets/30223098/4cf33e27-1440-4046-9d3e-312d4fcc2346)
-
 
 Next page: [Component Story Format](https://github.com/hicommonwealth/commonwealth/wiki/Component-Story-Format)
 
