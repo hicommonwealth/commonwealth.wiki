@@ -1,3 +1,10 @@
+# Table of contents
+
+1. [Definition](#definition)
+2. [Example](#example)
+3. [Stories file extension and where to add them](#stories-file-extension-and-where-to-add-them)
+4. [References](#references)
+
 ## Definition
 
 As defined on [this page](https://storybook.js.org/docs/react/writing-stories/introduction), a story "captures the rendered state of a UI component. It’s a function that returns a component’s state given a set of arguments."
@@ -23,9 +30,7 @@ The location of all stories can be defined on Storybook main config file, as fol
 ![image](https://github.com/hicommonwealth/commonwealth/assets/30223098/4cf33e27-1440-4046-9d3e-312d4fcc2346)
 
 
-
-
 Next page: [Component Story Format](https://github.com/hicommonwealth/commonwealth/wiki/Component-Story-Format)
 
-References:
+## References
 1. [How to write stories](https://storybook.js.org/docs/react/writing-stories/introduction)
