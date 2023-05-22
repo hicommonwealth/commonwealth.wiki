@@ -39,11 +39,15 @@ Comments
 
 Reactions
 - 📄`/createReaction`
+  - Upserts a reaction by thread ID or proposal ID or comment ID
 - 👁 `/viewReactions`
+  - Returns all reactions given a thread ID or comment ID
 - ❌ `/deleteReaction`
+  - Deletes reaction by ID
 - 👁 `/bulkReactions`
+  - Returns all reactions by thread ID or proposal ID or comment ID
 - 👁 `/reactionsCounts`
-
+  - Returns all counts of reactions given a list of thread IDs, comment IDs and proposal IDs
 --
 
 General Suggestions:
