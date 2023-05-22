@@ -82,5 +82,7 @@
 - [Args](Args)
 - [ArgTypes](ArgTypes)
 - [Parameters](Parameters)
+- [Custom components](Custom-components)
+Controls
 - []()
 - []()
