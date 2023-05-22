@@ -31,5 +31,7 @@ The location of all stories can be defined on Storybook main config file, as fol
 
 Next page: [Component Story Format](https://github.com/hicommonwealth/commonwealth/wiki/Component-Story-Format)
 
+Back to the top: [^](#table-of-contents)
+
 ## References
 1. [How to write stories](https://storybook.js.org/docs/react/writing-stories/introduction)
