@@ -29,7 +29,7 @@ The location of all stories can be defined on Storybook main config file, as fol
 
 ![image](https://github.com/hicommonwealth/commonwealth/assets/30223098/4cf33e27-1440-4046-9d3e-312d4fcc2346)
 
-Next page: [Component Story Format](https://github.com/hicommonwealth/commonwealth/wiki/Component-Story-Format)
+Next page: [Component Story Format (CSF)](https://github.com/hicommonwealth/commonwealth/wiki/Component-Story-Format)
 
 Back to the top: [^](#table-of-contents)
 
