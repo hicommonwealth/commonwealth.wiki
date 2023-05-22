@@ -1,6 +1,6 @@
 ## Motivation
 
-We currently have the /components page to showcase all commonwealth components. it's a general listing of them all and you can't do a lot with that page.
+We currently have the [/components](https://commonwealth.im/components) page to showcase all commonwealth components. it's a general listing of them all and you can't do a lot with that page.
 
 Storybook allows us to display simple or complex components, see its behaviour or how it looks like realtime when you change the button color to black, the text to "Vote", apply certain icon to the right, etc.
 
