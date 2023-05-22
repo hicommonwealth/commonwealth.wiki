@@ -1,1 +1,1 @@
-sd fasd asdasd
+Next page: [Different stories for same component](https://github.com/hicommonwealth/commonwealth/wiki/Different-stories-for-same-component)
