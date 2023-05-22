@@ -1,1 +1,1 @@
- sdfsd as fas
+Next page: [Controls](https://github.com/hicommonwealth/commonwealth/wiki/Controls)
