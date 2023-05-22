@@ -1,6 +1,16 @@
 ## Definition
 
-"A story captures the rendered state of a UI component"
+As defined on [this page](https://storybook.js.org/docs/react/writing-stories/introduction), a story "captures the rendered state of a UI component. It’s a function that returns a component’s state given a set of arguments."
+
+Every storybook story displays one or more components and what we can do with it.
+
+## Example
+
+[Story file](https://github.com/hicommonwealth/commonwealth/blob/master/packages/commonwealth/.storybook/stories/molecules/Collapsible.stories.tsx) for the Collapsible component and the resulting story
+
+![image](https://github.com/hicommonwealth/commonwealth/assets/30223098/59c9fcab-04cf-4599-a556-50c9d967b7fe)
+
+![image](https://github.com/hicommonwealth/commonwealth/assets/30223098/92fd0328-13d3-4f66-8f1e-f7bdd5ec7368)
 
 ## Stories file extension and where to add them
 
