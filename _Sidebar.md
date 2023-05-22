@@ -74,3 +74,4 @@
 - [Introduction](Storybook-Introduction)
 - [Stories](Stories)
 - [Component Story Format](Component-Story-Format)
+- [Defining stories](Defining-stories)
