@@ -48,6 +48,7 @@ Reactions
   - Returns all reactions by thread ID or proposal ID or comment ID
 - 👁 `/reactionsCounts`
   - Returns all counts of reactions given a list of thread IDs, comment IDs and proposal IDs
+
 --
 
 General Suggestions:
