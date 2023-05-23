@@ -74,7 +74,7 @@
 - [Introduction](Storybook-Introduction)
 - [Stories](Stories)
 - [Component Story Format](Component-Story-Format)
-- [Defining stories](Defining-stories)
+- [Writing stories](Writing-stories)
 - [Using common components](Using-common-components)
 - [Stories display](Stories-display)
 - [Story types and custom stories](Story-types-and-custom-stories)
