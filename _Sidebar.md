@@ -40,7 +40,7 @@
   - [Contract Components Kit](cck)
 - [Rules Engine](rules-module)
 - [Environment Variables](https://github.com/hicommonwealth/commonwealth/wiki/Environment-Variables)
-- [Backend Performance](backend-perfomance)
+- [Performance](backend)
   - [Caching](caching)
   - [Database Optimization](database-optimization)
 
