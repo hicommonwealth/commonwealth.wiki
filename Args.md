@@ -25,3 +25,8 @@ Values from one type can have an input of a different type. An example is the [B
 ---
 
 Next page: [ArgTypes](https://github.com/hicommonwealth/commonwealth/wiki/ArgTypes)
+
+---
+
+## References:
+1. https://storybook.js.org/docs/react/writing-stories/args
