@@ -10,17 +10,16 @@
 ## Caching
 
 ### Consideration
-- Proper covering of invalidation scenarios
-- Decision around TTL/expirations
+- Invalidation scenarios
+- Adhoc TTL/expirations
 - Cache common app routes
-- Cache common app config and validation data
-
+- Cache common app config and validation data pulled out of DB eg. validateChain etc
 
 ## Database Optimization
 
 ### Consideration
 - Limit columns pulled eg. if comments body not require, consider excluding it
-- Indexing for slow queries
+- Proper Indexing for slow queries
 - Slow read, delete & updates - redesign schema - to enable faster queries
 
 
