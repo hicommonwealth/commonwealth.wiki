@@ -29,9 +29,39 @@ On the story above the component is shown inside the "Molecules" folder as follo
 
 ![image](https://github.com/hicommonwealth/commonwealth/assets/30223098/c69ab6a9-23de-42da-8585-afa042e8c7cb)
 
+## Named story exports
+
+With CSF, every named export in the file represents a story object by default.
+
+The example below is taken from the Button stories written in [this file](https://github.com/hicommonwealth/commonwealth/blob/master/packages/commonwealth/.storybook/stories/atoms/Button.stories.tsx).
+
+```typescript
+import React from 'react';
+import type { Meta, StoryObj } from "@storybook/react";
+
+import { CWButton } from '../../../client/scripts/views/components/component_kit/cw_button';
+
+const button = {
+  title: 'Atoms/Button',
+  component: CWButton,
+} satisfies Meta<typeof CWButton>;
+
+export default button;
+type Story = StoryObj<typeof CWButton>;
+
+export const Primary: Story = { ... };
+
+export const Secondary: Story = { ... };
+
+export const Tertiary: Story = { ... };
+```
+
+The stories result of the named exports:
+
+![image](https://github.com/hicommonwealth/commonwealth/assets/30223098/d6d52fb6-3490-4909-a1fe-c18b9a0ec05e)
 
 Next page: [Defining stories](https://github.com/hicommonwealth/commonwealth/wiki/Defining-stories)
 
 ## References
 
-* [Component Story Format](https://storybook.js.org/docs/react/api/csf)
+1. [Component Story Format](https://storybook.js.org/docs/react/api/csf)
