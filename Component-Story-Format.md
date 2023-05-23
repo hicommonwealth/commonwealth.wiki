@@ -60,8 +60,11 @@ The stories result of the named exports:
 
 ![image](https://github.com/hicommonwealth/commonwealth/assets/30223098/d6d52fb6-3490-4909-a1fe-c18b9a0ec05e)
 
-Next page: [Writing stories](https://github.com/hicommonwealth/commonwealth/wiki/Writing-stories)
-
 ## References
 
 1. [Component Story Format](https://storybook.js.org/docs/react/api/csf)
+
+---
+
+Next page: [Writing stories](https://github.com/hicommonwealth/commonwealth/wiki/Writing-stories)
+
