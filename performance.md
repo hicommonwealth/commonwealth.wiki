@@ -1,0 +1,39 @@
+# Performance
+
+## Three key ideas:
+- caching
+- database optimization
+  - limit columns
+- design (both frontend + backend) 
+  - limit data
+
+## Caching
+
+### Consideration
+- Proper covering of invalidation scenarios
+- Decision around TTL/expirations
+- Cache common app routes
+- Cache common app config and validation data
+
+
+## Database Optimization
+
+### Consideration
+- Limit columns pulled eg. if comments body not require, consider excluding it
+- Indexing for slow queries
+- Slow read, delete & updates - redesign schema - to enable faster queries
+
+
+## Design
+  - redesign few pages for performance
+  - pagination - it requires both frontend + backend changes
+
+### Pagination
+
+### Pagination Queries
+- pagination by oldest first
+- pagination by newest first
+- pagination by activity or some custom metric
+
+### consideration
+- Limit Data - Pagination to common endpoints.  
