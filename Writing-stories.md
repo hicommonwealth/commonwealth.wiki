@@ -129,4 +129,4 @@ export const VoteButtonStory = {
 
 ---
 
-Next page: [Using common components](https://github.com/hicommonwealth/commonwealth/wiki/Using-common-components)
+Next page: [Args](https://github.com/hicommonwealth/commonwealth/wiki/Args)
