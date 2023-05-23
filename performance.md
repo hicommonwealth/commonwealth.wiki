@@ -34,5 +34,5 @@
 - pagination by newest first
 - pagination by activity or some custom metric
 
-### consideration
+### Consideration
 - Limit Data - Pagination to common endpoints.  
