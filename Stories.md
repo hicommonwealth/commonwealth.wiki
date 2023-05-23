@@ -64,9 +64,11 @@ The location of all stories can be defined on Storybook main config file, as fol
 
 ![image](https://github.com/hicommonwealth/commonwealth/assets/30223098/4cf33e27-1440-4046-9d3e-312d4fcc2346)
 
+## References
+1. [How to write stories](https://storybook.js.org/docs/react/writing-stories/introduction)
+
+---
+
 Next page: [Component Story Format (CSF)](https://github.com/hicommonwealth/commonwealth/wiki/Component-Story-Format)
 
 Back to the top: [^](#table-of-contents)
-
-## References
-1. [How to write stories](https://storybook.js.org/docs/react/writing-stories/introduction)
