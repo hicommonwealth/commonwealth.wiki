@@ -60,7 +60,7 @@ The stories result of the named exports:
 
 ![image](https://github.com/hicommonwealth/commonwealth/assets/30223098/d6d52fb6-3490-4909-a1fe-c18b9a0ec05e)
 
-Next page: [Defining stories](https://github.com/hicommonwealth/commonwealth/wiki/Defining-stories)
+Next page: [Writing stories](https://github.com/hicommonwealth/commonwealth/wiki/Writing-stories)
 
 ## References
 
