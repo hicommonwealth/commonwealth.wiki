@@ -130,3 +130,8 @@ export const VoteButtonStory = {
 ---
 
 Next page: [Args](https://github.com/hicommonwealth/commonwealth/wiki/Args)
+
+---
+
+## References:
+1. https://storybook.js.org/docs/react/writing-stories/introduction
