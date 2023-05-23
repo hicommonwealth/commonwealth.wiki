@@ -35,4 +35,4 @@
 - pagination by activity or some custom metric
 
 ### Consideration
-- Limit Data - Pagination to common endpoints.  
+- Limit Data - Pagination to common pages.  
