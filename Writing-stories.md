@@ -69,7 +69,63 @@ The [stories for the Button component](https://github.com/hicommonwealth/commonw
 
 ## Custom component function
 
-dfasdfasdf
+Sometimes we need to write a [custom function](https://github.com/hicommonwealth/commonwealth/wiki/Custom-components) that will render the component we want to display on the story. This custom function may handle state change or work with args passed by user on controls.
+
+[Stories for the Checkbox component](https://github.com/hicommonwealth/commonwealth/blob/master/packages/commonwealth/.storybook/stories/molecules/Checkbox.stories.tsx) show an example of state change handling with a custom funtion.
+
+The [story below about VoteButton component](https://github.com/hicommonwealth/commonwealth/blob/master/packages/commonwealth/.storybook/stories/molecules/VoteButton.stories.tsx) is an example of both state change handling and args passed by the user:
+
+```typescript
+import React, { FC, useEffect, useState } from 'react';
+import type { Meta } from '@storybook/react';
+
+import { CWThreadVoteButton } from '../../../client/scripts/views/components/component_kit/cw_thread_vote_button';
+
+const voteButton = {
+  title: 'Molecules/Vote Button',
+  component: CWThreadVoteButton,
+} satisfies Meta<typeof CWThreadVoteButton>;
+
+export default voteButton;
+
+interface VoteButtonProps {
+  count: number;
+};
+
+const VoteButton: FC<VoteButtonProps> = ({ count }) => {
+  const [voteCount, setVoteCount] = useState<number>(count);
+
+  useEffect(() => setVoteCount(count), [count]);
+
+  return (
+    <CWThreadVoteButton
+      updateVoteCount={(newCount: number) => {
+        setVoteCount(newCount);
+      }}
+      voteCount={voteCount}
+    />
+  )
+};
+
+export const VoteButtonStory = {
+  name: "Vote Button",
+  args: {
+    voteCount: 0,
+  },
+  argTypes: {
+    voteCount: {
+      control: { type: "number" },
+    },
+  },
+  parameters: {
+    controls: {
+      exclude: [ "updateVoteCount" ],
+    },
+  },
+  render: ({...args}) => <VoteButton count={args.voteCount} />
+};
+
+```
 
 ---
 
