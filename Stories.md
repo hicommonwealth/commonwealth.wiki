@@ -15,7 +15,42 @@ Every storybook story displays one or more components and what we can do with it
 
 [Story file](https://github.com/hicommonwealth/commonwealth/blob/master/packages/commonwealth/.storybook/stories/molecules/Collapsible.stories.tsx) for the Collapsible component and the resulting story
 
-![image](https://github.com/hicommonwealth/commonwealth/assets/30223098/59c9fcab-04cf-4599-a556-50c9d967b7fe)
+```typescript
+import React from 'react';
+import type { Meta } from '@storybook/react';
+
+import { CWCollapsible } from '../../../client/scripts/views/components/component_kit/cw_collapsible';
+import { CWText } from '../../../client/scripts/views/components/component_kit/cw_text';
+
+const collapsible = {
+  title: 'Molecules/Collapsible',
+  component: CWCollapsible,
+} satisfies Meta<typeof CWCollapsible>;
+
+export default collapsible;
+
+export const Collapsible = {
+  args: {
+    headerContent: "Header content",
+    collapsibleContent: "Body content",
+  },
+  argTypes: {
+    headerContent: {
+      control: { type: "text" }
+    },
+    collapsibleContent: {
+      control: { type: "text" }
+    },
+  },
+  render: ({...args}) => (
+    <CWCollapsible
+      headerContent={<CWText>{args.headerContent}</CWText>}
+      collapsibleContent={<CWText>{args.collapsibleContent}</CWText>}
+    />
+  )
+}
+
+```
 
 ![image](https://github.com/hicommonwealth/commonwealth/assets/30223098/92fd0328-13d3-4f66-8f1e-f7bdd5ec7368)
 
