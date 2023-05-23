@@ -23,9 +23,11 @@
 - Proper Indexing for slow queries
 - Slow read, delete & updates - redesign schema - to enable faster queries
 
-
 ## Design
-  - redesign few pages for performance
+  - redesign forum pages for performance
+    - members. 
+    - proposals. 
+    - threads. 
   - pagination - it requires both frontend + backend changes
 
 ### Pagination
