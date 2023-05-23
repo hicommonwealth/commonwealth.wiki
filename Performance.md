@@ -35,7 +35,7 @@
 ### Pagination Queries
 - pagination by oldest first
 - pagination by newest first
-- pagination by activity or some custom metric
+- pagination by recent activity or some other custom metric
 
 ### Consideration
 - Limit Data - Pagination to common pages.  
