@@ -40,9 +40,10 @@
   - [Contract Components Kit](cck)
 - [Rules Engine](rules-module)
 - [Environment Variables](https://github.com/hicommonwealth/commonwealth/wiki/Environment-Variables)
-- [Performance](backend)
+- [Performance](performance)
   - [Caching](caching)
   - [Database Optimization](database-optimization)
+  - [Pagination](pagination)
 
 
 **Chain Events**
