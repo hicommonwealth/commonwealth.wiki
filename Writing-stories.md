@@ -57,6 +57,20 @@ export const Spinner: Story = {
 
 ```
 
+## Two or more stories for the same component
 
+Some components have variations that can be displayed in different stories.
+
+The [stories for the Button component](https://github.com/hicommonwealth/commonwealth/blob/master/packages/commonwealth/.storybook/stories/atoms/Button.stories.tsx) were separated by button type (e.g. primary, secondary, tertiary, etc.)
+
+## Controls
+
+[Storybook control](https://github.com/hicommonwealth/commonwealth/wiki/Controls) allows us to interact with the components and change their appearance. [This example](https://github.com/hicommonwealth/commonwealth/wiki/Storybook-Introduction#page-example) shows the interaction with controls for the Tag component.
+
+## Custom component function
+
+dfasdfasdf
+
+---
 
 Next page: [Using common components](https://github.com/hicommonwealth/commonwealth/wiki/Using-common-components)
