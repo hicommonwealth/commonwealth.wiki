@@ -1,3 +1,12 @@
+## Table of contents
+
+1. [Basics](#basics)
+2. [Args and argTypes](#args-and-argTypes)
+3. [Two or more stories for the same component](#two-or-more-stories-for-the-same-component)
+4. [Controls](#controls)
+5. [Custom component function](custom-component-function)
+6. [References](#references)
+
 ## Basics
 
 When writing stories to a component we essentially need to
