@@ -1,6 +1,6 @@
 # Performance
 
-## Three key ideas:
+## Key ideas:
 - caching
 - database optimization
   - limit columns
