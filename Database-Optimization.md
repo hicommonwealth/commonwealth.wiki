@@ -1,7 +1,7 @@
 # Query Optimization
 
 ## Limit columns and data pulled by Sequelize
-/viewSubscriptions
+`/viewSubscriptions`.   
 https://github.com/hicommonwealth/commonwealth/issues/3429#issuecomment-1552327071
 
 ## Frequent queries
