@@ -3,7 +3,8 @@
 ## Key ideas:
 - caching
 - database optimization
-  - limit columns
+  - limit columns. 
+  - faster query performance. 
 - design (both frontend + backend) 
   - limit data
 
