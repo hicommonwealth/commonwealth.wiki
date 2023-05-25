@@ -4,7 +4,7 @@
 - caching
 - database optimization
   - limit columns. 
-  - faster query performance. 
+  - proper indexing - faster query performance. 
 - design (both frontend + backend) 
   - limit data
 
