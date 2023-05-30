@@ -79,6 +79,6 @@
 - [Args](https://github.com/hicommonwealth/commonwealth/wiki/Storybook:-Args)
 - [ArgTypes](https://github.com/hicommonwealth/commonwealth/wiki/Storybook:-ArgTypes)
 - [Parameters](https://github.com/hicommonwealth/commonwealth/wiki/Storybook:-Parameters)
-- [Custom components](Storybook:-Custom-components)
+- [Custom components](https://github.com/hicommonwealth/commonwealth/wiki/Storybook:-Custom-components)
 - [Controls](https://github.com/hicommonwealth/commonwealth/wiki/Storybook:-Controls)
 - [State change](Storybook:-State-change)
