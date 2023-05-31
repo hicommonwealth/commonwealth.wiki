@@ -44,6 +44,7 @@
   - [Caching](caching)
   - [Database Optimization](database-optimization)
   - [Pagination](pagination)
+- [Observability](observability)
 
 
 **Chain Events**
