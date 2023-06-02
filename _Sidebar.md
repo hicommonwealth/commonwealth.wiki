@@ -46,6 +46,7 @@
   - [Caching](caching)
   - [Database Optimization](database-optimization)
   - [Pagination](pagination)
+  - [Request Handler Optimization](request-handler-optimization)
 - [Observability](observability)
 
 
