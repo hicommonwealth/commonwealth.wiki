@@ -1,3 +1,7 @@
+## Storybook staging environment
+
+[Chromatic link](https://645a5781c0021a5d05d60c23-lgrriagthp.chromatic.com/)
+
 ## Motivation
 
 We currently have the [/components](https://commonwealth.im/components) page to showcase all commonwealth components. This page is a static and general listing and you can't do a lot with them.
