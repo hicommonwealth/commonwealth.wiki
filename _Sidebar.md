@@ -53,7 +53,7 @@
 **Chain Events**
 - [Overview](Chain-Events-Overview)
 - [Environment Variables](Chain-Events-Environment-Variables)
-- [Chain Events](Chain-Events-Service-DevOps)
+- [Chain Events](Chain-Events-Service)
 - [Common Scenarios](Chain-Events-Service-Common-Scenarios)
 - [Testing](Chain-Events-Testing)
 - [FAQ](Chain-Events-Service-FAQ)
