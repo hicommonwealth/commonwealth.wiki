@@ -1,5 +1,8 @@
 # Performance
 
+## Reading Dev Tool Network Tab Numbers in Chrome
+https://developer.chrome.com/docs/devtools/network/reference/?utm_source=devtools#timing-explanation
+
 ## Key ideas:
 - caching
 - database optimization
