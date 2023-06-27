@@ -8,13 +8,13 @@
 ## One Time Setup
 
 ### Heroku 
-- Create new app in --region eu
+#### Create new app in --region eu
 ```
 APP_NAME="commonwealth-beta-eu"
 heroku create $APP_NAME --region eu
 ```
 
-- Copy all env variables from production master app except DATABASE_URL & HEROKU_*
+#### Copy all env variables from production master app except DATABASE_URL & HEROKU_*
 
 ```
 # Replace these values with your own
@@ -38,7 +38,7 @@ while IFS= read -r line; do
 done <<< "$env_vars"
 ```
 
-- Add new database replica - follower db to follow master from master app
+#### Add new database replica - follower db to follow master from master app
 ```
 SOURCE_APP_NAME="commonwealth-beta"
 APP_NAME="commonwealth-beta-eu"
@@ -46,7 +46,7 @@ MASTER_DB=$(heroku pg:info DATABASE_URL -a ${SOURCE_APP_NAME}| grep -i 'Add-on:'
 heroku addons:create heroku-postgresql:standard-0 --follow $MASTER_DB -a $APP_NAME
 ```
 
-- ADD MASTER_DATABASE_URL & READ_DATABASE_URL env variable to new app
+#### ADD MASTER_DATABASE_URL & READ_DATABASE_URL env variable to new app
 ```
 APP_NAME="commonwealth-beta-eu"
 heroku config:set MASTER_DATABASE_URL=$(heroku config:get DATABASE_URL) --app $APP_NAME
@@ -55,7 +55,7 @@ heroku config:set MASTER_DATABASE_URL=$(heroku config:get DATABASE_URL) --app $A
 heroku config:set READ_DATABASE_URL= --app $APP_NAME
 ```
 
-- attach custom domain eu.commonwealth.im to new eu app
+#### attach custom domain eu.commonwealth.im to new eu app
 
 ```
 APP_NAME="commonwealth-beta-eu"
@@ -63,14 +63,14 @@ CUSTOM_DOMAIN=eu.affinity.fun
 heroku domains:add $CUSTOM_DOMAIN --app $APP_NAME
 ```
 
-- attach custom domain to us.commonwealth.im from existing app
+#### attach custom domain to us.commonwealth.im from existing app
 ```
 SOURCE_APP_NAME="commonwealth-beta"
 CUSTOM_DOMAIN=us.affinity.fun
 heroku domains:add $CUSTOM_DOMAIN --app $SOURCE_APP_NAME
 ```
 
-- detach domain commonwealth.im from existing app
+#### detach domain commonwealth.im from existing app
 
 ```
 SOURCE_APP_NAME="commonwealth-beta"
