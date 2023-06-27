@@ -46,6 +46,15 @@ MASTER_DB=$(heroku pg:info DATABASE_URL -a ${SOURCE_APP_NAME}| grep -i 'Add-on:'
 heroku addons:create heroku-postgresql:standard-0 --follow $MASTER_DB -a $APP_NAME
 ```
 
+- ADD MASTER_DATABASE_URL & READ_DATABASE_URL env variable to new app
+```
+APP_NAME="commonwealth-beta-eu"
+heroku config:set MASTER_DATABASE_URL=$(heroku config:get DATABASE_URL) --app $APP_NAME
+
+# Follower DB create in step above - we need to wait for provisioning to finish
+heroku config:set READ_DATABASE_URL= --app $APP_NAME
+```
+
 - attach custom domain eu.commonwealth.im to new eu app
 
 ```
