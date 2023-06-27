@@ -47,6 +47,8 @@
   - [Database Optimization](database-optimization)
   - [Pagination](pagination)
   - [Request Handler Optimization](request-handler-optimization)
+  - [Geo-Replication](geo-replication)
+
 - [Observability](observability)
 
 
