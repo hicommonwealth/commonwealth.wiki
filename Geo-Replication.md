@@ -3,6 +3,23 @@
 ## Architecture
 <img width="724" alt="image" src="https://github.com/hicommonwealth/commonwealth/assets/4791635/860ffc4d-7a5a-4a92-b763-4fb2d68ae338">
 
+## Test Plan
+
+### Performance - webtest from different regions
+- read should be faster to non-us ge location
+- write should stay same
+
+
+### POST - write scenarios - regression
+- useMaster: true needs to be added to fetch sql statement right after we create new object
+
+### Notifications/Websockets
+- websocket socket.io needs to tested
+
+### Observability
+- combine datadog metrics should be reported
+
+
 ## Setup
 
 ## One Time Setup
