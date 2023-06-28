@@ -1,44 +1,41 @@
 # Geo Replication
 
 ## Architecture
-<img width="724" alt="image" src="https://github.com/hicommonwealth/commonwealth/assets/4791635/860ffc4d-7a5a-4a92-b763-4fb2d68ae338">
+![Architecture](https://github.com/hicommonwealth/commonwealth/assets/4791635/860ffc4d-7a5a-4a92-b763-4fb2d68ae338)
 
 ## Test Plan
 
-### Performance - webtest from different regions
-- read should be faster to non-us ge location
-- write should stay same
+### Performance - Webtest from different regions
+- The read operation should be faster in non-US geographic locations.
+- The write operation should remain the same.
 
-
-### POST - write scenarios - regression
-- useMaster: true needs to be added to fetch sql statement right after we create new object
+### POST - Write Scenarios - Regression
+- `useMaster: true` needs to be added to fetch SQL statements right after creating a new object.
 
 ### Notifications/Websockets
-- websocket socket.io needs to tested
+- Websocket Socket.io needs to be tested.
 
 ### Observability
-- combine datadog metrics should be reported
-
+- Combine Datadog metrics should be reported.
 
 ## Setup
 
-## One Time Setup
+### One Time Setup
 
-### Heroku 
-#### Create new app in --region eu
-```
+#### Heroku
+##### Create a new app in the EU region
+```bash
 APP_NAME="commonwealth-beta-eu"
 heroku create $APP_NAME --region eu
 ```
 
-#### Copy all env variables from production master app except DATABASE_URL & HEROKU_*
-
-```
+##### Copy all environment variables from the production master app, excluding `DATABASE_URL` and `HEROKU_*`
+```bash
 # Replace these values with your own
 SOURCE_APP_NAME="commonwealth-beta"
 APP_NAME="commonwealth-beta-eu"
 
-# Fetch all environment variables from source app
+# Fetch all environment variables from the source app
 env_vars=$(heroku config --app $SOURCE_APP_NAME)
 
 # Loop through the environment variables
@@ -55,57 +52,55 @@ while IFS= read -r line; do
 done <<< "$env_vars"
 ```
 
-#### Add new database replica - follower db to follow master from master app
-```
+##### Add a new database replica (follower DB) to follow the master from the master app
+```bash
 SOURCE_APP_NAME="commonwealth-beta"
 APP_NAME="commonwealth-beta-eu"
-MASTER_DB=$(heroku pg:info DATABASE_URL -a ${SOURCE_APP_NAME}| grep -i 'Add-on:' | awk '{print $2}')
+MASTER_DB=$(heroku pg:info DATABASE_URL -a ${SOURCE_APP_NAME} | grep -i 'Add-on:' | awk '{print $2}')
 heroku addons:create heroku-postgresql:standard-0 --follow $MASTER_DB -a $APP_NAME
 ```
 
-#### ADD MASTER_DATABASE_URL & READ_DATABASE_URL env variable to new app
-```
+##### Add MASTER_DATABASE_URL and READ_DATABASE_URL environment variables to the new app
+```bash
 APP_NAME="commonwealth-beta-eu"
 heroku config:set MASTER_DATABASE_URL=$(heroku config:get DATABASE_URL) --app $APP_NAME
 
-# Follower DB create in step above - we need to wait for provisioning to finish
+# Wait for the provisioning of the follower DB created in the previous step to finish
 heroku config:set READ_DATABASE_URL= --app $APP_NAME
 ```
 
-#### attach custom domain eu.commonwealth.im to new eu app
-
-```
+##### Attach the custom domain eu.commonwealth.im to the new EU app
+```bash
 APP_NAME="commonwealth-beta-eu"
 CUSTOM_DOMAIN=eu.affinity.fun
 heroku domains:add $CUSTOM_DOMAIN --app $APP_NAME
 ```
 
-#### attach custom domain to us.commonwealth.im from existing app
-```
+##### Attach the custom domain to us.commonwealth.im from the existing app
+```bash
 SOURCE_APP_NAME="commonwealth-beta"
 CUSTOM_DOMAIN=us.affinity.fun
 heroku domains:add $CUSTOM_DOMAIN --app $SOURCE_APP_NAME
 ```
 
-#### detach domain commonwealth.im from existing app
-
-```
+##### Detach the domain commonwealth.im from the existing app
+```bash
 SOURCE_APP_NAME="commonwealth-beta"
 CUSTOM_DOMAIN=affinity.fun
 heroku domains:remove $CUSTOM_DOMAIN --app $SOURCE_APP_NAME
 ```
 
-## CDN
-### Add cname entry for region specific app
-<img width="1090" alt="image" src="https://github.com/hicommonwealth/commonwealth/assets/4791635/b9e9787f-d4cb-49cc-b6ba-f69aae7719b2">
+### CDN
+#### Add CNAME entry for region-specific app
+![CDN Architecture](https://github.com/hicommonwealth/commonwealth/assets/4791635/b9e9787f-d4cb-49cc-b6ba-f69aae7719b2)
 
-### App geo-steering load balance for root domain
-https://developers.cloudflare.com/load-balancing/understand-basics/traffic-steering/steering-policies/geo-steering/#geo-steering
-- Add two origin - & select geographic region for them
+#### App geo-steering load balancing for root domain
+- Traffic Steering - [Geo Steering](https://developers.cloudflare.com/load-balancing/understand-basics/traffic-steering/steering-policies/geo-steering/#geo-steering)
+- Add two origins and select the geographic region for them.
 
-## Release - each time on release
-Push existing master to new app
-```
+## Release
+Perform a regular release by pushing to both the master and regional apps:
+```bash
 git push heroku master
 ```
 
