@@ -1,324 +1,266 @@
-
-<img width="658" alt="image" src="https://user-images.githubusercontent.com/4791635/235123601-d3cc3342-64b8-48fb-b42c-36c6049490ae.png">
+![Cache Opportunities](https://user-images.githubusercontent.com/4791635/235123601-d3cc3342-64b8-48fb-b42c-36c6049490ae.png)
 
 ## Cache Opportunities
-- **App Route Level responses** eg. query responses to user queries /api/viewGlobalActivity
-- **Blockchain Query Responses** - Snapshots/Linked Proposals etc
+- **App Route Level Responses**: For example, query responses to user queries like `/api/viewGlobalActivity`.
+- **Blockchain Query Responses**: Snapshots, linked proposals, etc.
 - **Database Query Responses**
 
-## Caching Consideration
-[Amazon General Redis Caching Doc](https://docs.aws.amazon.com/whitepapers/latest/database-caching-strategies-using-redis)
+## Caching Considerations
+[Amazon General Redis Caching Documentation](https://docs.aws.amazon.com/whitepapers/latest/database-caching-strategies-using-redis)
 
-- Caching in general can provide performance improvements but does not guarantee correctness.   
-As famous saying goes:   
-_"There are only two hard things in Computer Science: cache invalidation and naming things."_
-
-- Reading "Stale Data" from cache - can create many hard to find bugs and potential bad persistent data
+- Caching, in general, can provide performance improvements but does not guarantee correctness.
+- As the famous saying goes: "There are only two hard things in Computer Science: cache invalidation and naming things."
+- Reading "Stale Data" from the cache can create hard-to-find bugs and potential inconsistencies in persistent data.
 
 ### Route Level
-- Choosing a right TTL could be very important, as app data is highly transactional
-
-- **Caching Namespace:**
-   - Global - eg. /api/viewGlobalActivity
-   - User Specific - eg. /api/viewUserActivity or /api/status 
-
-- **Hybrid Request Handler** -> Fetch followed by tracking of user activity
-  eg. get chain data & record current chain selected by user  - these kind of request handler can only utilize sequelize result caching
+- Choosing the right Time To Live (TTL) is important, as app data is highly transactional.
+- **Caching Namespace**:
+  - Global: e.g., `/api/viewGlobalActivity`
+  - User Specific: e.g., `/api/viewUserActivity` or `/api/status`
+- **Hybrid Request Handler**: Fetch followed by tracking of user activity. For example, getting chain data and recording the current chain selected by the user. These types of request handlers can only utilize Sequelize result caching.
+```javascript
+const chain = await models.Chain.findOne({ where: { id: req.body.chain } });
+req.user.setSelectedChain(chain);
+await req.user.save();
 ```
-  const chain = await models.Chain.findOne({ where: { id: req.body.chain } });
-  req.user.setSelectedChain(chain);
-  await req.user.save();
-```
-
-- **Hybrid Data - Generic Data + User specific data**
-   - Breakdown hybrid data endpoints eg. `/api/status` is one of most frequently called endpoint
-   - `/api/status` contains both large amount of generic data + small amount of user related data eg. its contains subscriptions data, user can join new community and if cache response using random TTL, we will keep showing him 0 communities joined
-   - Potential refactoring - Breakdown request to two endpoints
-     - /api/status -> to contain only generic app data - which can be cached more effectively at route level
-     - /api/user/status -> to contain only user specific data - which can be query
-
-- **Don't break permission model** eg. don't serve cached response to non-logged in user if endpoint needs to be protected for logged in user only
-```
+- **Hybrid Data - Generic Data + User-specific Data**: Break down hybrid data endpoints. For example, `/api/status` is one of the most frequently called endpoints. It contains both a large amount of generic data and a small amount of user-related data. By breaking down the request into two endpoints, `/api/status` (containing only generic app data) and `/api/user/status` (containing only user-specific data), caching can be applied more effectively at the route level.
+- **Don't Break Permission Model**: Don't serve cached responses to non-logged-in users if the endpoint needs to be protected for logged-in users only.
+```javascript
 if (!req.user) {
-    return next(new AppError(Errors.NotLoggedIn));
-  }
-
+  return next(new AppError(Errors.NotLoggedIn));
+}
 ```
-
-- Don't cache error responses eg. 5XX, 4XX. 
-  One good practice to follow for request handler, don't send 200 responses while conveying error message to user.
-  Add status==200 or status 2XX check before caching a response
+- Don't cache error responses (5XX, 4XX). A good practice is to not send 200 responses while conveying an error message to the user. Add a status check (status == 200 or status 2XX) before caching a response.
 
 ### Blockchain Queries
-- These are on-chain requests made via blockchain SDK(s)
-  eg. Cosmos SDK - it exposes two endpoints tendermint(rpc) & lcd endpoints against main cosmos chain
-- **Immutable Past data** - once queried response can be cached or even persisted for long term
-- **Rate Limit** - if we query these blockchain endpoints frequently our app will get throttled and eventually rate limited
-- **Slow Response** - some of these endpoints are potentially very slow
-
+- These are on-chain requests made via blockchain SDK(s). For example, Cosmos SDK exposes two endpoints: Tendermint (RPC) and LCD endpoints against the main Cosmos chain.
+- **Immutable Past Data**: Once queried, the response can be cached or even persisted for the long term.
+- **Rate Limit**: Frequent querying of these blockchain endpoints can lead to throttling and rate limiting of our app.
+- **Slow Response**: Some of these endpoints are potentially very slow.
 
 ### Database Queries
-- **Sequelize ORM**
-  - Sequelize query & hydrate model objects. It creates new instance of models per new request from app.
-  - Hydrated models are then used in business logic processing & appropriate response is returned to user
-- **Frequent Find All queries** to less frequently changed data eg. we have 1.5-2K chains
-These query might be faster but are fetching large amount of data every time we make query can potentially be cached
-```
+- **Sequelize ORM**: Sequelize queries and hydrates model objects. It creates a new instance of models per new request from the app.
+- **Frequent Find All Queries**: These queries fetch a large amount of data every time they are executed. Consider caching them for less frequently changed data. For example:
+```javascript
 models.Chain.findAll({
-        where: { active: true },
-        include: [
-          {
-            model: models.Topic,
-            as: 'topics',
-          },
-          {
-            model: models.ChainNode,
-            required: true,
-          },
-        ],
-      })
+  where: { active: true },
+  include: [
+    {
+      model: models.Topic,
+      as: 'topics',
+    },
+    {
+      model: models.ChainNode,
+      required: true,
+    },
+  ],
+})
 ```
 
 ## Cache Strategies
-https://docs.aws.amazon.com/whitepapers/latest/database-caching-strategies-using-redis/caching-patterns.html
-- **Cache-Aside** (Lazy Loading).   
-  - Read cache if data hit else miss
-- **Write-Through**. 
-  - on updates updates cache too
+[Cache Patterns - Amazon C
 
+aching Strategies](https://docs.aws.amazon.com/whitepapers/latest/database-caching-strategies-using-redis/caching-patterns.html)
+- **Cache-Aside (Lazy Loading)**: Read cache if data is hit, otherwise miss.
+- **Write-Through**: Update cache on updates.
 
 ## Cache Invalidation Techniques
-- **TTL based** - can be error prone
-- **Write-through** - invalidate related entries on updates to underlying data
+- **TTL Based**: Can be error-prone.
+- **Write-Through**: Invalidate related entries on updates to the underlying data.
 
-
-# USAGE
+# Usage
 
 ## Config
-It is enabled by default, `DISABLE_CACHE=TRUE` in while deploying your app will disable caching middleware
+Caching middleware is enabled by default. Setting `DISABLE_CACHE=TRUE` while deploying your app will disable the caching middleware.
 
 ## Route Level Caching Example Usage
 
-**TTL**    
-- Duration specify in seconds
-- return duration as null to skip caching for particular request
-- return duration as 0 to cache forever
+**TTL**
+- Specify the duration in seconds.
+- Return `null` duration to skip caching for a particular request.
+- Return `0` duration to cache forever.
 
-**Key**     
-- default key for any path is `req.originalUrl`
-- return key as null to skip caching for particular request
+**Key**
+- The default key for any path is `req.originalUrl`.
+- Return `null` key to skip caching for a particular request.
 
-**Namespace: Scope of caching**. 
-- Key Names follow pattern <GLOBAL_NAMESPACE>[<USER_NAMESPACE>]route_path_or_someotheridentifier
-   - Global
-     Example All keys for Routes starts with `ROUTE_RESPONSE`, if response is global and same for all users eg `ROUTE_RESPONSE_/viewGlobalActivity`
-   - User Level     
-     If query response is user specific consider adding user specific info to key example `ROUTE_RESPONSE:User<req.user.id>` eg. `ROUTE_RESPONSE:User1279_viewUserActivity`
-  
-**Key Generator Functions**.  
-There three utility functions available as sample, feel free to add your own custom function 
-- defaultKeyGenerator 
-  - Good for global routes eg. `/viewGlobalActivity` 
-  - It return `${req.originalUrl}` as key and get combined with namespace to generate full key
+**Namespace: Scope of Caching**
+- Key names follow the pattern `<GLOBAL_NAMESPACE>[<USER_NAMESPACE>]route_path_or_someotheridentifier`.
+  - Global: Example keys for routes start with `ROUTE_RESPONSE`. If the response is global and the same for all users, use a key like `ROUTE_RESPONSE_/viewGlobalActivity`.
+  - User Level: If the query response is user-specific, consider adding user-specific info to the key. Example: `ROUTE_RESPONSE:User<req.user.id>` like `ROUTE_RESPONSE:User1279_viewUserActivity`.
 
-- defaultUserKeyGenerator
-   - User specific response consider this as your key generator function eg `/viewUserActitivity`
-   - If user is logged in auth middleware will attach user to req object.   
-     It checks for `req.user` object if it finds that it returns `user:${user.id}_${req.originalUrl}` 
+**Key Generator Functions**
+Three utility functions are available as samples, and you can also add your own custom function:
+- `defaultKeyGenerator`: Good for global routes like `/viewGlobalActivity`. It returns `${req.originalUrl}` as the key, which gets combined with the namespace to generate the full key.
+- `defaultUserKeyGenerator`: Use this for user-specific responses. If the user is logged in, the auth middleware will attach the user to the req object. It checks for `req.user` and returns `user:${user.id}_${req.originalUrl}`.
+- `lookupKeyDurationInReq`: Use this if you require `req.body` or `req.params` to generate a dynamic key and duration based on the request object. Add your own middleware to generate a custom key and duration and attach it to the request object. This function looks for `req.cacheKey` and `req.cacheDuration` properties attached to the request object by the previous middleware. If either is `null`, it skips caching the response for that particular request.
 
-- lookupKeyDurationInReq
-  - You may require `req.body` or `req.params` to generate dynamic Key & Duration based on request object
-  - Add your own middleware to generate custom key and duration and attach it to request object
-  - This function will look for `req.cacheKey` & `req.cacheDuration` properties attach to request object by previous middleware, if either is null, will skip caching response of that particular request
-  
-**Basic Usage**    
-Add caching as middleware while setting up your route handler
-Here is `cacheDecorator.cacheMiddleware(3)`, it will cache values for 3 seconds
-```
-  app.get(CACHE_ENDPOINTS.JSON, cacheDecorator.cacheMiddleware(3), async (req, res) => {
-    log.info(`${CACHE_ENDPOINTS.JSON} called`);
-    res.json({ 'message': 'cachedummy response' });
-  });
+**Basic Usage**
+Add caching as middleware while setting up your route handler. Here, `cacheDecorator.cacheMiddleware(3)` will cache values for 3 seconds.
+```javascript
+app.get(CACHE_ENDPOINTS.JSON, cacheDecorator.cacheMiddleware(3), async (req, res) => {
+  log.info(`${CACHE_ENDPOINTS.JSON} called`);
+  res.json({ 'message': 'cachedummy response' });
+});
 ```
 
-**Customize key & duration**    
-Example customize key & duration based on route body or param
-- Use `lookupKeyDurationInReq` as key generator
-- Attach `cacheKey` & `cacheDuration` to request object
-```
-  app.post(CACHE_ENDPOINTS.CUSTOM_KEY_DURATION, (req: CustomRequest, res, next) => {
-    log.info(`${CACHE_ENDPOINTS.CUSTOM_KEY_DURATION} called`);
-    const body = req.body;
-    if (!body || !body.duration || !body.key) {
-      return next();
-    }
-    req.cacheKey = body.key;
-    req.cacheDuration = body.duration;
+**Customize Key & Duration**
+Customize the key and duration based on the route body or parameter. Use `lookupKeyDurationInReq` as the key generator and attach `cacheKey` and `cacheDuration` to the request object.
+```javascript
+app.post(CACHE_ENDPOINTS.CUSTOM_KEY_DURATION, (req, res, next) => {
+  log.info(`${CACHE_ENDPOINTS.CUSTOM_KEY_DURATION} called`);
+  const body = req.body;
+  if (!body || !body.duration || !body.key) {
     return next();
-  }, cacheDecorator.cacheMiddleware(3, lookupKeyDurationInReq), async (req, res) => {
-    res.json(req.body);
-  });
+  }
+  req.cacheKey = body.key;
+  req.cacheDuration = body.duration;
+  return next();
+}, cacheDecorator.cacheMiddleware(3, lookupKeyDurationInReq), async (req, res) => {
+  res.json(req.body);
+});
+
+
 ```
 
-**Skip Cache**     
-Use Cache control header to skip caching 
-`Cache-Control: no-cache` caching can be disabled for particular request by adding this request header to your request.     
-- It can provide a quick way to skip caching, without changing code.  
-- Example - while writing tests you would like to skip caching, add this header to all your requests from tests if you would like
+**Skip Cache**
+Use the `Cache-Control: no-cache` header to skip caching for a particular request. It can provide a quick way to skip caching without changing code. For example, while writing tests, you might want to skip caching by adding this header to all requests from the tests if needed.
 
+## Wrap Functions for Caching
 
-## Wrap Functions for caching
-
-**Scenario 1:** `Slow Function`
-If we have a slow function, which is good candidate for caching or prefetching then consider wrapping the function.
-Cache wrapping will check cache first before re-executing the slow query.
-```
+**Scenario 1: Slow Function**
+If you have a slow function that is a good candidate for caching or prefetching, consider wrapping the function. The cache wrapping function checks the cache first before re-executing the slow query.
+```javascript
 const slowGoodCachingCandidateFn = async () => 'new-result';
 const key = 'test-key';
 const duration = 60;
 
 const wrapFn = cacheDecorator.cacheWrap(
-            false,
-            slowGoodCachingCandidateFn,
-            key,
-            duration,
-            RedisNamespaces.Function_Response
+  false,
+  slowGoodCachingCandidateFn,
+  key,
+  duration,
+  RedisNamespaces.Function_Response
 );
 ```
+The `wrapFn` can be used as a drop-in replacement for the original function.
 
-`wrapFn` can be used as `drop-in replacement` of original `fn`.
-
-**Scenario 2:** `Decompose Function` - slow + fast
-There is a function which has both slow parts which are cacheable, and fast parts which are not cacheable.
-And function can easily be broken down into two parts:
-
+**Scenario 2: Decompose Function - Slow + Fast**
+If you have a function that has both slow parts (cacheable) and fast parts (not cacheable), and the function can easily be broken down into two parts, you can refactor it using cache wrapping.
 Example:
-```
-fn(args){
-  compute_slow_parts inline
-    ....
-  compute_fast_parts inline
-    ....
+```javascript
+fn(args) {
+  compute_slow_parts_inline
+    ...
+  compute_fast_parts_inline
+    ...
   return {
     slowPartResult,
     fastPartResult
   }
 }
 ```
-
-**Refactor function above like this:**
-```
+Refactor the function as follows:
+```javascript
 compute_slow_parts_fn(args) {
-..body
+  // function body
 }
 const wrapFn = cacheDecorator.cacheWrap(...)
 
-fn(args){
-  // drop-in replacement 
-  const slowPartResult =  = wrapFn()
-    ....
-  compute_fast_parts inline
-    ....
+fn(args) {
+  // Drop-in replacement
+  const slowPartResult = wrapFn()
+    ...
+  compute_fast_parts_inline
+    ...
   return {
     slowPartResult,
     fastPartResult
   }
 }
 ```
+The dynamic keys and TTL duration can be specified by passing a function as the `key` parameter, which returns either a string or an object with `cacheKey` and `cacheDuration`.
 
-**Dynamic Keys & TTL duration**
-`key` param of `cacheWrap` function can be a key to either return string, or `key(..args)` which returns either string or {cacheKey, cacheDuration}.
-Same arguments as wrapped fn will be passed to custom key generator function.
+## Background Task Runner - Pre-fetching/Refreshing Results Periodically
 
+**Scenario: Good Candidate to Run in the Background**
+- We don't need to compute this for every user.
+- The endpoint is not parameterized, so we don't need user input to compute the result.
+- Example: Global Activity - can be fetched periodically on schedule to always serve a seemingly fresh result to users.
 
+Using the cache wrap example from above, the first parameter of `cacheWrap` is set to `true` to skip cache lookup and instead override the result in the cache.
 
-## Background Task Runner - Pre-fetching/ Refreshing result periodically
-
-**Scenario:** Good candidate to be run in background.
-- We don't need to compute this for every user
-- Endpoint is not parameterized, we don't need user input to compute the result
-- eg. Global Activity - can be fetched periodically on schedule - to always serve seemingly fresh result to user
-
-Using `caheWrap` example from above:
-First parameter of `cacheWrap` is boolean, if we want to skip cache lookup and instead want to override result in cache
-
-**Prepare Function to run as background task**
-call `cacheWrap` with first parameter as `true`
-```
+**Prepare Function to Run as a Background Task**
+Call `cacheWrap` with the first parameter as `true`.
+```javascript
 const wrapFnOverride = cacheDecorator.cacheWrap(
-            true,
-            slowGoodCachingCandidateFn,
-            key,
-            duration,
-            RedisNamespaces.Function_Response
+  true,
+  slowGoodCachingCandidateFn,
+  key,
+  duration,
+  RedisNamespaces.Function_Response
 );
 ```
 
-**Start a background task**
-- It adds function to run on fixed interval
-- It also run it immediately for the first time
-```
+**Start a Background Task**
+- It adds the function to run on a fixed interval.
+- It also runs the function immediately for the first time.
+```javascript
 daemon.startTask(
-        'myWrapFnLabel',
-        async () => await this.wrapFnOverride(...args),
-        duration
-      );
+  'myWrapFnLabel',
+  async () => await this.wrapFnOverride(...args),
+  duration
+);
 ```
 
 **Task Signature**
-Daemon can only accept function with no param
-- basically, args need to be bound in advance
-- change your function to format, here `..args` are bound from closure/context from where we call `daemon.startTask`
-```
+The daemon can only accept a function with no parameters. The arguments need to be bound in advance. Change your function to the following format, where `..args` are bound from the closure/context where you call `daemon.startTask`.
+```javascript
 () => wrapOverrideFn(..args)
 ```
 
 **Daemon Error Handling**
-It clears the task automatically in case of failure
+The daemon automatically clears the task in case of failure.
 
 **Re-adding Daemon Task**
-Re-adding task with same label will cancel the old task & setup new task with same label
+Re-adding a task with the same label will cancel the old task and set up a new task with the same label.
+
+
 
 **Cancel Task**
-Task can be cancelled using same label if required  `daemon.cancelTask(label)`
+A task can be canceled using the same label if needed: `daemon.cancelTask(label)`.
 
 **Constraints**
-- Running background task could be resource intensive, currently background task can be repeated with allowed interval of a 60 seconds or over
+Running a background task could be resource-intensive. Currently, a background task can be repeated at an allowed interval of 60 seconds or more.
 
-## Activity - Decorator Helper class
-It hides both cache wrap & daemon from user, it declares both:
-- cacheWrap
-- cacheWrapOverride
-- startTask method - by internally calling daemon.startTask
+## Activity - Decorator Helper Class
+The `Activity` class hides both cache wrapping and the daemon from the user. It declares both `cacheWrap` and `cacheWrapOverride` methods, as well as the `startTask` method by internally calling `daemon.startTask`.
 
 **Sample Usage:**
 **Method to Wrap**
-```
+```javascript
 const getChainStatus = async (models: DB) => {
-       body....
+  // function body
 }
 ```
 
 **Generate Wrapper**
-```
+```javascript
 export const getChainActivity = new Activity(
-  'getChainStatus', //cache label
-  getChainStatus,//method to wrap
-  'getChainStatus', //cache key
-  60 * 5, // 5 minutes ttl
-  RedisNamespaces.Global_Response //namespace
+  'getChainStatus', // cache label
+  getChainStatus, // method to wrap
+  'getChainStatus', // cache key
+  60 * 5, // 5 minutes TTL
+  RedisNamespaces.Global_Response // namespace
 );
 ```
 
 **Drop-In Wrapper**
-```
-  getChainActivity.queryWithCache(models);
+```javascript
+getChainActivity.queryWithCache(models);
 ```
 
 **Start Daemon Task**
+```javascript
+getChainActivity.startTask(models);
 ```
-  getChainActivity.startTask(models);
-```
-
-
-
