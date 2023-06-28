@@ -94,16 +94,28 @@ The flow of data can be described as follows:
 - **Extensibility:** It offers extensibility as it can be subscribed by internal & external services interested in the events eg discobot.
 
 ### Proposed Schema
-One of the main objectives of implementing the new schema:    
-- **Enhance its configurability for third-party developers.**
+One of the main objectives of implementing the new schema is to **enhance its configurability for third-party developers.**
 This modification will enable developers (both internal & third party developers) to effortlessly incorporate new events into the system.
 
-- **Event Category:** (category_id, category_label, new_topic(s), target_user_list) 
-This is the configuration layer - a high-level classification of how to process events. It contains rules to abstract new unique object ids to create out of payload and a query to find the target user list that should be informed.
-- **Object:** (object_id, hierarchy, queries(s), attr_or_fn_to_parse_user_from_payload)
-This includes any possible event stream which can be subscribed. It contains a list of attributes or a custom method to extract the user based on the payload.
-- **Templated_queries:** These are templated/reusable queries. Examples include getAdmins(chain_id) which extracts the chain_id from the payload, and getCommenters(thread_id) which extracts the thread_id from the payload.
-- **Subscriptions:** (object_id, include_user_list, exclude_user_list)
-- **Event:** (event_id, payload)
-This should map to event category => topic, target user list.
-- **Notifications:** Notifications per user [event_id, user_id, read_ind]. It will track read/unread notifications
+- **Event Category:** 
+  - **(category_id, category_label, new_topic(s), target_user_list)** 
+  - This is the configuration layer - a high-level classification of how to process events. It contains rules to abstract new unique object ids to create out of payload and a query to find the target user list that should be informed.
+- **Object:** 
+  - **(object_id, hierarchy, templated_queries(s), parse_user_from_payload)**
+  - hierarchy - chain_id.thread_id.comment_id
+  - This includes any possible event stream which can be subscribed. It contains a list of attributes or a custom method to extract the user based on the payload.
+- **Templated_queries:**
+  - **(template_id, query)**
+  - These are templated/reusable queries. 
+  - Examples include 
+    - getAdmins(chain_id) which extracts the chain_id from the payload, 
+    - and getCommenters(thread_id) which extracts the thread_id from the payload.
+- **Subscriptions:** 
+  - **(object_id, include_user_list, exclude_user_list)**
+- **Event:** 
+  - **(event_id, payload)**
+  - This should map to event category => topic, target user list.
+- **Notifications:** 
+  - **(event_id, user_id, read_ind)**
+  - Notifications per user 
+  - It will track read/unread notifications
