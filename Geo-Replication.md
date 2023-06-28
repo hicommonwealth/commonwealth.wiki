@@ -100,6 +100,7 @@ heroku domains:remove $CUSTOM_DOMAIN --app $SOURCE_APP_NAME
 <img width="1090" alt="image" src="https://github.com/hicommonwealth/commonwealth/assets/4791635/b9e9787f-d4cb-49cc-b6ba-f69aae7719b2">
 
 ### App geo-steering load balance for root domain
+https://developers.cloudflare.com/load-balancing/understand-basics/traffic-steering/steering-policies/geo-steering/#geo-steering
 - Add two origin - & select geographic region for them
 
 ## Release - each time on release
