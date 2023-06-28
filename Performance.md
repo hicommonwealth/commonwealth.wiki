@@ -1,44 +1,44 @@
 # Performance
 
 ## Reading Dev Tool Network Tab Numbers in Chrome
-https://developer.chrome.com/docs/devtools/network/reference/?utm_source=devtools#timing-explanation
+[Chrome DevTools Network Tab Reference](https://developer.chrome.com/docs/devtools/network/reference/?utm_source=devtools#timing-explanation)
 
-## Key ideas:
-- caching
-- database optimization
-  - limit columns. 
-  - proper indexing - faster query performance. 
-- design (both frontend + backend) 
-  - limit data
+## Key Ideas:
+- Caching
+- Database optimization
+  - Limiting columns
+  - Proper indexing for faster query performance
+- Design considerations (both frontend and backend)
+  - Limiting data
 
 ## Caching
 
-### Consideration
+### Considerations
 - Invalidation scenarios
 - Adhoc TTL/expirations
-- Cache common app routes
-- Cache common app config and validation data pulled out of DB eg. validateChain etc
+- Caching common app routes
+- Caching common app config and validation data pulled from the database (e.g., validateChain)
 
 ## Database Optimization
 
-### Consideration
-- Limit columns pulled eg. if comments body not require, consider excluding it
-- Proper Indexing for slow queries
-- Slow read, delete & updates - redesign schema - to enable faster queries
+### Considerations
+- Limiting columns pulled from the database (e.g., exclude unnecessary fields like comments body if not required)
+- Implementing proper indexing for slow queries
+- Redesigning the database schema to enable faster reads, deletes, and updates
 
 ## Design
-  - redesign forum pages for performance
-    - members. 
-    - proposals. 
-    - threads. 
-  - pagination - it requires both frontend + backend changes
+- Redesigning forum pages for improved performance
+  - Members
+  - Proposals
+  - Threads
+- Implementing pagination, which requires both frontend and backend changes
 
 ### Pagination
 
-### Pagination Queries
-- pagination by oldest first
-- pagination by newest first
-- pagination by recent activity or some other custom metric
+#### Pagination Queries
+- Pagination by oldest first
+- Pagination by newest first
+- Pagination by recent activity or other custom metrics
 
-### Consideration
-- Limit Data - Pagination to common pages.  
+### Considerations
+- Limiting data by implementing pagination on commonly accessed pages.
