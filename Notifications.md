@@ -84,7 +84,9 @@ The flow of data can be described as follows:
 - It offers extensibility as it can be subscribed by internal & external services interested in the events eg discobot.
 
 ### Schema
-One of the main objectives of implementing the new schema is to enhance its configurability for third-party developers. This modification will enable developers (both internal & third party developers) to effortlessly incorporate new events into the system.
+One of the main objectives of implementing the new schema:    
+- **Enhance its configurability for third-party developers.**
+This modification will enable developers (both internal & third party developers) to effortlessly incorporate new events into the system.
 
 - **Event Category:** (category_id, category_label, new_topic(s), target_user_list) 
 This is the configuration layer - a high-level classification of how to process events. It contains rules to abstract new unique object ids to create out of payload and a query to find the target user list that should be informed.
