@@ -44,21 +44,21 @@ This process typically involves three to four steps:
 ## Limitations 
 
 ### Current Limitations and Proposed Solutions
-- Managing subscriptions at a low level: The current implementation directly interacts with subscriptions rather than a subscription manager, which is inefficient.
+- **Managing subscriptions at a low level:** The current implementation directly interacts with subscriptions rather than a subscription manager, which is inefficient.
    - **Proposed Solution:** Develop a high-level subscription manager to handle subscriptions, which will be configurable and provide reusable functionality between events. This could potentially be offloaded to a separate worker.
-- Notification emission is overloaded: All processes such as sending emails and pushing notifications are handled on the main server.
+- **Notification emission is overloaded:** All processes such as sending emails and pushing notifications are handled on the main server.
    - **Proposed Solution:** Offload some of these tasks to worker nodes.
-- Creation of notifications for each user: The fan-out step is slow, taking up to 4-10 minutes for this query to complete.
+- **Creation of notifications for each user:** The fan-out step is slow, taking up to 4-10 minutes for this query to complete.
    - **Proposed Solution:** Address the issue of this being one of the slowest queries in the database that monopolizes database connections.
-- NotificationsRead: With up to 20 million rows, it is slow to work even for basic get queries.
+- **NotificationsRead:** With up to 20 million rows, it is slow to work even for basic get queries.
    - **Proposed Solution:** Implement an archiving strategy to manage the large amount of data.
-- `viewSubscriptions`: This function is slow and frequently called.
+- **`viewSubscriptions`:** This function is slow and frequently called.
    - **Proposed Solution:** Optimize the process to prevent pulling 11.2MB of unnecessary data.
-- Manage Subscriptions User Interface: This tries to list all the threads, comments, and reactions for users to unsubscribe.
+- **Manage Subscriptions User Interface:** This tries to list all the threads, comments, and reactions for users to unsubscribe.
    - **Proposed Solution:** Increase the granularity of data displayed to users by using a hierarchy in objects such as thread_id, comment_id, chain, author_id, etc.
-- Socket.io room management: The constant creation and maintenance of many rooms is not a sustainable strategy.
+- **Socket.io room management:** The constant creation and maintenance of many rooms is not a sustainable strategy.
    - **Proposed Solution:** Maintain one websocket per user - with the current number of online users, looping through users can be accomplished easily.
-- Maintaining offsets for users in NotificationsRead: This process results in slow and messy insert queries and is prone to race conditions, leading to duplicates in the database. 
+- **Maintaining offsets for users in NotificationsRead:** This process results in slow and messy insert queries and is prone to race conditions, leading to duplicates in the database. 
    - **Proposed Solution:** Given the limited benefits, an offset strategy could be abandoned in favor of a robust archiving strategy, which would make the table smaller and queries faster.
 
 ## Proposed Architecture 
