@@ -33,6 +33,9 @@ The root domain can be configured to enable load balancing, which then redirects
 ### Observability
 - Combine Datadog metrics should be reported.
 
+### Failure Scenario(s)
+- In instances where a local region application fails or is temporarily unavailable due to maintenance, the Content Delivery Network (CDN) or Domain Name System (DNS) load balancer should redirect the user to the master or another available region
+
 ## Setup
 
 ### One Time Setup
@@ -111,7 +114,7 @@ heroku domains:remove $CUSTOM_DOMAIN --app $SOURCE_APP_NAME
 
 #### App geo-steering load balancing for root domain
 - Traffic Steering - [Geo Steering](https://developers.cloudflare.com/load-balancing/understand-basics/traffic-steering/steering-policies/geo-steering/#geo-steering)
-- Add two origins and select the geographic region for them.
+- two origins should be added, and a specific geographic region should be selected for each. By specifying all server(s) across all geographic origins according to their preference order, automatic failover between regions can be effectively achieved.
 
 ## Release
 Perform a regular release by pushing to both the master and regional apps:
