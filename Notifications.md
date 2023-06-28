@@ -99,6 +99,9 @@ The flow of data can be described as follows:
 One of the main objectives of implementing the new schema is to **enhance its configurability for third-party developers.**
 This modification will enable developers (both internal & third party developers) to effortlessly incorporate new events into the system.
 
+<img width="731" alt="image" src="https://github.com/hicommonwealth/commonwealth/assets/4791635/720be932-7709-4f04-90fc-5dce336821cc">
+
+
 - **Event Category:** 
   - **(category_id, category_label, new_topic(s), target_user_list)** 
   - This is the configuration layer - a high-level classification of how to process events. It contains rules to abstract new unique object ids to create out of payload and a query to find the target user list that should be informed.
@@ -121,3 +124,39 @@ This modification will enable developers (both internal & third party developers
   - **(event_id, user_id, read_ind)**
   - Notifications per user 
   - It will track read/unread notifications
+
+
+### SQL Data Types
+**Event Category:**   
+category_id: INTEGER or BIGINT (Primary Key, Auto-Increment)  
+category_label: VARCHAR(255)  
+new_topic(s): [jsonb array] {object_id, object_type, templated_query}   
+target_user_list: [text array]    
+
+**Object:**   
+object_id: INTEGER or BIGINT (Primary Key, Auto-Increment)  
+hierarchy: VARCHAR(255)  
+templated_queries(s):[text array]      
+parse_user_from_payload: TEXT   
+
+
+**templated_queries:**  
+template_id: INTEGER or BIGINT (Primary Key, Auto-Increment)
+template_label: TEXT  
+query: TEXT  
+
+
+**Subscriptions:**   
+object_id: INTEGER or BIGINT (Foreign Key, references Object.object_id)   
+include_user_list: [text array]  
+exclude_user_list: [text array]
+
+**Event:**   
+event_id: INTEGER or BIGINT (Primary Key, Auto-Increment)   
+payload: JSONB  
+
+**Notifications:**   
+event_id: INTEGER or BIGINT (Foreign Key, references Event.event_id)   
+user_id: INTEGER or BIGINT   
+read_ind: BOOLEAN   
+
