@@ -1,152 +1,97 @@
 ## Current Setup
 
 ### Supported User Scenarios
-- Get Notifications
-- Get Unread Notifications
-- Get Subscriptions
-- User don't subscribe to anything, system decides what user should be subscribed too.
-- User can un-subscribe
-- System subscribe user eg. new entity/object is created - based on user joined communities, and his role like admin - he will get subscribed to new object
-- System un-subscribe user when his role changes - eg. he is no longer admin so he should not be sent admin level notification
+The current setup supports the following user scenarios:
+- **Get Notifications**: Retrieval of notifications 
+- **Get Unread Notifications**: Tracking of read and unread notifications
+- **View Subscriptions**: Viewing of subscriptions
+- **System-managed subscriptions**: User does not subscribe to anything, the system will determine the appropriate subscriptions for the user.
+- **Un-Subscribe**: Users can unsubscribe from content.
+- **Automatic system subscriptions**: For instance, when a new entity/object is created, based on the user's associated communities and roles, such as being an administrator, the user is subscribed to the new object.
+- **Automatic system un-subscriptions**: This occurs when a user's role changes, such as no longer being an administrator, which would mean the user should no longer receive admin-level notifications.
 
 ### Database Schema
-When new object/entity is created in system like new thread, new comment, new reaction etc, we assign a unique object id to that object/entity.
+Upon the creation of a new entity/object within the system, such as a new thread, comment, or reaction, a unique object id is assigned to that entity/object. This setup involves:
+- **Subscriptions**, which map each user to an object_id
+- **Notifications**, which store all events that should be notified to platform users if they are subscribed
+- **NotificationsRead**, which maps notifications to subscriptions and users and tracks read/unread notifications per user
 
-- Subscriptions - maps every user to object_id
-- Notifications - stores all event which should be notified to platform users if they are subscribed
-- NotificationsRead - maps notifications to subscription & user
+## Current Implementation
 
-
-### Current Implementation
-
-## Request to create some new object in system
-Let's walk through scenario:
-Create new thread
+#### Creation of New Objects within the System
+Here is an example of the steps taken to create a new thread:
 ```
-...create new thread business logic
+...execute new thread creation business logic
 ...manage subscription business logic
-...emitNotification
+...emit notification
 ```
 
-## Subscriptions
-- Subscriptions logic is co-located with business logic of app, in some scenarios it impacts performance as well if done in blocking way
+#### Subscriptions
+- The subscription logic is integrated with the business logic of the app. In some cases, this co-location can affect performance if executed in a blocking manner.
 
+#### Notification Emission
+This process typically involves three to four steps:
+- Creation of a notification
+- Creation of notifications for each user (a fan-out process), which involves joining subscriptions and notifications to determine which users should be notified
+- Sending emails to the users identified in step two
+- Pushing notifications to online users
 
-## Emit Notification
-Broadly speaking it has 3-4 steps
-- createNotification
-- createNotification per user - fanout - join subscription & notifications - to find what user(s) should be notified
-- sendEmail(s) to notify users in step 2
-- push notifications to online users
-
-## Websocket - push notification for online user(s)
-- it utilizes socket.io to broadcast message to user
-- a new room is created for every old/new object in system
-- push notifications to online users via websockets 
-   - every online user is subscribed to objects, based on which he will be subscribed to a room for that object_id
-   - a message get published to room which get broadcasted to all room subscribed users
-
+#### Websocket - Push Notification for Online Users
+- The system uses socket.io to broadcast messages to users
+- A new room is created for every existing/new object in the system
+- Notifications are pushed to online users via websockets, wherein each online user is subscribed to objects, based on which a room is subscribed for that object_id. A message is published to the room and is broadcasted to all subscribed users in the room.
 
 ## Limitations 
-- Managing Subscription is low level
-   - it is very low level customized works directly with subscription instead of subscription manager
-   - **Proposed Solution:** We should create high level subscription manager rather than dealing with each subscription(s) at row level
-      - Subscription Manager - will be configurable, and will provide re-usable functionality between events
-      - It can be off-loaded to separate worker as well
-- emitNotifications is overloaded 
-   - Everything is processed on main server - send-email, push-notification 
-   - **Proposed Solution:** It can off-load few of these task(s) to worker nodes
-- createNotification per user 
-   - fanout step is super slow, it can take as long as 4-10 mins for this query to complete
-   - **Proposed Solution:** its one of slowest query in database and hogs database connection
-- NotificationRead 
-   - it has grown to 20million rows, is very slow to work even for basic get queries 
-   - **Proposed Solution:** it can benefit from some archiving strategy
-- `viewSubscriptions` 
-   - is slow & frequently called 
-   - **Proposed Solution:** pulling 11.2MB of un-necessary data - should be optimized
-- Manage Subscriptions UI screen
-   - it try to list all the threads, all comments, all reactions for user to un-subscribe.
-   - User should not be dealing with all combinations of all comments, all threads he is subscribed too
-   - **Proposed Solution:** we should increase the granularity of data displayed to user - by using hierarchy in objects thread_id, comment_id, chain, author_id etc 
-- Socket.io room management
-  - creating too many rooms doesn't seem like a good strategy and constantly maintain them as new room and subscribe all associated user
-  - **Proposed Solution:** one websocket per user is still maintained - at current level of online users - we can easily loop through users
-- Maintaining offset for user(s) in NotificationsRead
-  - Maintaining this offset result(s) in a very slow/messy insert query
-  - Offset is prone to race condition - i have seen duplicates in database
-  - Currently Notification(s) read has foreign key connection(s) to notification & subscription
-     - imagine delete subscription - should we recompute offset/maintain it on on-goin basis?
-  - Offset has no use if users queries only read/ only unread Notification(s)
-  - **Proposed Solution:** Benefits of offset doesn't justify, with good archiving strategy table would be smaller and queries would be faster anyways
 
+### Current Limitations and Proposed Solutions
+- Managing subscriptions at a low level: The current implementation directly interacts with subscriptions rather than a subscription manager, which is inefficient.
+   - **Proposed Solution:** Develop a high-level subscription manager to handle subscriptions, which will be configurable and provide reusable functionality between events. This could potentially be offloaded to a separate worker.
+- Notification emission is overloaded: All processes such as sending emails and pushing notifications are handled on the main server.
+   - **Proposed Solution:** Offload some of these tasks to worker nodes.
+- Creation of notifications for each user: The fan-out step is slow, taking up to 4-10 minutes for this query to complete.
+   - **Proposed Solution:** Address the issue of this being one of the slowest queries in the database that monopolizes database connections.
+- NotificationsRead: With up to 20 million rows, it is slow to work even for basic get queries.
+   - **Proposed Solution:** Implement an archiving strategy to manage the large amount of data.
+- `viewSubscriptions`: This function is slow and frequently called.
+   - **Proposed Solution:** Optimize the process to prevent pulling 11.2MB of unnecessary data.
+- Manage Subscriptions User Interface: This tries to list all the threads, comments, and reactions for users to unsubscribe.
+   - **Proposed Solution:** Increase the granularity of data displayed to users by using a hierarchy in objects such as thread_id, comment_id, chain, author_id, etc.
+- Socket.io room management: The constant creation and maintenance of many rooms is not a sustainable strategy.
+   - **Proposed Solution:** Maintain one websocket per user - with the current number of online users, looping through users can be accomplished easily.
+- Maintaining offsets for users in NotificationsRead: This process results in slow and messy insert queries and is prone to race conditions, leading to duplicates in the database. 
+   - **Proposed Solution:** Given the limited benefits, an offset strategy could be abandoned in favor of a robust archiving strategy, which would make the table smaller and queries faster.
 
-## Proposed Archtitecture 
+## Proposed Architecture 
 
 <img width="522" alt="image" src="https://github.com/hicommonwealth/commonwealth/assets/4791635/22185fdd-77f8-44d1-b022-70a05e203ce3">
 
-
 ## Implementation
-- Event(current notification)
-- Notification(current NotificationRead)
+The implementation will involve two elements:
+- Event (current notification)
+- Notification (current NotificationRead)
 
-### Kafka as queueing solution
-- RabbitMQ vs Kafka - https://www.cloudamqp.com/blog/when-to-use-rabbitmq-or-apache-kafka.html
-  - In nutshell, RabbitMQ once message is read its not available for another consumer/subscriber
-  - Kafka message(s) are preserved only - it maintains offset for every type of consumer consumer
-- https://devcenter.heroku.com/articles/kafka-on-heroku 
-- Kafka on heroku is supported natively 
-- It can be shared between projects
+### Kafka as a Queuing Solution
+A comparison of RabbitMQ and Kafka can be found here: https://www.cloudamqp.com/blog/when-to-use-rabbitmq-or-apache-kafka.html. In summary, RabbitMQ messages are not available for another consumer/subscriber once read, whereas Kafka preserves messages and maintains offsets for each type of consumer. Kafka is natively supported on Heroku and can be shared between projects. In a simplified design, only two Kafka topics are needed: one for CDC Event (Notification) and the other for Notification (NotificationRead).
 
-In simple design, only two Kafka topics are needed 
-- one to CDC Event(Notification) 
-- other to Notification(NotificationRead)
+### Flink or Beam 
+Either of these tools can be used to offload worker nodes logic. They provide scalable computing power so messages can be read once off the queue and processed via a beam DAG. The Beam DAG reads the message, sends emails, pushes notifications, and pushes the main server for websockets.
 
-### flink or beam 
-- it can be used to offload worker nodes logic 
-- it just provide scalable compute so message can be read once of queue to be processed via beam DAG
-- Beam DAG read message>send email, push notification, push main server for websockets
-
-### Higlevel Pipeline with Kafka & Beam
-- DB changes => Kafka => processing with flink/beam/or nodejs worker(s)
-- Kafka just provide offset management/buffer which can be subscribed
-- Kafka provide(s) reliability to system in case of beam failure
-- Kafka also provide(s) extensibility it can be subscribed by internal & external service(s) interested in event 
-
+### High-Level Pipeline with Kafka & Beam
+The flow of data can be described as follows: 
+- **DB changes => Kafka => processing with flink/beam/or Node.js worker(s)**
+- Kafka just provides offset management/buffer which can be subscribed. 
+- It offers reliability to the system in case of beam failure 
+- It offers extensibility as it can be subscribed by internal & external services interested in the events eg discobot.
 
 ### Schema
-- Event Category 
-  - (category_id, category_label, new_topic(s), target_user_list) 
-  - Configuration Layer - high level classification of how to process event
-  - new_topic(s) - rules to abstract new unique object ids to create out of payload
-  - target_user_list(s) - query to use to find target user list which should be informed
+One of the main objectives of implementing the new schema is to enhance its configurability for third-party developers. This modification will enable developers (both internal & third party developers) to effortlessly incorporate new events into the system.
 
-- Object
-  - It is any possible event stream which can be subscribed
-  - (object_id, hierarchy,  queries(s), attr_or_fn_to_parse_user_from_payload)
-  - attr_or_fn_to_parse_user_from_payload -> list of attributes or custom method to extract user based on payload
-
-- templated_queries
-  - templated/reusable queries
-  - eg. getAdmins(chain_id) -> extract chain_id from payload
-  - eg. getCommenters(thread_id) -> extract thread_id from payload 
-
-- Subscriptions
-  - (object_id, include_user_list, exclude_user_list)
-
-- Event 
-  - (event_id, payload)
-  - should map to event category => topic, target user list
-
-- Notifications - one instance of event to be shared for particular user [event_id, user_id]
-
-
-
-
-
-
-
-
-
-
-
+- **Event Category:** (category_id, category_label, new_topic(s), target_user_list) 
+This is the configuration layer - a high-level classification of how to process events. It contains rules to abstract new unique object ids to create out of payload and a query to find the target user list that should be informed.
+- **Object:** (object_id, hierarchy, queries(s), attr_or_fn_to_parse_user_from_payload)
+This includes any possible event stream which can be subscribed. It contains a list of attributes or a custom method to extract the user based on the payload.
+- **Templated_queries:** These are templated/reusable queries. Examples include getAdmins(chain_id) which extracts the chain_id from the payload, and getCommenters(thread_id) which extracts the thread_id from the payload.
+- **Subscriptions:** (object_id, include_user_list, exclude_user_list)
+- **Event:** (event_id, payload)
+This should map to event category => topic, target user list.
+- **Notifications:** Notifications per user [event_id, user_id, read_ind]. It will track read/unread notifications
