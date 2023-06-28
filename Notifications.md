@@ -78,18 +78,20 @@ The implementation will involve two elements:
 - Event (current notification)
 - Notification (current NotificationRead)
 
-### Kafka as a Queuing Solution
+### Kafka as a pub/sub queuing solution
 A comparison of RabbitMQ and Kafka can be found here: https://www.cloudamqp.com/blog/when-to-use-rabbitmq-or-apache-kafka.html. In summary, RabbitMQ messages are not available for another consumer/subscriber once read, whereas Kafka preserves messages and maintains offsets for each type of consumer. Kafka is natively supported on Heroku and can be shared between projects. In a simplified design, only two Kafka topics are needed: one for CDC Event (Notification) and the other for Notification (NotificationRead).
 
-### Flink or Beam 
-Either of these tools can be used to offload worker nodes logic. They provide scalable computing power so messages can be read once off the queue and processed via a beam DAG. The Beam DAG reads the message, sends emails, pushes notifications, and pushes the main server for websockets.
+### Apache Beam - Flink Runner 
+- It can be used to offload worker nodes logic. 
+- They provide scalable computing power so messages can be read once off the queue and processed via a beam DAG. 
+- The Beam DAG reads the message, sends emails, pushes notifications, and pushes the main server for websockets.
 
 ### High-Level Pipeline with Kafka & Beam
 The flow of data can be described as follows: 
 - **DB changes => Kafka => processing with flink/beam/or Node.js worker(s)**
-- Kafka just provides offset management/buffer which can be subscribed. 
-- It offers reliability to the system in case of beam failure 
-- It offers extensibility as it can be subscribed by internal & external services interested in the events eg discobot.
+- Kafka just provides offset management for consumer(s)
+- **Reliability:** It offers reliability to the system in case of beam failure 
+- **Extensibility:** It offers extensibility as it can be subscribed by internal & external services interested in the events eg discobot.
 
 ### Proposed Schema
 One of the main objectives of implementing the new schema:    
