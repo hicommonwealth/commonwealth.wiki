@@ -7,7 +7,7 @@
 
 The implementation details can be found at the following GitHub URL: https://github.com/hicommonwealth/commonwealth/pull/4328
 
-### Replication at the Platform Level
+### Database Replication at the Platform Level
 Heroku, as a platform, supports inter-application and inter-region replication. We have successfully provisioned a follower database using these features.
 
 ### Sequelize Configuration at the Application Level
