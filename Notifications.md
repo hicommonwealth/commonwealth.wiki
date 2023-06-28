@@ -82,7 +82,71 @@ Broadly speaking it has 3-4 steps
 
 
 ## Proposed Archtitecture 
-![image](https://github.com/hicommonwealth/commonwealth/assets/4791635/4cbbba59-f394-48e5-8edd-7fc41c410c1d)
+
+<img width="522" alt="image" src="https://github.com/hicommonwealth/commonwealth/assets/4791635/22185fdd-77f8-44d1-b022-70a05e203ce3">
+
+
+## Implementation
+- Event(current notification)
+- Notification(current NotificationRead)
+
+### Kafka as queueing solution
+- RabbitMQ vs Kafka - https://www.cloudamqp.com/blog/when-to-use-rabbitmq-or-apache-kafka.html
+  - In nutshell, RabbitMQ once message is read its not available for another consumer/subscriber
+  - Kafka message(s) are preserved only - it maintains offset for every type of consumer consumer
+- https://devcenter.heroku.com/articles/kafka-on-heroku 
+- Kafka on heroku is supported natively 
+- It can be shared between projects
+
+In simple design, only two Kafka topics are needed 
+- one to CDC Event(Notification) 
+- other to Notification(NotificationRead)
+
+### flink or beam 
+- it can be used to offload worker nodes logic 
+- it just provide scalable compute so message can be read once of queue to be processed via beam DAG
+- Beam DAG read message>send email, push notification, push main server for websockets
+
+### Higlevel Pipeline with Kafka & Beam
+- DB changes => Kafka => processing with flink/beam/or nodejs worker(s)
+- Kafka just provide offset management/buffer which can be subscribed
+- Kafka provide(s) reliability to system in case of beam failure
+- Kafka also provide(s) extensibility it can be subscribed by internal & external service(s) interested in event 
+
+
+### Schema
+- Event Category 
+  - (category_id, category_label, new_topic(s), target_user_list) 
+  - Configuration Layer - high level classification of how to process event
+  - new_topic(s) - rules to abstract new unique object ids to create out of payload
+  - target_user_list(s) - query to use to find target user list which should be informed
+
+- Object
+  - It is any possible event stream which can be subscribed
+  - (object_id, hierarchy,  queries(s), attr_or_fn_to_parse_user_from_payload)
+  - attr_or_fn_to_parse_user_from_payload -> list of attributes or custom method to extract user based on payload
+
+- templated_queries
+  - templated/reusable queries
+  - eg. getAdmins(chain_id) -> extract chain_id from payload
+  - eg. getCommenters(thread_id) -> extract thread_id from payload 
+
+- Subscriptions
+  - (object_id, include_user_list, exclude_user_list)
+
+- Event 
+  - (event_id, payload)
+  - should map to event category => topic, target user list
+
+- Notifications - one instance of event to be shared for particular user [event_id, user_id]
+
+
+
+
+
+
+
+
 
 
 
