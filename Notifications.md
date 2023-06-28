@@ -2,13 +2,13 @@
 
 ### Supported User Scenarios
 The current setup supports the following user scenarios:
-- **Get Notifications**: Retrieval of notifications 
-- **Get Unread Notifications**: Tracking of read and unread notifications
-- **View Subscriptions**: Viewing of subscriptions
-- **System-managed subscriptions**: User does not subscribe to anything, the system will determine the appropriate subscriptions for the user.
-- **Un-Subscribe**: Users can unsubscribe from content.
-- **Automatic system subscriptions**: For instance, when a new entity/object is created, based on the user's associated communities and roles, such as being an administrator, the user is subscribed to the new object.
-- **Automatic system un-subscriptions**: This occurs when a user's role changes, such as no longer being an administrator, which would mean the user should no longer receive admin-level notifications.
+- **Get Notifications:** Retrieval of notifications 
+- **Get Unread Notifications:** Tracking of read and unread notifications
+- **View Subscriptions:** Viewing of subscriptions
+- **System-managed subscriptions:** User does not subscribe to anything, the system will determine the appropriate subscriptions for the user.
+- **Un-Subscribe:** Users can unsubscribe from content.
+- **Automatic system subscriptions:** For instance, when a new entity/object is created, based on the user's associated communities and roles, such as being an administrator, the user is subscribed to the new object.
+- **Automatic system un-subscriptions:** This occurs when a user's role changes, such as no longer being an administrator, which would mean the user should no longer receive admin-level notifications.
 
 ### Database Schema
 Upon the creation of a new entity/object within the system, such as a new thread, comment, or reaction, a unique object id is assigned to that entity/object. This setup involves:
@@ -29,7 +29,7 @@ Here is an example of the steps taken to create a new thread:
 #### Subscriptions
 - The subscription logic is integrated with the business logic of the app. In some cases, this co-location can affect performance if executed in a blocking manner.
 
-#### Notification Emission
+#### Notification Emission - emitNotification
 This process typically involves three to four steps:
 - Creation of a notification
 - Creation of notifications for each user (a fan-out process), which involves joining subscriptions and notifications to determine which users should be notified
@@ -65,6 +65,14 @@ This process typically involves three to four steps:
 
 <img width="522" alt="image" src="https://github.com/hicommonwealth/commonwealth/assets/4791635/22185fdd-77f8-44d1-b022-70a05e203ce3">
 
+
+### Highlights of the new architecture
+
+- **Subscription Management Enhancement:** In the new architecture, the subscription management has been extracted from the current application and turned into an initial service that consumes events. This modification reduces the load on the current system. It generates new subscription objects and manages other subscription related activities, including the fanout process which will be handled by stored procedure in Database.
+
+- **Decomposition of emitNotification:** The emitNotification function has been restructured to a worker service using a plugin architecture. This allows for the subscription of new delivery methods and services by adding new consumers to the Kafka topic as needed.
+
+
 ## Implementation
 The implementation will involve two elements:
 - Event (current notification)
@@ -83,7 +91,7 @@ The flow of data can be described as follows:
 - It offers reliability to the system in case of beam failure 
 - It offers extensibility as it can be subscribed by internal & external services interested in the events eg discobot.
 
-### Schema
+### Proposed Schema
 One of the main objectives of implementing the new schema:    
 - **Enhance its configurability for third-party developers.**
 This modification will enable developers (both internal & third party developers) to effortlessly incorporate new events into the system.
