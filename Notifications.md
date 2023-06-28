@@ -10,8 +10,9 @@ The current setup supports the following user scenarios:
 - **Automatic system subscriptions:** For instance, when a new entity/object is created, based on the user's associated communities and roles, such as being an administrator, the user is subscribed to the new object.
 - **Automatic system un-subscriptions:** This occurs when a user's role changes, such as no longer being an administrator, which would mean the user should no longer receive admin-level notifications.
 
-### Database Schema
+### Current Database Schema
 Upon the creation of a new entity/object within the system, such as a new thread, comment, or reaction, a unique object id is assigned to that entity/object. This setup involves:
+- **NotificationsCategory**, classify notifications(events) into possible categories
 - **Subscriptions**, which map each user to an object_id
 - **Notifications**, which store all events that should be notified to platform users if they are subscribed
 - **NotificationsRead**, which maps notifications to subscriptions and users and tracks read/unread notifications per user
