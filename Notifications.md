@@ -70,7 +70,9 @@ This process typically involves three to four steps:
 
 - **Subscription Management Enhancement:** In the new architecture, the subscription management has been extracted from the current application and turned into an initial service that consumes events. This modification reduces the load on the current system. It generates new subscription objects and manages other subscription related activities, including the fanout process which will be handled by stored procedure in Database.
 
-- **Decomposition of emitNotification:** The emitNotification function has been restructured to a worker service using a plugin architecture. This allows for the subscription of new delivery methods and services by adding new consumers to the Kafka topic as needed.
+- **Decomposition of emitNotification:** The emitNotification function has been restructured to a worker service  
+
+- **Plug-in Architecture:** Using Kafka Topics to allows the subscription of new delivery methods and services by adding new consumers to the Kafka topic as needed.
 
 
 ## Implementation
