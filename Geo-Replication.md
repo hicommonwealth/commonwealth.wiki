@@ -3,6 +3,21 @@
 ## Architecture
 ![Architecture](https://github.com/hicommonwealth/commonwealth/assets/4791635/860ffc4d-7a5a-4a92-b763-4fb2d68ae338)
 
+## Implementation
+
+The implementation details can be found at the following GitHub URL: https://github.com/hicommonwealth/commonwealth/pull/4328
+
+### Replication at the Platform Level
+Heroku, as a platform, supports inter-application and inter-region replication. We have successfully provisioned a follower database using these features.
+
+### Sequelize Configuration at the Application Level
+The Sequelize Object-Relational Mapping (ORM) possesses primitive functions to facilitate a leader-follower scenario. This includes:
+- Designating the master for write operations and the follower for read operations within the Sequelize configuration
+- The `useMaster: true` function, which is beneficial when one needs to deliberately redirect read operations to the master. This is particularly useful when retrieving recently written data that may not yet be replicated.
+
+### Geo Steering at the DNS/CDN Level
+The root domain can be configured to enable load balancing, which then redirects to the nearest regional application based on the user's geographical location.
+
 ## Test Plan
 
 ### Performance - Webtest from different regions
