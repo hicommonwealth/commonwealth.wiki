@@ -36,6 +36,12 @@ The root domain can be configured to enable load balancing, which then redirects
 ### Failure Scenario(s)
 - In instances where a local region application fails or is temporarily unavailable due to maintenance, the Content Delivery Network (CDN) or Domain Name System (DNS) load balancer should redirect the user to the master or another available region
 
+### Add custom domain
+- Clients request custom domain which we add on heroku app directly
+- Need to test with new setup everything is working as expected for custom domains
+- Document any new steps or guidance for client or support
+- Steps to follow for custom domains - https://github.com/hicommonwealth/commonwealth/wiki/custom-domains
+
 ## Setup
 
 ### One Time Setup
