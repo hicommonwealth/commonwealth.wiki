@@ -20,32 +20,37 @@ The root domain can be configured to enable load balancing, which then redirects
 
 ## Test Plan
 
-### Performance - Webtest from different regions
-- The read operation should be faster in non-US geographic locations.
-- The write operation should remain the same.
+### Performance - webtest from different regions
+- To verify this, you can use different VPNs or cloud instances located in various regions.
+- Run a set of read and write operations in each region and measure the time taken for each operation.
+- The expectation is that read operations will be faster in non-US locations due to the CDN, while write operations should have similar performance.
 
 ### POST - Write Scenarios - Regression
-- `useMaster: true` needs to be added to fetch SQL statements right after creating a new object.
+- Add tests that create a new object and then immediately fetch SQL statements. Verify that the `useMaster: true` flag is included in the request.
+- Also, ensure that you cover all POST endpoints in your tests.
 
 ### Register/Login Scenario(s) 
-- wallets
-- social media
-- magic links
+- Test registration and login using different methods: wallets, social media, and magic links.
+- Ensure you cover various edge cases like wrong credentials, new users, etc.
 
 ### Notifications/Websockets
-- Websocket Socket.io needs to be tested.
+- Test the Websocket functionality using Socket.io. You can do this by simulating different events and checking if the correct notifications are received.
+- Pay special attention to the timing, to make sure the notifications are delivered in the correct window.
 
 ### Observability
-- Combine Datadog metrics should be reported.
+- Check Datadog's reports to verify that latency metrics are reported correctly for different regions, not just US.
+- Ensure combined metrics are still being reported when traffic is served from multiple regions.
 
 ### Failure Scenario(s)
-- In instances where a local region application fails or is temporarily unavailable due to maintenance, the Content Delivery Network (CDN) or Domain Name System (DNS) load balancer should redirect the user to the master or another available region
+- To simulate failure, you can use a chaos engineering tool to bring down eu.unique.rocks and check if unique.rocks is still working for all regions.
+- Check that in case of a local region application failing or undergoing maintenance, the CDN or DNS load balancer is correctly redirecting users to the master or another available region.
 
 ### Add custom domain
-- Clients request custom domain which we add on heroku app directly
-- Need to test with new setup everything is working as expected for custom domains
-- Document any new steps or guidance for client or support
-- Steps to follow for custom domains - https://github.com/hicommonwealth/commonwealth/wiki/custom-domains
+- Test the addition of a custom domain in the new setup and make sure everything is working as expected.
+- Document any new steps or guidance needed for clients or support.
+- Review the steps for adding custom domains and ensure they are still valid: https://github.com/hicommonwealth/commonwealth/wiki/custom-domains.
+
+Make sure to track the results of each test, any bugs or issues found, and the steps taken to resolve them. It's also important to test across a variety of devices and browsers to ensure broad compatibility.
 
 ## Setup
 
