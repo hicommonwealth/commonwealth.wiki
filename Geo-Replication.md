@@ -52,7 +52,7 @@ The root domain can be configured to enable load balancing, which then redirects
 
 Make sure to track the results of each test, any bugs or issues found, and the steps taken to resolve them. It's also important to test across a variety of devices and browsers to ensure broad compatibility.
 
-## Setup
+## Deployment Plan
 
 ### One Time Setup
 
