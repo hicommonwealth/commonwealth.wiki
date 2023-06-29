@@ -27,6 +27,11 @@ The root domain can be configured to enable load balancing, which then redirects
 ### POST - Write Scenarios - Regression
 - `useMaster: true` needs to be added to fetch SQL statements right after creating a new object.
 
+### Register/Login Scenario(s) 
+- wallets
+- social media
+- magic links
+
 ### Notifications/Websockets
 - Websocket Socket.io needs to be tested.
 
