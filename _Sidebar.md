@@ -25,6 +25,8 @@
   - [Devnet](devnet)
   - [Initialization Flow](initialization-flow)
   - [Notifications](notifications)
+  - [Setup ENS](Setup-ENS)
+  - [Setup snapshot space](Setup-snapshot-space)
 
 **Current Roadmap**
 - [All Milestones](milestones)
