@@ -1,5 +1,5 @@
 ### Requirement/s
-- The Ethereum wallet you use must have an ENS (Ethereum Name Service) domain
+- The Ethereum wallet you use must have an ENS (Ethereum Name Service) domain ([see how to create one](https://github.com/hicommonwealth/commonwealth/wiki/Setup-ENS))
 - Snapshots only work with Ethereum communities, you must be an admin of an Ethereum-based community to work with the new snapshot space
 
 
