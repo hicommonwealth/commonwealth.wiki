@@ -46,10 +46,12 @@
 - [Environment Variables](https://github.com/hicommonwealth/commonwealth/wiki/Environment-Variables)
 - [Performance](performance)
   - [Caching](caching)
+  - [Pre-aggregated Metrics](pre-aggregated-metrics)
   - [Database Optimization](database-optimization)
   - [Pagination](pagination)
   - [Request Handler Optimization](request-handler-optimization)
   - [Geo-Replication](geo-replication)
+
 
 - [Observability](observability)
 
