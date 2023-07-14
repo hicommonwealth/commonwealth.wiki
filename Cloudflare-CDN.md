@@ -17,24 +17,28 @@ Cloudflare's Polish feature optimizes images. When enabled, it applies either lo
 # DNS Configurations and Features
 
 ### Subdomains and CNAME Records
-Subdomains, which are domains within a larger domain, can be created and directed to different IP addresses or servers using DNS records. A CNAME record, for instance, could point "m.example.com" to another server like "mobile.example.com," where a mobile-friendly version of your website resides.
+- Subdomains, which are domains within a larger domain, can be created and directed to different IP addresses or servers using DNS records. A - CNAME record, for instance, could point "m.example.com" to another server like "mobile.example.com," where a mobile-friendly version of your website resides.
 
 ### Redirects and Page Rules
-DNS records, such as URL redirect records, can automatically redirect traffic from one domain to another. Cloudflare's Page Rules feature enables URL forwarding, providing control over how Cloudflare functions on a URL or subdomain basis.
+- DNS records, such as URL redirect records, can automatically redirect traffic from one domain to another. 
+- Cloudflare's Page Rules feature enables URL forwarding, providing control over how Cloudflare functions on a URL or subdomain basis.
 Page rules can be used to forward traffic to specific page eg. "m.example.com" to "example.com/mobile".
 
 ### Load Balancing and Geo DNS Routing
-By using multiple A or AAAA records for the same domain, DNS can distribute traffic across various servers, effectively balancing the load. Additionally, origin servers can be created and Geo DNS load balancing can be used to route requests to the geographically closest server.
+- By using multiple A or AAAA records for the same domain, DNS can distribute traffic across various servers, effectively balancing the load. 
+- Additionally, origin servers can be created and **Geo DNS** load balancing can be used to route requests to the geographically closest server.
 
 ## Areas of Improvement
 
 ### Parallel Loading
-To overcome the limitation of six TCP connections per origin for HTTP 1 and 1.1, subdomains can be treated as different origins. Different subdomains can be configured in Cloudflare DNS for various aspects such as images, application bundles, and API calls.
+- To overcome the limitation of six TCP connections per origin for HTTP 1 and 1.1, subdomains can be treated as different origins. 
+- Different subdomains can be configured in Cloudflare DNS for various aspects such as images, application bundles, and API calls.
+- Related research - https://developer.chrome.com/docs/devtools/network/reference/?utm_source=devtools#timing-explanation
 
 ### Increase Edge TTL Limits
-Increasing the Edge TTL limit can improve caching performance, especially for content that doesn't frequently change. Ensuring a cache status of HIT is desirable, whereas statuses like EXPIRED or RE-VALIDATED are not optimal.
-This is fine tuned by Kurtis for images to max for `assets.commonwealth.im`
+- Increasing the Edge TTL limit can improve caching performance, especially for content that doesn't frequently change. Ensuring a cache status of HIT is desirable, whereas statuses like EXPIRED or RE-VALIDATED are not optimal.
+- This is fine tuned by Kurtis for images to max for `assets.commonwealth.im`
 
 ### Serving Images and Application Bundles via CDN
-Currently, images account for approximately 60% of all data downloads. Creating a new subdomain for serving images, and potentially another for application bundles, can parallelize loading and further improve performance.
-This is implemented with PR https://github.com/hicommonwealth/commonwealth/pull/2930 here
+- Currently, images account for approximately 60% of all data downloads. Creating a new subdomain for serving images, and potentially another for application bundles, can parallelize loading and further improve performance.
+- Images served via CDN is implemented via this PR https://github.com/hicommonwealth/commonwealth/pull/2930
