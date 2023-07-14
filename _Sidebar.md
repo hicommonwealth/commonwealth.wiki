@@ -52,6 +52,7 @@
   - [Request Handler Optimization](request-handler-optimization)
   - [Geo-Replication](geo-replication)
   - [Cloudflare CDN](cdn-cloudflare)
+  - [Benchmark](benchmark)
 
 
 - [Observability](observability)
