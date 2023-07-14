@@ -6,7 +6,7 @@
 
 ⭐️ The following query params should be used:
 
-| Parameter | Type | Description | Example | Note
+| Parameter | Description | Type | Example | Note
 | ------ | ------ | ------ | ------ | ------ |
 | `limit` | Page size | number | `10` |
 | `page` | Page number | number | `3` |
