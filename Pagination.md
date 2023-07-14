@@ -10,7 +10,7 @@
 | ------ | ------ | ------ | ------ | ------ |
 | `limit` | Page size | number | `10` |
 | `page` | Page number | number | `3` |
-| `order_by` | Column to sort by | string | `newest` | May use alias instead of actual DB column name
+| `order_by` | Column to sort by | string | `rank` | May be computed column instead of actual DB column name
 | `order_direction` | Direction to sort | string | `ASC` or `DESC`
 
 Additional Notes:
