@@ -23,7 +23,7 @@ Additional Notes:
 
 Cursor based pagination is more performant than limit/offset pagination, particularly as the offset increases. (https://shopify.engineering/pagination-relative-cursors)
 
-However, `ts_rank_cd` is used in some queries to perform text search and sort by a computed rank column. Using a computed column for pagination can result in inconsistent pagination results. It's also not very efficient since computed columns are not indexed. Cursor-based pagination works best on indexed columns with unique and sequential rows.
+However, `ts_rank_cd` is used in some queries to perform text search and sort by a computed rank column. Using cursor-based pagination with a computed column can result in inconsistent pagination results. It's also not very efficient since computed columns are not indexed. Cursor-based pagination works best on indexed columns with unique and sequential rows.
 
 ## Code Implementation
 
