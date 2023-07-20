@@ -47,6 +47,7 @@
 - [Performance](performance)
   - [Caching](caching)
   - [Pre-aggregated Metrics](pre-aggregated-metrics)
+  - [Over-Fetching](over-fetching)
   - [Database Optimization](database-optimization)
   - [Pagination](pagination)
   - [Request Handler Optimization](request-handler-optimization)
