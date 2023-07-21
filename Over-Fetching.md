@@ -1,11 +1,16 @@
 # Data Over-Fetching
-This pertains to situations where we retrieve more data than required. This is commonly observed when SQL queries behind endpoints extract excessive information.
+This pertains to situations where we retrieve more data than required. This is commonly observed when Sequelize queries behind endpoints extract excessive information.
 
 ## Changes Made
 Check out the changes in this [pull request](https://github.com/hicommonwealth/commonwealth/pull/3966).
 
-## Consequences
+## Examples
+
+### Scenario 1
 - In some instances, we are **over-fetching data by over 99%**, resulting in unnecessary strain on the Database and Network. An example of this can be seen with `/viewSubscriptions`.
+
+Here is [viewSubscription query](https://github.com/hicommonwealth/commonwealth/blob/0fca7428d17cb860a676eaf9c28825ad7d4416ed/packages/commonwealth/server/routes/subscription/viewSubscriptions.ts#L45)
+
 <img width="1416" alt="image" src="https://github.com/hicommonwealth/commonwealth/assets/4791635/047b6235-d835-4706-a0d6-342bbf12ccf7">
 
 SQL Query:
@@ -151,10 +156,16 @@ WHERE
 By excluding certain attributes, we managed to reduce data size by 15 times, shrinking from 15MB to 1MB as per the changes implemented in the pull request [3966](https://github.com/hicommonwealth/commonwealth/pull/3966).
 <img width="1416" alt="image" src="https://github.com/hicommonwealth/commonwealth/assets/4791635/dd5dc68a-7cb0-474b-a4f1-5f8a602c7b14">
 
-- Extreme cases of over-fetching could also lead to **out of memory errors**. An example of this is seen with the getThreads endpoint when including comments: 
+### Scenario 2
+- In extreme instances, over-fetching can lead to **out of memory errors**. This problem can be observed in the `getThreads` endpoint when it includes comments:
+
+Even when fetching paginated threads, the comments array for each thread is fetched without pagination. This approach can result in substantial memory usage for threads with many comments. The code snippet responsible for this behavior can be found in the [getThreads with include_comments](https://github.com/hicommonwealth/commonwealth/blob/0fca7428d17cb860a676eaf9c28825ad7d4416ed/packages/commonwealth/server/routes/threads/getThreads.ts#L77) function.
+
+This command fetches all 700+ threads for Osmosis, including all comments associated with each thread:
 ```http
 GET http://localhost:8080/external/threads?community_id=osmosis&include_comments=true
 ```
+
 Response structure:
 ```json
 {
@@ -166,12 +177,16 @@ Response structure:
 ```
 This issue is addressed in the changes of pull request [3966](https://github.com/hicommonwealth/commonwealth/pull/3966).
 
-- **Unnecessary joining and fetching of attributes** that are not utilized in the frontend is a prevalent issue. This is seen in `viewUserActivity` and `viewGlobalActivity`. For instance, reactions and profile information are fetched even though they are not required.
+### Scenario 3
+- **Unnecessary joining and fetching of attributes** in a fairly frequently used query that are not utilized in the frontend is a prevalent issue. This is seen in `viewUserActivity` and `viewGlobalActivity`. For instance, reactions and profile information are fetched even though they are not required.
+
+Code Snippet is from [here](https://github.com/hicommonwealth/commonwealth/blob/0fca7428d17cb860a676eaf9c28825ad7d4416ed/packages/commonwealth/server/routes/viewUserActivity.ts#L50)
 ```sql
 LEFT JOIN "Reactions" tr ON nt.thread_id = CAST(tr.thread_id AS VARCHAR)
 LEFT JOIN "Reactions" cr ON oc.id = cr.comment_id
 ```
 
+Code Snippet is from [here](https://github.com/hicommonwealth/commonwealth/blob/0fca7428d17cb860a676eaf9c28825ad7d4416ed/packages/commonwealth/server/routes/viewUserActivity.ts#L76)
 ```javascript
 const profiles = await models.Profile.findAll({
 where: {
@@ -184,4 +199,7 @@ include: [
  ],
 });
 ```
-New query for `viewUserActivity` and `viewGlobalActivity` is proposed here in this PR https://github.com/hicommonwealth/commonwealth/pull/4200
+
+A new query for `viewUserActivity` and `viewGlobalActivity` has been proposed in [this pull request](https://github.com/hicommonwealth/commonwealth/pull/4200). This optimized query operates under 200ms, improving the speed and efficiency of the system.
+
+Additionally, this update also addresses code duplication between `viewUserActivity` and `viewGlobalActivity`. The redundant code has been consolidated into a single 'activity' query. When this query is passed a user_id, it returns user-specific activity; otherwise, it delivers global activity. This change enhances the code's maintainability and readability while still retaining its functionality.
