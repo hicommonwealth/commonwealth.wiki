@@ -161,7 +161,7 @@ By excluding certain attributes, we managed to reduce data size by 15 times, shr
 
 Even when fetching paginated threads, the comments array for each thread is fetched without pagination. This approach can result in substantial memory usage for threads with many comments. The code snippet responsible for this behavior can be found in the [getThreads with include_comments](https://github.com/hicommonwealth/commonwealth/blob/0fca7428d17cb860a676eaf9c28825ad7d4416ed/packages/commonwealth/server/routes/threads/getThreads.ts#L77) function.
 
-This command fetches all 700+ threads for Osmosis, including all comments associated with each thread:
+This endpoint fetches all **700+ threads for Osmosis, including all comments** associated with each thread:
 ```http
 GET http://localhost:8080/external/threads?community_id=osmosis&include_comments=true
 ```
