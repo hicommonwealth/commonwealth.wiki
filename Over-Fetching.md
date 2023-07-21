@@ -156,7 +156,7 @@ WHERE
 By excluding certain attributes, we managed to reduce data size by 15 times, shrinking from 15MB to 1MB as per the changes implemented in the pull request [3966](https://github.com/hicommonwealth/commonwealth/pull/3966).
 <img width="1416" alt="image" src="https://github.com/hicommonwealth/commonwealth/assets/4791635/dd5dc68a-7cb0-474b-a4f1-5f8a602c7b14">
 
-### Scenario 2 - Response format doesn't all pagination
+### Scenario 2 - Response format doesn't allow pagination
 - In extreme instances, over-fetching can lead to **out of memory errors**. This problem can be observed in the `getThreads` endpoint when it includes comments:
 
 Even when fetching paginated threads, the comments array for each thread is fetched without pagination. This approach can result in substantial memory usage for threads with many comments. The code snippet responsible for this behavior can be found in the [getThreads with include_comments](https://github.com/hicommonwealth/commonwealth/blob/0fca7428d17cb860a676eaf9c28825ad7d4416ed/packages/commonwealth/server/routes/threads/getThreads.ts#L77) function.
