@@ -1,10 +1,15 @@
 # Data Over-Fetching
 This pertains to situations where we retrieve more data than required. This is commonly observed when Sequelize queries behind endpoints extract excessive information.
 
-Few Example(s):
+**Few Example(s):**
 - **User Profile** - Our primary need is the user's name and avatar URL. Despite this, we are also pulling in extra data like the user's biography and all corresponding addresses.
 - **Comment Text** - We're primarily interested in the text content of the comments. However, we're presently extracting the full version history as well.
 - **Threaded Discussions with Comments** - While our main goal is to extract only the threads, we're currently compiling all related comments along with their extensive version histories. A more efficient approach would be to limit the export to the 50 most recent comments.
+
+
+**Process Improvement:**
+- Regular Audit and Clean-up: Regularly reviewing your data needs, ensuring that you're only fetching the data that you need.
+- Close Collaboration Between Teams: The backend team and the frontend team should have good communication to ensure the backend is providing exactly what the frontend needs.
 
 ## Changes Made
 Check out the changes in this [pull request](https://github.com/hicommonwealth/commonwealth/pull/3966).
