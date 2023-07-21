@@ -8,8 +8,8 @@ This pertains to situations where we retrieve more data than required. This is c
 
 
 **Process Improvement:**
-- Regular Audit and Clean-up: Regularly reviewing your data needs, ensuring that you're only fetching the data that you need.
-- Close Collaboration Between Teams: The backend team and the frontend team should have good communication to ensure the backend is providing exactly what the frontend needs.
+- **Regular Audit and Clean-up:** Regularly reviewing your data needs, ensuring that you're only fetching the data that you need.
+- **Close Collaboration Between Teams:** The backend team and the frontend team should have good communication to ensure the backend is providing exactly what the frontend needs.
 
 ## Changes Made
 Check out the changes in this [pull request](https://github.com/hicommonwealth/commonwealth/pull/3966).
@@ -23,7 +23,7 @@ Here is [viewSubscription query](https://github.com/hicommonwealth/commonwealth/
 
 <img width="1416" alt="image" src="https://github.com/hicommonwealth/commonwealth/assets/4791635/047b6235-d835-4706-a0d6-342bbf12ccf7">
 
-SQL Query:
+SQL Query: **120 attributes fetched**
 
 ```sql
 SELECT 
