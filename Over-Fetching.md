@@ -5,7 +5,7 @@ This pertains to situations where we retrieve more data than required. This is c
 Check out the changes in this [pull request](https://github.com/hicommonwealth/commonwealth/pull/3966).
 
 ## Consequences
-- In some instances, we are over-fetching data by over 99%, resulting in unnecessary strain on the Database and Network. An example of this can be seen with `/viewSubscriptions`.
+- In some instances, we are **over-fetching data by over 99%**, resulting in unnecessary strain on the Database and Network. An example of this can be seen with `/viewSubscriptions`.
 <img width="1416" alt="image" src="https://github.com/hicommonwealth/commonwealth/assets/4791635/047b6235-d835-4706-a0d6-342bbf12ccf7">
 
 SQL Query:
@@ -151,7 +151,7 @@ WHERE
 By excluding certain attributes, we managed to reduce data size by 15 times, shrinking from 15MB to 1MB as per the changes implemented in the pull request [3966](https://github.com/hicommonwealth/commonwealth/pull/3966).
 <img width="1416" alt="image" src="https://github.com/hicommonwealth/commonwealth/assets/4791635/dd5dc68a-7cb0-474b-a4f1-5f8a602c7b14">
 
-- Extreme cases of over-fetching could also lead to out of memory errors. An example of this is seen with the getThreads endpoint when including comments: 
+- Extreme cases of over-fetching could also lead to **out of memory errors**. An example of this is seen with the getThreads endpoint when including comments: 
 ```http
 GET http://localhost:8080/external/threads?community_id=osmosis&include_comments=true
 ```
@@ -166,7 +166,7 @@ Response structure:
 ```
 This issue is addressed in the changes of pull request [3966](https://github.com/hicommonwealth/commonwealth/pull/3966).
 
-- Unnecessary joining and fetching of attributes that are not utilized in the frontend is a prevalent issue. This is seen in `viewUserActivity` and `viewGlobalActivity`. For instance, reactions and profile information are fetched even though they are not required.
+- **Unnecessary joining and fetching of attributes** that are not utilized in the frontend is a prevalent issue. This is seen in `viewUserActivity` and `viewGlobalActivity`. For instance, reactions and profile information are fetched even though they are not required.
 ```sql
 LEFT JOIN "Reactions" tr ON nt.thread_id = CAST(tr.thread_id AS VARCHAR)
 LEFT JOIN "Reactions" cr ON oc.id = cr.comment_id
