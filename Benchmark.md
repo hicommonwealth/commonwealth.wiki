@@ -26,6 +26,9 @@ This tool enables performance testing from multiple global locations, providing 
 
 Check out this [Example Test Run](https://www.webpagetest.org/result/230620_AiDc78_B3K/).
 
+<img width="1152" alt="image" src="https://github.com/hicommonwealth/commonwealth/assets/4791635/53611c67-1ee5-45fd-80ed-a83c0d33a464">
+
+
 ### Load Testing: Artillery
 
 Load testing assesses system behavior under certain loads in terms of concurrent users or transactions. It assists in identifying an application's maximum operating capacity, bottlenecks, and elements contributing to performance degradation. 
