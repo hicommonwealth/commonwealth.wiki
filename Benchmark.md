@@ -77,9 +77,7 @@ artillery run -o output_dir/report.json --environment frick app/scenarios/common
 We've implemented two new performance dashboards to monitor and track improvements in latency and call volume over time.
 
 - We are utilizing the `express.response_time` metric reported to Datadog by the backend app available [here](https://github.com/hicommonwealth/commonwealth/blob/7e5c72252078ee2cfc237f99c43a1ad67e97dcf7/packages/commonwealth/server/scripts/setupExpressStats.ts#L29), with tags such as statusCode, method, path, and project.
-- These dashboards serve a key
-
- role in prioritizing improvements by highlighting high call volume and slow endpoints.
+- These dashboards serve a key role in prioritizing improvements by highlighting high call volume and slow endpoints.
 - They are instrumental in monitoring the effect of improvements over time, as shown by specific examples corresponding to PRs like `getAddressProfile` larger batches and performance enhancements in backend API calls such as `/viewUserActivity` and `/status`.
 - Additionally, they can effectively detect abnormal spikes in latency and call volume through real-time metrics reported to Datadog.
 
@@ -105,5 +103,5 @@ These improvements are discussed in detail [here](https://github.com/hicommonwea
 
 #### Geographical Testing - Forthcoming
 
-- We aim to extend the location TAG using req.headers['cf-ipcountry'] - added by Cloudflare to each request. It can be included in the list of tags for the `express.response_time` metric reported to Datadog by the backend app available [here](https://github.com/hicommonwealth/commonwealth/blob/7e5c72252078ee2cfc237f99c43a1ad67e97dcf7/packages/commonwealth/server/scripts/setupExpressStats.ts#L29).
+- We aim to extend the location TAG using `req.headers['cf-ipcountry']` - added by Cloudflare to each request. It can be included in the list of tags for the `express.response_time` metric reported to Datadog by the backend app available [here](https://github.com/hicommonwealth/commonwealth/blob/7e5c72252078ee2cfc237f99c43a1ad67e97dcf7/packages/commonwealth/server/scripts/setupExpressStats.ts#L29).
 - We plan to filter the entire dashboard using a Dashboard variable to view performance from just one geographic location.
