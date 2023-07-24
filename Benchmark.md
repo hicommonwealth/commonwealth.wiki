@@ -1,36 +1,36 @@
 # Performance Benchmarking 
 
-## Key Web Performance Metrics
+## Core Web Performance Metrics
 
-Analyzing the performance of a website is crucial to ensure efficient functionality and optimal user experience. The three most impactful performance metrics include:
+The performance of a website is key to its effective functionality and ensuring an exceptional user experience. Three critical performance metrics that have a substantial impact include:
 
-1. **Page Load Time:** Represents the duration for a webpage to fully load. Enhanced user experience and engagement often correlate with quicker page load times.
+1. **Page Load Time:** This refers to the time taken for a web page to completely load. A swift page load time often correlates with an improved user experience and enhanced user engagement.
 
-2. **Time to First Byte (TTFB):** Measures the time from when a user makes an HTTP request to when the first byte of information is received by the client's browser. A shorter TTFB typically indicates efficient server response and network connectivity.
+2. **Time to First Byte (TTFB):** This metric calculates the duration from the moment a user initiates an HTTP request to the time the client's browser receives the first byte of information. A shorter TTFB typically signifies an efficient server response and strong network connectivity.
 
-3. **First Contentful Paint (FCP):** Denotes the time from navigation until the first piece of content (text, images, etc.) is rendered on the screen. Lower FCP times can capture user attention quicker and maintain their engagement.
+3. **First Contentful Paint (FCP):** FCP is the time elapsed from navigation until the first piece of content (text, images, etc.) appears on the screen. Lower FCP times can attract user attention faster and sustain their engagement.
 
-Testing these metrics from varying geographical locations is vital. Website performance can differ significantly based on the user's location due to elements like server location, network latency, and local internet speeds. Assessing performance metrics from different regions globally ensures an all-encompassing understanding of user experiences, aiding in fine-tuning the website for optimal global performance.
+It's crucial to test these metrics from various geographical locations as website performance can vary significantly based on factors such as server location, network latency, and local internet speeds. Evaluating performance metrics from different global regions guarantees a comprehensive understanding of user experiences and aids in fine-tuning the website for optimal performance worldwide.
 
-## Key Performance Tools
+## Essential Performance Tools
 
 ### Browser Network Tab: Chrome/Firefox/Safari
 
-A useful tool for performance analysis, it enables actions like cache disabling, traffic throttling, waterfall graph visualization, request/response analysis, and WebSocket traffic inspection. It also allows exporting of HAR files for future analysis and comparison.
+This is an indispensable tool for performance analysis, offering functions like cache disabling, traffic throttling, waterfall graph visualization, request/response analysis, and WebSocket traffic inspection. It also allows for the export of HAR files for future analysis and comparison.
 
-[Chrome DevTools Network Reference Guide](https://developer.chrome.com/docs/devtools/network/reference/)
+Refer to the [Chrome DevTools Network Reference Guide](https://developer.chrome.com/docs/devtools/network/reference/) for more information.
 
-### Geographical Testing: WebPageTest.org
+#### Geographical Testing: WebPageTest.org
 
-This tool facilitates performance testing from multiple global locations, providing insights into performance variations based on geography. Key features include HAR file exports, result history storage, result sharing, and verification of CDN setup and caching across various edge servers.
+This tool enables performance testing from multiple global locations, providing insights into performance discrepancies based on geography. Key features include HAR file exports, result history storage, result sharing, and CDN setup and caching verification across various edge servers.
 
-[Example Test Run](https://www.webpagetest.org/result/230620_AiDc78_B3K/)
+Check out this [Example Test Run](https://www.webpagetest.org/result/230620_AiDc78_B3K/).
 
 ### Load Testing: Artillery
 
-Load testing evaluates system behavior under specific loads in terms of concurrent users or transactions. It helps identify an application's maximum operating capacity, bottlenecks, and elements causing degradation. 
+Load testing assesses system behavior under certain loads in terms of concurrent users or transactions. It assists in identifying an application's maximum operating capacity, bottlenecks, and elements contributing to performance degradation. 
 
-With Artillery, we can create load tests, like simulating 5 new users every second for 10 seconds:
+Artillery allows the creation of load tests, like simulating 5 new users every second for 10 seconds:
 
 ```yaml
 phases:
@@ -39,9 +39,9 @@ phases:
       arrivalRate: 5
 ```
 
-Artillery allows defining scenarios for both POST and GET endpoints, capturing responses for use in subsequent requests. It also supports various plugins for metrics export in different formats and direct event sending to Datadog or local statsd servers. 
+Artillery supports defining scenarios for both POST and GET endpoints and capturing responses for use in subsequent requests. It also accommodates various plugins for metrics export in different formats and direct event transmission to Datadog or local statsd servers. 
 
-For a practical implementation, see [this pull request](https://github.com/hicommonwealth/commonwealth/pull/4403). Instructions for running the load tests are as follows:
+For a practical example, see [this pull request](https://github.com/hicommonwealth/commonwealth/pull/4403). Instructions for running the load tests are as follows:
 
 ```bash
 git checkout load-testing
@@ -50,29 +50,57 @@ yarn --cwd load-testing install
 yarn test-load
 ```
 
-### Datadog Dashboards
-We've introduced two new performance dashboards that can help monitor and track improvements regarding latency and call volume over time. 
+#### Geographical Testing - Upcoming
 
-- These dashboards are instrumental in prioritizing improvements as they bring attention to the call volume and slow endpoints.
-- They assist in tracking the impact of improvements over time, illustrated through specific examples corresponding to certain PRs like `getAddressProfile` larger batches and performance enhancements in backend API calls such as `/viewUserActivity` and `/status`.
-- Furthermore, they can effectively identify unusual spikes in latency and call volume through real-time metrics reported to Datadog.
+- We plan to set up Artillery to run using AWS Lambda function(s) in different regions such as ap-southeast-1, us-east-1, and eu-central-1.
+<img width="323" alt="image" src="https://github.com/hicommonwealth/commonwealth/assets/4791635/ab04cb54-5f1f-4834-9815-d73aaff25d72">
+
+- This functionality is in-built in Artillery. Refer to the [Artillery documentation](https://www.artillery.io/docs/load-testing-at-scale/aws-lambda) for more details.
+
+Here's a sample call leveraging AWS Lambda to run the benchmark from Singapore:
+```
+artillery run -o output_dir/report.json --environment frick app/scenarios/commonwealth-api-threads.yml --platform aws:lambda --platform-opt region ap-southeast-1
+```
+
+#### Benchmark PR Improvements
+
+- We encourage you to include load testing in your PR test workflow.
+- The load testing tool can be run against improvements proposed in your PR. You can deploy the PR on Frick & Frack, and run load testing to measure average runtimes against your PR. This will help confirm the performance improvements provided by your PR.
+
+![image](https://github.com/hicommonwealth/commonwealth/assets/4791635/67b264d9-f051-4b69-86c4-556f8fce10d2)
+
+### Datadog Dashboards
+
+We've implemented two new performance dashboards to monitor and track improvements in latency and call volume over time.
+
+- We are utilizing the `express.response_time` metric reported to Datadog by the backend app available [here](https://github.com/hicommonwealth/commonwealth/blob/7e5c72252078ee2cfc237f99c43a1ad67e97dcf7/packages/commonwealth/server/scripts/setupExpressStats.ts#L29), with tags such as statusCode, method, path, and project.
+- These dashboards serve a key
+
+ role in prioritizing improvements by highlighting high call volume and slow endpoints.
+- They are instrumental in monitoring the effect of improvements over time, as shown by specific examples corresponding to PRs like `getAddressProfile` larger batches and performance enhancements in backend API calls such as `/viewUserActivity` and `/status`.
+- Additionally, they can effectively detect abnormal spikes in latency and call volume through real-time metrics reported to Datadog.
 
 #### QPS - Queries Per Second Dashboard
 
-- The dashboard presents the QPS for common endpoints.
-- Here's a screenshot for reference:
+- This dashboard displays the QPS for common endpoints.
+- Here's an example screenshot:
 <img width="1306" alt="image" src="https://github.com/hicommonwealth/commonwealth/assets/4791635/c7db4569-65bb-4b09-923c-5a341eb1c38a">
 
-From the dashboard, it's clear that the `getAddressProfile` query count has significantly reduced from thousands to mere hundreds after a recent change that increased the batch size. This change can be found in [PR #3391](https://github.com/hicommonwealth/commonwealth/pull/3391)
+From the dashboard, we observe that the `getAddressProfile` query count has substantially dropped from thousands to hundreds after a recent change that increased the batch size. This change can be found in [PR #3391](https://github.com/hicommonwealth/commonwealth/pull/3391).
 
 #### Latency Dashboard 
 
-- The Latency dashboard showcases the 95th percentile latency for the same endpoints as the QPS dashboard.
-- Here's a screenshot for your reference:
+- This dashboard presents the 95th percentile latency for the same endpoints as the QPS dashboard.
+- Here's an example screenshot for your reference:
 <img width="1323" alt="image" src="https://github.com/hicommonwealth/commonwealth/assets/4791635/44116673-4ed8-468d-b9e0-e0cd652ce46b">
 
-As observed, significant performance improvements have been achieved in the `viewUserActivity` by a factor of 1/3rd as a result of this [PR #3974](https://github.com/hicommonwealth/commonwealth/pull/3974). 
+As seen, notable performance improvements have been achieved in `viewUserActivity` by a factor of 1/3rd as a result of this [PR #3974](https://github.com/hicommonwealth/commonwealth/pull/3974). 
 
-Similarly, a ten-fold performance increase has been achieved in the `status` call as a result of these PRs: [#3916](https://github.com/hicommonwealth/commonwealth/pull/3916) & [#4060](https://github.com/hicommonwealth/commonwealth/pull/4060). 
+Similarly, a tenfold performance enhancement has been achieved in the `status` call due to these PRs: [#3916](https://github.com/hicommonwealth/commonwealth/pull/3916) & [#4060](https://github.com/hicommonwealth/commonwealth/pull/4060). 
 
 These improvements are discussed in detail [here](https://github.com/hicommonwealth/commonwealth/wiki/request-handler-optimization).
+
+#### Geographical Testing - Forthcoming
+
+- We aim to extend the location TAG using req.headers['cf-ipcountry'] - added by Cloudflare to each request. It can be included in the list of tags for the `express.response_time` metric reported to Datadog by the backend app available [here](https://github.com/hicommonwealth/commonwealth/blob/7e5c72252078ee2cfc237f99c43a1ad67e97dcf7/packages/commonwealth/server/scripts/setupExpressStats.ts#L29).
+- We plan to filter the entire dashboard using a Dashboard variable to view performance from just one geographic location.
