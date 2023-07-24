@@ -49,3 +49,25 @@ yarn --cwd load-testing install
 #set up env.sh by copying env.local.sh
 yarn test-load
 ```
+
+### Datadog Dashboards
+Two new performance dashboard, that can confirm improvement with regards to latency and call volume overtime.
+- They can also help with prioritizing improvements by highlighting call volume and slow endpoints. 
+- It helps confirm impact of improvements overtime, shared some examples with corresponding PR eg getAddressProfile larger batches, and performance improvements to some backend api call such as /viewUserActivity and /status.
+- Real time metrics reported to Datadog can also highlight unusual spikes in latency and call volume
+
+
+#### QPS - Query Per Second Dashboard
+- It shows QPS per common endpoint
+- Here is screenshot from same
+<img width="1306" alt="image" src="https://github.com/hicommonwealth/commonwealth/assets/4791635/c7db4569-65bb-4b09-923c-5a341eb1c38a">
+
+As we notice `getAddressProfile` query reduced from few thousands to few hundreds after recent change on increasing the batch size with this PR https://github.com/hicommonwealth/commonwealth/pull/3391
+
+#### Latency 
+- It displays 95th percentile latency for same endpoints as QPS dashboard
+
+- Here is screenshot for same
+<img width="1323" alt="image" src="https://github.com/hicommonwealth/commonwealth/assets/4791635/44116673-4ed8-468d-b9e0-e0cd652ce46b">
+
+As we notice, performance improvements in `viewUserActivity` by 1/3rd as result this PR https://github.com/hicommonwealth/commonwealth/pull/3974, and `status` call by 10x as result of this PR https://github.com/hicommonwealth/commonwealth/pull/3916 & https://github.com/hicommonwealth/commonwealth/pull/4060 - explained in detail [here](https://github.com/hicommonwealth/commonwealth/wiki/request-handler-optimization)
