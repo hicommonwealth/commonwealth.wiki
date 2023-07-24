@@ -20,7 +20,7 @@ This is an indispensable tool for performance analysis, offering functions like 
 
 Refer to the [Chrome DevTools Network Reference Guide](https://developer.chrome.com/docs/devtools/network/reference/) for more information.
 
-#### Geographical Testing: WebPageTest.org
+#### Geographic Performance Assessment: WebPageTest.org
 
 This tool enables performance testing from multiple global locations, providing insights into performance discrepancies based on geography. Key features include HAR file exports, result history storage, result sharing, and CDN setup and caching verification across various edge servers.
 
@@ -53,7 +53,7 @@ yarn --cwd load-testing install
 yarn test-load
 ```
 
-#### Geographical Testing - Upcoming
+#### Geographic Performance Assessment - Upcoming
 
 - We plan to set up Artillery to run using AWS Lambda function(s) in different regions such as ap-southeast-1, us-east-1, and eu-central-1.
 <img width="323" alt="image" src="https://github.com/hicommonwealth/commonwealth/assets/4791635/ab04cb54-5f1f-4834-9815-d73aaff25d72">
@@ -101,7 +101,7 @@ Similarly, a tenfold performance enhancement has been achieved in the `status` c
 
 These improvements are discussed in detail [here](https://github.com/hicommonwealth/commonwealth/wiki/request-handler-optimization).
 
-#### Geographical Testing - Forthcoming
+#### Geographic Performance Assessment - Forthcoming
 
 - We aim to extend the location TAG using `req.headers['cf-ipcountry']` - added by Cloudflare to each request. It can be included in the list of tags for the `express.response_time` metric reported to Datadog by the backend app available [here](https://github.com/hicommonwealth/commonwealth/blob/7e5c72252078ee2cfc237f99c43a1ad67e97dcf7/packages/commonwealth/server/scripts/setupExpressStats.ts#L29).
 - We plan to filter the entire dashboard using a Dashboard variable to view performance from just one geographic location.
