@@ -48,7 +48,7 @@ NB. Points != Time! Points are an estimate of complexity, not time. Having said 
 
 ## Friday Deployments
 ### We do not deploy late on Fridays. 
-- Agile Release Trains (aka ART, from SAFe5) run 5 days a week, M-F. Stories are merged into Master daily, which automatically pushes it to our Beta (QA) server. This happens on an ad hoc basis, as PRs are approved, once the previous release on Beta ships, which generally is the following morning. 
+- Agile Release Trains (aka ART, from SAFe5) run 5 days a week, M-F. Stories are merged into Master daily, which automatically pushes it to our Beta (QA) server. This happens on an ad hoc basis, as PRs are approved, once the previous release on Beta ships, which generally is the following morning, and then we generally have a working session mid-afternoon (aka "PR Party") to make sure everything shippable is included in the daily release. 
 - Daily releases, including all merged PRs, are pushed to Beta during the work day on an ad hoc basis, and then each afternoon we also have a working session (aka "PR Party") to insure everything that is ready for QA goes out. 
 - Engineering is responsible for informing Product that release on Beta is ready for QA. Effectively, this means everything that is ready for QA that day has been deployed to Beta. 
 - Currently, Product team is responsible for QA'ing the day's release on Beta before the following morning. We have an open position for a QA Engineer who will be taking on this work as well as executing the automation plan. 
