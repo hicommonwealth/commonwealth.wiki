@@ -14,6 +14,9 @@ Deployment:
 Sandbox community:
 * http://localhost:8080/csdk
 
+CI community (ephemeral spin-up for automated tests):
+* http://localhost:8080/csdk-v1
+
 ### Version 0.45.0 (`gov` module v1beta1)
 
 Live Node Endpoints:
@@ -25,6 +28,9 @@ Deployment:
 
 Sandbox community:
 * http://localhost:8080/csdk-beta
+
+CI community (ephemeral spin-up for automated tests):
+* http://localhost:8080/csdk-beta-ci
 
 How to [deploy updates](https://dashboard.heroku.com/apps/cosmos-devnet/deploy/heroku-git):
 1. In terminal go to packages/chain-events/cosmos-chain-testing/v1 directory
