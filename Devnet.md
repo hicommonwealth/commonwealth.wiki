@@ -17,6 +17,7 @@ Sandbox community:
 CI community (ephemeral spin-up for automated tests):
 * http://localhost:8080/csdk-v1
 * CI tests reference Docker image at https://hub.docker.com/repository/docker/irowan/heroku-csdk
+    - the name `heroku-csdk` was leftover from creating the sandbox community. This image has no association with heroku.
 
 ### Version 0.45.0 (`gov` module v1beta1)
 
