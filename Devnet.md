@@ -1,8 +1,9 @@
 To develop and test new features for different chains, we use containerized testnet deployments (AKA devnets). 
 
-Note: Currently, the sandbox communities `csdk` and `csdk-beta` are on a minimal heroku plan, so they restart intermittently. This means they work fine for manual testing, but created proposals will only persist until the heroku app resets.
 
 ## Cosmos SDK
+
+Note: Currently, the sandbox communities `csdk` and `csdk-beta` are on a minimal heroku plan, so they restart intermittently. This means they work fine for manual testing, but created proposals will only persist until the heroku app resets.
 
 ### Version 0.46.11 (`gov` module v1)
 
