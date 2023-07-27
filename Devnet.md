@@ -1,4 +1,4 @@
-To develop and test new features for different chains, we use containerized testnet deployments (AKA devnets).
+To develop and test new features for different chains, we use containerized testnet deployments (AKA devnets). Currently, the sandbox communities `csdk` and `csdk-beta` are on a minimal heroku plan, so they restart intermittently. This means they work fine for manual testing, but created proposals will only persist until the heroku app resets.
 
 ## Cosmos SDK
 
@@ -17,7 +17,7 @@ Sandbox community:
 CI community (ephemeral spin-up for automated tests):
 * http://localhost:8080/csdk-v1
 * CI tests reference Docker image at https://hub.docker.com/repository/docker/irowan/heroku-csdk
-    - the name `heroku-csdk` was leftover from creating the sandbox community. This image has no association with heroku.
+    * Note: the name `heroku-csdk` was leftover from creating the sandbox community. This image has no association with heroku.
 
 ### Version 0.45.0 (`gov` module v1beta1)
 
@@ -35,7 +35,7 @@ CI community (ephemeral spin-up for automated tests):
 * http://localhost:8080/csdk-beta-ci
 * CI tests reference Docker image at https://hub.docker.com/repository/docker/mhagel1/csdk-beta
 
-How to [deploy updates](https://dashboard.heroku.com/apps/cosmos-devnet/deploy/heroku-git):
+### How to [deploy updates](https://dashboard.heroku.com/apps/cosmos-devnet/deploy/heroku-git):
 1. In terminal go to packages/chain-events/cosmos-chain-testing/v1 directory
 2. `heroku git:remote -a cosmos-devnet` (or `heroku git:remote -a cosmos-devnet-beta` for v1beta1)
     - this creates a heroku git instance for this directory, separate from the regular commonwealth git repo
