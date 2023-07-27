@@ -16,6 +16,7 @@ Sandbox community:
 
 CI community (ephemeral spin-up for automated tests):
 * http://localhost:8080/csdk-v1
+* CI tests reference Docker image at https://hub.docker.com/repository/docker/irowan/heroku-csdk
 
 ### Version 0.45.0 (`gov` module v1beta1)
 
@@ -31,6 +32,7 @@ Sandbox community:
 
 CI community (ephemeral spin-up for automated tests):
 * http://localhost:8080/csdk-beta-ci
+* CI tests reference Docker image at https://hub.docker.com/repository/docker/mhagel1/csdk-beta
 
 How to [deploy updates](https://dashboard.heroku.com/apps/cosmos-devnet/deploy/heroku-git):
 1. In terminal go to packages/chain-events/cosmos-chain-testing/v1 directory
