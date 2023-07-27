@@ -39,12 +39,12 @@ A story is not considered to be blocked unless it is marked as such. So the stat
 
 ## Fibonacci Points
 NB. Points != Time! Points are an estimate of complexity, not time. Having said that, complexity may roughly map to time, IF there are no other dependencies:
-1 point ~= 1-2 hour task (extra small t-shirt)
-2 points ~= 1/2 day task (small t-shirt) 
-3 points ~= all day task (medium t-shirt)
-5 points ~= multiple day task (large t-shirt) 
-8 points ~= 1 sprint / 1 week task (XL t-shirt) 
-13 points ~= more than a single sprint (XXL t-shirt) 
+* 1 point ~= 1-2 hour task (extra small t-shirt)
+* 2 points ~= 1/2 day task (small t-shirt) 
+* 3 points ~= all day task (medium t-shirt)
+* 5 points ~= multiple day task (large t-shirt) 
+* 8 points ~= 1 sprint / 1 week task (XL t-shirt) 
+* 13 points ~= more than a single sprint (XXL t-shirt) 
 
 ## Friday Deployments
 ### We do not deploy late on Fridays. 
