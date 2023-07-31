@@ -1,41 +1,36 @@
 # Notifications Refactor
 
-- Idea is Notification always remain functional during refactor
-- AWS is used for sending push notification in phase 1
+- The refactor aims to keep Notifications functional.
+- AWS will facilitate push notifications in the initial phase.
 
-## Refactor Suggestions
+## Refactor Proposals
 
 **Assumption:**
-- All existing tables would be there
-  - Notification
-  - NotificationRead
-  - Subscription
-  - NotificationCategory
+- Current tables, including Notification, NotificationRead, Subscription, and NotificationCategory, will remain.
 
+1. **Schema Change - NotificationRead**
+   - Remove Offset column to eliminate the bottleneck.
+   - Simplify notification insertion.
+   - Existing or new tests should confirm existing functionality.
+   - Performance testing for viewSubscription/viewNotification will measure the performance impact of column removal.
 
-1. **Remove Offset column - NotificationRead**
-   - this is a real source of bottleneck 
-   - it will simplify insert notification
-   - Reuse existing or new test to verify existing functionality
-   - Performance test viewSubscription/viewNotification to assess impact on performance from removing this column
+2. **New Subscription Manager**
+   - Relocate Subscription Management Logic to a new manager.
+   - Introduce named queries.
+   - Refactor request handler to call the subscription manager instead of implementing inline subscription changes.
 
-1. **Subscriptions**
-   - Abstract Subscription Management Logic to new manager
-   - introduce named queries, 
-   - and refactor current request handler to call subscription manager instead of inline subscription changes
-
-1. **EmitNotification**
- - EmitNotification - is called at end of request handler asynchronously without await to let it process in background
- - Current Responsibility
-    - CreateNotification
-    - CreateNotificationPerUser
-    - Send Emails, Send Websocket
-  - New Responsibility
-    - CreateNotification - Post message to RabbitMQ
-    - New Subscription will make DB call to CreateNotificationPerUser after listing users
-    - Post single message to RabbitMQ to be consumed by three or more workers
-    - All workers will pull out Notification generate per user from Database
-       - Enrich notification with thread/comment body & title
-       - Email Worker - Send Email - use email
-       - Websocket Main server - read back by main server to push in-app notifications to online users
-       - Push Notification Worker - Post enrich message to SNS - use AWS topic ARN to post message
+3. **Broken Down EmitNotification**
+ - EmitNotification to be called asynchronously post request handler for background processing.
+ - Existing Tasks:
+    - Notification creation.
+    - Per-user notification creation.
+    - Email and websocket dispatch.
+  - Refactored Tasks:
+    - Notification creation now posts message to RabbitMQ.
+    - New subscription manager described above will lead to per-user notification creation following user listing.
+    - Single message posted to RabbitMQ for consumption by multiple workers.
+    - All workers extract per-user notification from the database.
+       - Notification enhancement with thread/comment details.
+       - Email Worker - dispatches emails.
+       - Websocket Main server - retrieves notifications for in-app delivery to online users.
+       - Push Notification Worker - posts enriched message to SNS using AWS topic ARN.
