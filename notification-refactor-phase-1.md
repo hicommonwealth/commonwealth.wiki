@@ -6,25 +6,25 @@
 
 ## Refactor Suggestions
 
-Assumption:
+**Assumption:**
 - All existing tables would be there
   - Notification
   - NotificationRead
   - Subscription
   - NotificationCategory
 
-- Remove Offset column - NotificationRead
+**- Remove Offset column - NotificationRead**
   - this is a real source of bottleneck 
   - it will simplify insert notification
   - Reuse existing or new test to verify existing functionality
   - Performance test viewSubscription/viewNotification to assess impact on performance from removing this column
 
-- Subscriptions
+**- Subscriptions**
    - Abstract Subscription Management Logic to new manager
    - introduce named queries, 
    - and refactor current request handler to call subscription manager instead of inline subscription changes
 
-- EmitNotification
+**- EmitNotification**
  - EmitNotification - is called at end of request handler asynchronously without await to let it process in background
  - Current Responsibility
    - CreateNotification
