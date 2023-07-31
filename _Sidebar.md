@@ -29,7 +29,7 @@
   - [Setup snapshot space](Setup-snapshot-space)
 
 **Refactor**
-  - Notification Refactor - Phase 1
+  - [Notification Refactor Phase 1](notification-refactor-phase1)
 
 **Current Roadmap**
 - [All Milestones](milestones)
