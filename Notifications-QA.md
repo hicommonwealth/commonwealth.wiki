@@ -1,0 +1,95 @@
+# Prerequisites
+- Be logged in on a new account with MetaMask that has no pre-existing joined communities.
+- Should have the `Networks` tab of Chrome Deve Tools open at all times.
+
+# Chain Event Notifications and Subscriptions
+## Subscriptions
+1. Navigate to your [notifications settings page][2]. 
+    - Assuming you haven't joined any communities, the `Chain Eventss` section will be empty.
+2. Join one of these communities (pick one you haven't joined before): osmosis, dydx, tribe, aave, moola-market, impactmarket, autonomies-testnet-dao.
+3. Navigate back to your [notifications settings page][2].
+    - The community you just joined should appear under the `Chain Events` section.
+    - The subscription toggle for that community should be set to "off".
+4. Click the toggle to enable chain-event subscription for the community you just joined. Note that if the subscription reorders itself it is [known bug #4650][https://github.com/hicommonwealth/commonwealth/issues/4650]
+    - The network tab should show a single new succesful request to `/createSubscription`
+    - The console tab should show a single log: `Adding Websocket subscriptions for: ['tribe']`
+5. Click the toggle again.
+    - The network tab should show a single new succesful request to `/disableSubscription`
+    - The console tab should show a single log: `Deleting Websocket subscriptions for: ['tribe']`
+5. Click the toggle again.
+    - The network tab should show a single new succesful request to `/enableSubscription`
+    - The console tab should show a single log: `Adding Websocket subscriptions for: ['tribe']`
+
+## Notifications
+
+# Discussions Notifications and Subscriptions
+## Subscriptions
+### New Threads
+1. Navigate to any community's discussion page that you have not yet subscribed to e.g. [https://commonwealth.im/ethereum/discussions][1]
+    - Ensure that the Notifications button in the sidebar (shown in the image below) shows `Notifications Off`
+3. Click on the button to turn on Notifications.
+    - The button should be filled with the color blue and display `Notifications On` like in the image below
+    - ![Screenshot from 2023-08-01 16-07-15](https://github.com/hicommonwealth/commonwealth/assets/62490329/d139b61a-dcc8-4175-bd39-5e9073c900c1)
+    - The networks tab should show a single new request to `/createSubscription` which returned the new subscription
+4. Navigate to your notification settings page i.e. [https://commonwealth.im/notification-settings][2]
+    - A new row for the community you subscribed to should be present. 
+    - When clicking the drop-down a single sub-row should appear showing the new threads subscription.
+    - ![Screenshot from 2023-08-01 16-35-33](https://github.com/hicommonwealth/commonwealth/assets/62490329/42f79033-b160-4fa1-92ed-b9044fe0fc24)
+5. Navigate back to the discussion page by hitting the back button.
+    - The notifications button should still display `Notifications On`.
+6. Click the notifications button again to delete the subscription.
+    - The networks tab should show a single successful route call to `/deleteSubscription`
+7. Navigate to your notification settings again.
+    - The row for the community you interacted with should no longer be listed under `Discussion`
+
+### New Comments and New Reactions
+**Another User's Thread**
+1. Navigate to another user's thread e.g. [https://commonwealth.im/ethereum/discussion/12197-httpscommonwealthimethereumnewdiscussion][3]
+2. Click on the subscribe bell icon directly underneath the thread body.
+    - The icon should switch to a bell with a line through it and it should say `unsubscribe`
+    - The network tab should display 2 new successful route calls both to `/createSubscription`. One should have `new-reaction` category and the other `new-comment-creation`
+3. Refresh the page to bypass known [issue #4647][4]
+4. Navigate to the notifications settings page
+    - A new row for the community you subscribed to should be present.
+    - When clicking the drop-down for that community, 2 rows should appear. One row should be for new comments and one for new reactions on the thread. Ensure that the thread title matches the thread you subscribed to.
+5. Click the back button to return to the thread page.
+6. Click the `unsubscribe` button.
+    - The button should switch back to `subscribe`
+    - The networks tab should show a single successful route call to `/disableSubscriptions`
+7. Navigate once again to the notifications settings page
+    - The 2 subscription rows should still exist but the toggle for the community subscription row should be disabled.
+8. Navigate back to the thread page.
+9. Click the subscribe button again.
+    - The button should switch back to `unsubscribe`
+    - The networks tab should show a single successful route call to `/enableSubscriptions`
+10. Navigate to the notifications settings page
+11. Click the 3 dots next to the reactions subscription on the relevant thread/community and then click `unsubscribe`.
+    - The reactions subscription on the relevant thread should disappear.
+    - The networks tab should show a single successful request to `/deleteSubscription`
+12. Navigate back to the thread page.
+    - The subscription button should show `subscribe` not `unsubscribe`
+13. Click the `subscribe` button
+    - The button should switch to `unsubscribe`
+    - The networks tab should show 2 new requests. One of the requests should be to `/createSubscription` and the body should contain `category: new-reaction`. The other request should be to `/enableSubscriptions` and the body should contain a single subscription id.
+
+**Your Thread**
+1. Navigate to any EVM community you have never interacted with.
+2. Create a thread on the General topic.
+3. Refresh the page to bypass known [issue #4647][4]
+    - The `subscribe` button under the thread body should now display `unsubscribe`
+4. Navigate the settings page.
+    - A new row should exist under `Discussion` that is associated to the community in which you created the thread.
+    - When clicking the drop-down for that community, 2 rows should appear. One row should be for new comments and one for new reactions on the thread you just created. 
+5. Run through steps 5-13 of QAing another user's thread subscriptions above.
+
+**Your Comment**
+1. Navigate to any EVM community you have never interacted with.
+2. Create a comment on a thread that is not yours
+3. 
+
+# Snapshot Notifications and Subscriptions
+
+[1]: https://commonwealth.im/ethereum/discussions
+[2]: https://commonwealth.im/notification-settings
+[3]: https://commonwealth.im/ethereum/discussion/12197-httpscommonwealthimethereumnewdiscussion
+[4]: https://github.com/hicommonwealth/commonwealth/issues/4647
