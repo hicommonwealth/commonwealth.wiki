@@ -93,10 +93,12 @@ WIP
 5. Repeat for the sub-comment subscription.
 6. Navigate back to the comment you created. Due to [known issue #4659][8] you cannot resubscribe now that the subscriptions are deleted.
 
-**Your mentions**
+### New Mention
+
 Due to [known bug #4657][9] you cannot manage your mention subscription from the notification settings page.
 
-**You collaboration**
+### New Collaboration
+
 Due to [known bug #4657][9] you cannot manage your collaboration subscription from the notification settings page.
 
 ## Notifications
