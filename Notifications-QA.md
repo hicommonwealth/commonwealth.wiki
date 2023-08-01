@@ -2,10 +2,10 @@
 - Be logged in on a new account with MetaMask that has no pre-existing joined communities.
 - Should have the `Networks` tab of Chrome Deve Tools open at all times.
 
-# Chain Event Notifications and Subscriptions
+# Chain Event
 ## Subscriptions
 1. Navigate to your [notifications settings page][2]. 
-    - Assuming you haven't joined any communities, the `Chain Eventss` section will be empty.
+    - Assuming you haven't joined any communities, the `Chain Events` section will be empty.
 2. Join one of these communities (pick one you haven't joined before): osmosis, dydx, tribe, aave, moola-market, impactmarket, autonomies-testnet-dao.
 3. Navigate back to your [notifications settings page][2].
     - The community you just joined should appear under the `Chain Events` section.
@@ -23,19 +23,17 @@
 ## Notifications
 WIP
 
-# Discussions Notifications and Subscriptions
+# Discussion
 ## Subscriptions
 ### New Threads
 1. Navigate to any community's discussion page that you have not yet subscribed to e.g. [https://commonwealth.im/ethereum/discussions][1]
     - Ensure that the Notifications button in the sidebar (shown in the image below) shows `Notifications Off`
 3. Click on the button to turn on Notifications.
     - The button should be filled with the color blue and display `Notifications On` like in the image below
-    - ![Screenshot from 2023-08-01 16-07-15](https://github.com/hicommonwealth/commonwealth/assets/62490329/d139b61a-dcc8-4175-bd39-5e9073c900c1)
     - The networks tab should show a single new request to `/createSubscription` which returned the new subscription
 4. Navigate to your notification settings page i.e. [https://commonwealth.im/notification-settings][2]
     - A new row for the community you subscribed to should be present. 
     - When clicking the drop-down a single sub-row should appear showing the new threads subscription.
-    - ![Screenshot from 2023-08-01 16-35-33](https://github.com/hicommonwealth/commonwealth/assets/62490329/42f79033-b160-4fa1-92ed-b9044fe0fc24)
 5. Navigate back to the discussion page by hitting the back button.
     - The notifications button should still display `Notifications On`.
 6. Click the notifications button again to delete the subscription.
@@ -89,13 +87,22 @@ WIP
 3. Nativate to your notifications settings page.
     - A new row should exist under `Discussion` that is associated with the community in which you created the comment.
     - When clicking the drop-down for that community, 2 rows should appear. One row should be for new comments and one for new reactions on the comment you just created.
-4. Run through steps 5-13 of QAing another user's thread subscriptions above.
+4. Click on the 3 dots next to the reaction subscription for the comment you created and click `unsubscribe`.
+    - The row should disappear.
+    - The network tab should show a single new successful request to `/deleteSubscription`
+5. Repeat for the sub-comment subscription.
+6. Navigate back to the comment you created. Due to [known issue #4659][8] you cannot resubscribe now that the subscriptions are deleted.
+
+**Your mentions**
+Due to [known bug #4657][9] you cannot manage your mention subscription from the notification settings page.
+
+**You collaboration**
+Due to [known bug #4657][9] you cannot manage your collaboration subscription from the notification settings page.
 
 ## Notifications
 WIP
 
-
-# Snapshot Notifications and Subscriptions
+# Snapshot
 ## Subscriptions
 1. Navigate to the snapshot page of a community that has an associated snapshot space like dYdX i.e. [https://commonwealth.im/dydx/snapshot/dydxgov.eth][6]
 2. Click on the `Subscribe to Notifications` button.
@@ -106,6 +113,9 @@ WIP
     - The button should switch back to `Subscribe to Notifications`.
     - The network tab should show a single new successful request to `/deleteSubscriptions`
 
+## Notifications
+WIP
+
 
 
 [1]: https://commonwealth.im/ethereum/discussions
@@ -115,3 +125,5 @@ WIP
 [5]: https://github.com/hicommonwealth/commonwealth/issues/4650
 [6]: https://commonwealth.im/dydx/snapshot/dydxgov.eth
 [7]: https://github.com/hicommonwealth/commonwealth/issues/4658
+[8]: https://github.com/hicommonwealth/commonwealth/issues/4659
+[9]: https://github.com/hicommonwealth/commonwealth/issues/4657
