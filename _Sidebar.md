@@ -82,7 +82,7 @@
   - [FAQ](RabbitMQ-FAQ)
 
 **Notifications**
-  - [QA](Notifications-QA]
+  - [QA](Notifications-QA)
 
 **Pattern Library &etc**
 - [Bouncing in Pure React](bounceybouncey)
