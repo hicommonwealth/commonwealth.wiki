@@ -98,10 +98,13 @@ WIP
 # Snapshot Notifications and Subscriptions
 ## Subscriptions
 1. Navigate to the snapshot page of a community that has an associated snapshot space like dYdX i.e. [https://commonwealth.im/dydx/snapshot/dydxgov.eth][6]
-2. Click on `Create Snapshot Subscription`.
+2. Click on the `Subscribe to Notifications` button.
     - The network tab should show a single new successful request to `/createSubscription` where the payload contains the `snapshot_id`.
     - The button should switch to `Remove Subscription`
-3. Navigate to your notification settings page. A [known bug #4658][7] is the subscriptions don't show up on this page.
+3. Navigate to your notification settings page. According to [known bug #4658][7] the subscriptions don't show up on this page.
+4. Navigate back to the snapshot page and click on `unsubscribe`
+    - The button should switch back to `Subscribe to Notifications`.
+    - The network tab should show a single new successful request to `/deleteSubscriptions`
 
 
 
