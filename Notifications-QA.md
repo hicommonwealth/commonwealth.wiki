@@ -10,7 +10,7 @@
 3. Navigate back to your [notifications settings page][2].
     - The community you just joined should appear under the `Chain Events` section.
     - The subscription toggle for that community should be set to "off".
-4. Click the toggle to enable chain-event subscription for the community you just joined. Note that if the subscription reorders itself it is [known bug #4650][https://github.com/hicommonwealth/commonwealth/issues/4650]
+4. Click the toggle to enable chain-event subscription for the community you just joined. Note that if the subscription reorders itself it is [known bug #4650][5]
     - The network tab should show a single new succesful request to `/createSubscription`
     - The console tab should show a single log: `Adding Websocket subscriptions for: ['tribe']`
 5. Click the toggle again.
@@ -21,6 +21,7 @@
     - The console tab should show a single log: `Adding Websocket subscriptions for: ['tribe']`
 
 ## Notifications
+WIP
 
 # Discussions Notifications and Subscriptions
 ## Subscriptions
@@ -78,18 +79,36 @@
 3. Refresh the page to bypass known [issue #4647][4]
     - The `subscribe` button under the thread body should now display `unsubscribe`
 4. Navigate the settings page.
-    - A new row should exist under `Discussion` that is associated to the community in which you created the thread.
+    - A new row should exist under `Discussion` that is associated with the community in which you created the thread.
     - When clicking the drop-down for that community, 2 rows should appear. One row should be for new comments and one for new reactions on the thread you just created. 
 5. Run through steps 5-13 of QAing another user's thread subscriptions above.
 
 **Your Comment**
 1. Navigate to any EVM community you have never interacted with.
 2. Create a comment on a thread that is not yours
-3. 
+3. Nativate to your notifications settings page.
+    - A new row should exist under `Discussion` that is associated with the community in which you created the comment.
+    - When clicking the drop-down for that community, 2 rows should appear. One row should be for new comments and one for new reactions on the comment you just created.
+4. Run through steps 5-13 of QAing another user's thread subscriptions above.
+
+## Notifications
+WIP
+
 
 # Snapshot Notifications and Subscriptions
+## Subscriptions
+1. Navigate to the snapshot page of a community that has an associated snapshot space like dYdX i.e. [https://commonwealth.im/dydx/snapshot/dydxgov.eth][6]
+2. Click on `Create Snapshot Subscription`.
+    - The network tab should show a single new successful request to `/createSubscription` where the payload contains the `snapshot_id`.
+    - The button should switch to `Remove Subscription`
+3. Navigate to your notification settings page. A [known bug #4658][7] is the subscriptions don't show up on this page.
+
+
 
 [1]: https://commonwealth.im/ethereum/discussions
 [2]: https://commonwealth.im/notification-settings
 [3]: https://commonwealth.im/ethereum/discussion/12197-httpscommonwealthimethereumnewdiscussion
 [4]: https://github.com/hicommonwealth/commonwealth/issues/4647
+[5]: https://github.com/hicommonwealth/commonwealth/issues/4650
+[6]: https://commonwealth.im/dydx/snapshot/dydxgov.eth
+[7]: https://github.com/hicommonwealth/commonwealth/issues/4658
