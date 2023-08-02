@@ -6,28 +6,7 @@
 - Be logged in on 2 new accounts both with MetaMask. This is most easily done by using Chrome and Firefox with different MetaMask accounts but you can also simply logout and log back in with a different account on the same browser.
 - The account used to receive and view notifications will be called the `viewer` and the account used to produce notifications will be called the `producer`.
 
-# Chain Event
-## Subscriptions
-1. Navigate to your [notifications settings page][2]. 
-    - Assuming you haven't joined any communities, the `Chain Events` section will be empty.
-2. Join one of these communities (pick one you haven't joined before): osmosis, dydx, tribe, aave, moola-market, impactmarket, autonomies-testnet-dao.
-3. Navigate back to your [notifications settings page][2].
-    - The community you just joined should appear under the `Chain Events` section.
-    - The subscription toggle for that community should be set to "off".
-4. Click the toggle to enable chain-event subscription for the community you just joined. Note that if the subscription reorders itself it is [known bug #4650][5]
-    - The network tab should show a single new succesful request to `/createSubscription`
-    - The console tab should show a single log: `Adding Websocket subscriptions for: ['tribe']`
-5. Click the toggle again.
-    - The network tab should show a single new succesful request to `/disableSubscription`
-    - The console tab should show a single log: `Deleting Websocket subscriptions for: ['tribe']`
-5. Click the toggle again.
-    - The network tab should show a single new succesful request to `/enableSubscription`
-    - The console tab should show a single log: `Adding Websocket subscriptions for: ['tribe']`
-
-## Notifications
-Cannot QA chain-event notifications until [#4667][10] is completed.
-
-# Discussion
+# Forum
 ## Subscriptions
 ### New Threads
 1. Navigate to any community's discussion page that you have not yet subscribed to e.g. [https://commonwealth.im/ethereum/discussions][1]
@@ -165,6 +144,28 @@ This section picks up exactly where the previous New Mention section left off (f
 
 ## Notifications
 Cannot QA Snapshot notifications until [#4667][10] is completed.
+
+# Chain Event
+## Subscriptions
+1. Navigate to your [notifications settings page][2]. 
+    - Assuming you haven't joined any communities, the `Chain Events` section will be empty.
+2. Join one of these communities (pick one you haven't joined before): osmosis, dydx, tribe, aave, moola-market, impactmarket, autonomies-testnet-dao.
+3. Navigate back to your [notifications settings page][2].
+    - The community you just joined should appear under the `Chain Events` section.
+    - The subscription toggle for that community should be set to "off".
+4. Click the toggle to enable chain-event subscription for the community you just joined. Note that if the subscription reorders itself it is [known bug #4650][5]
+    - The network tab should show a single new succesful request to `/createSubscription`
+    - The console tab should show a single log: `Adding Websocket subscriptions for: ['tribe']`
+5. Click the toggle again.
+    - The network tab should show a single new succesful request to `/disableSubscription`
+    - The console tab should show a single log: `Deleting Websocket subscriptions for: ['tribe']`
+5. Click the toggle again.
+    - The network tab should show a single new succesful request to `/enableSubscription`
+    - The console tab should show a single log: `Adding Websocket subscriptions for: ['tribe']`
+
+## Notifications
+Cannot QA chain-event notifications until [#4667][10] is completed.
+
 
 
 
