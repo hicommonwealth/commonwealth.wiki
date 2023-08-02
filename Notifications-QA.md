@@ -1,6 +1,10 @@
 # Prerequisites
+## Subscriptions
 - Be logged in on a new account with MetaMask that has no pre-existing joined communities.
-- Should have the `Networks` tab of Chrome Deve Tools open at all times.
+- Should have the `Networks` tab of Chrome Dev Tools open.
+## Notifications
+- Be logged in on 2 new accounts both with MetaMask. This is most easily done by using Chrome and Firefox with different MetaMask accounts but you can also simply logout and log back in with a different account on the same browser.
+- The account used to receive and view notifications will be called the `viewer` and the account used to produce notifications will be called the `producer`.
 
 # Chain Event
 ## Subscriptions
@@ -21,7 +25,7 @@
     - The console tab should show a single log: `Adding Websocket subscriptions for: ['tribe']`
 
 ## Notifications
-WIP
+Cannot QA chain-event notifications until [#4667][10] is completed.
 
 # Discussion
 ## Subscriptions
@@ -102,7 +106,33 @@ Due to [known bug #4657][9] you cannot manage your mention subscription from the
 Due to [known bug #4657][9] you cannot manage your collaboration subscription from the notification settings page.
 
 ## Notifications
-WIP
+### New Threads
+1. With your viewer account navigate to any MetaMask-compatible community (preferably an unpopular one since notifications will be emitted faster e.g. alex-test-2). If you have not yet joined this community, join it now.
+2. Subscribe to new thread notifications using the viewer account by clicking the large `Notifications Off/On` button in the sidebar.
+3. With your producer account navigate to the same community (join it if you haven't already) and create a thread in the 'General' topic.
+4. On your viewer account, refresh the page.
+    - Refresh until you see the notification appear in your notification drop-down. This may take up to 5 minutes depending on the community you chose.
+5. Once the notification appears, click on it
+    - You should be taken to the thread page of the thread you just created from the producer.
+
+### New Comments
+This section picks up exactly where the previous New Threads section left off (from the viewer account on the threads page).
+1. With your viewer account subscribe to comments and reactions on the thread using the `subscribe` button below the thread body.
+2. From your producer account, create a comment on the thread you created.
+3. With your viewer account navigate away from the thread (to anywhere e.g. community landing page).
+4. On your viewer account refresh the page (again, may need to refresh multiple times after waiting for some time).
+    - You should see the new comment notification appear in your notification drop-down.
+5. Using your viewer account click on the notification.
+    - You should be taken to the comment on the thread you created with your producer account.
+
+### New Reactions
+This section picks up exactly where the previous New Comments section left off (from the comment on the threads page).
+1. On your viewer account navigate back to the community discussion page.
+2. On your producer account upvote your own thread.
+3. On your viewer account, refresh the page (again, may need to refresh multiple times after waiting for some time).
+    - You should the new reaction notification appear in the notification drop-down
+4. Using your viewer account click on the notification.
+    - You should be taken to the thread you created with your producer account.
 
 # Snapshot
 ## Subscriptions
@@ -116,7 +146,7 @@ WIP
     - The network tab should show a single new successful request to `/deleteSubscriptions`
 
 ## Notifications
-WIP
+Cannot QA Snapshot notifications until [#4667][10] is completed.
 
 
 
@@ -129,3 +159,4 @@ WIP
 [7]: https://github.com/hicommonwealth/commonwealth/issues/4658
 [8]: https://github.com/hicommonwealth/commonwealth/issues/4659
 [9]: https://github.com/hicommonwealth/commonwealth/issues/4657
+[10]: https://github.com/hicommonwealth/commonwealth/issues/4667
