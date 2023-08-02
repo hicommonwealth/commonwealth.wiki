@@ -134,6 +134,15 @@ This section picks up exactly where the previous New Comments section left off (
 4. Using your viewer account click on the notification.
     - You should be taken to the thread you created with your producer account.
 
+### New Mention
+This section picks up exactly where the previous New Reactions section left off (from the threads page).
+1. With your viewer account, navigate back to the community discussion page.
+2. With your producer account, create a new comment and this time tag your viewer account.
+
+### New Collaboration
+This section picks up exactly where the previous New Comments section left off (from the comment on the threads page).
+
+
 # Snapshot
 ## Subscriptions
 1. Navigate to the snapshot page of a community that has an associated snapshot space like dYdX i.e. [https://commonwealth.im/dydx/snapshot/dydxgov.eth][6]
