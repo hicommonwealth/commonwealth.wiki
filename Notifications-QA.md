@@ -130,7 +130,7 @@ This section picks up exactly where the previous New Comments section left off (
 1. On your viewer account navigate back to the community discussion page.
 2. On your producer account upvote your own thread.
 3. On your viewer account, refresh the page (again, may need to refresh multiple times after waiting for some time).
-    - You should the new reaction notification appear in the notification drop-down
+    - You should see the new reaction notification appear in the notification drop-down
 4. Using your viewer account click on the notification.
     - You should be taken to the thread you created with your producer account.
 
@@ -138,10 +138,19 @@ This section picks up exactly where the previous New Comments section left off (
 This section picks up exactly where the previous New Reactions section left off (from the threads page).
 1. With your viewer account, navigate back to the community discussion page.
 2. With your producer account, create a new comment and this time tag your viewer account.
+3. With your viewer account, refresh the page.
+    - You should see the new mention notification appear in the notification drop-down
+4. Using your viewer account click on the notification.
+    - You should be taken to the comment you are tagged in.
 
 ### New Collaboration
-This section picks up exactly where the previous New Comments section left off (from the comment on the threads page).
-
+This section picks up exactly where the previous New Mention section left off (from the threads page).
+1. With your viewer account, navigate back to the community discussion page.
+2. With your producer account, add the viewer account as a collaborator on the thread you created.
+3. With your viewer account, refresh the page.
+    - You should see the new collaboration notification appear in the notification drop-down
+4. Using your viewer account click on the notification.
+    - You should be taken to the thread that you are now a collaborator of.
 
 # Snapshot
 ## Subscriptions
