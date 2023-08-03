@@ -115,6 +115,7 @@ This section picks up exactly where the previous New Comments section left off (
 
 ### New Mention
 **Currently not working due to [known bug #4690][11]**
+
 This section picks up exactly where the previous New Reactions section left off (from the threads page).
 1. With your viewer account, unsubscribe from the thread.
 2. With your viewer account, navigate back to the community discussion page.
