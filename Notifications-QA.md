@@ -114,6 +114,7 @@ This section picks up exactly where the previous New Comments section left off (
     - You should be taken to the thread you created with your producer account.
 
 ### New Mention
+**Currently not working due to [known bug #4690][11]**
 This section picks up exactly where the previous New Reactions section left off (from the threads page).
 1. With your viewer account, unsubscribe from the thread.
 2. With your viewer account, navigate back to the community discussion page.
@@ -180,3 +181,4 @@ Cannot QA chain-event notifications until [#4667][10] is completed.
 [8]: https://github.com/hicommonwealth/commonwealth/issues/4659
 [9]: https://github.com/hicommonwealth/commonwealth/issues/4657
 [10]: https://github.com/hicommonwealth/commonwealth/issues/4667
+[11]: https://github.com/hicommonwealth/commonwealth/issues/4690
