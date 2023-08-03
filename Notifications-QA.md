@@ -115,11 +115,12 @@ This section picks up exactly where the previous New Comments section left off (
 
 ### New Mention
 This section picks up exactly where the previous New Reactions section left off (from the threads page).
-1. With your viewer account, navigate back to the community discussion page.
-2. With your producer account, create a new comment and this time tag your viewer account.
-3. With your viewer account, refresh the page.
+1. With your viewer account, unsubscribe from the thread.
+2. With your viewer account, navigate back to the community discussion page.
+3. With your producer account, create a new comment and this time tag your viewer account.
+4. With your viewer account, refresh the page.
     - You should see the new mention notification appear in the notification drop-down
-4. Using your viewer account click on the notification.
+5. Using your viewer account click on the notification.
     - You should be taken to the comment you are tagged in.
 
 ### New Collaboration
