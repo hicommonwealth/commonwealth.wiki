@@ -83,7 +83,6 @@
 
 **Notifications**
   - [QA](Notifications-QA)
-  - [Subscription Constraints](Subscription-Constraints)
 
 **Pattern Library &etc**
 - [Bouncing in Pure React](bounceybouncey)
