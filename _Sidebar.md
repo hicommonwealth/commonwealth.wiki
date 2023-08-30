@@ -27,6 +27,7 @@
   - [Notifications](notifications)
   - [Setup ENS](Setup-ENS)
   - [Setup snapshot space](Setup-snapshot-space)
+  - [Background Scheduler](Background-scheduler)
 
 **Refactor**
   - [Notification Refactor Phase 1](notification-refactor-phase-1)
