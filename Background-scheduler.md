@@ -37,9 +37,7 @@ if (!module.parent) {
   recomputeCounts()
     .then(() => {
       console.log('recompute job completed successfully');
-      if(!module.parent) {
-        process.exit(0);
-      }
+      process.exit(0);
     })
     .catch((err) => {
       console.log('recompute job exit with error');
