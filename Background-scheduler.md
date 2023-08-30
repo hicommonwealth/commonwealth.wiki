@@ -13,10 +13,14 @@
   psql $DATABASE_URL -c "SELECT * FROM \"Threads\" LIMIT 1"
   ```
 
+![image](https://github.com/hicommonwealth/commonwealth/assets/4791635/f6ca8c80-b73e-4b19-87a0-02ce98030841)
+
+
 ### Best Practice
 - **Script Exit**: Ensure scripts terminate correctly in both successful and error scenarios.
 - **Error Handling**: In case of errors, utilize `process.exit(non-zero code)` to exit the script.
 - **Logging**: Implement console logs at the beginning and end of the script. Also, log the duration it took for the script to execute.
+- **Testing**: It's recommended to test on the Heroku Scheduler in the development environment before deploying to production.
 
 ### Debugging
 - **Console Logs**: Use console logs for initial debugging during trial runs.
@@ -28,13 +32,9 @@
 
 ![image](https://github.com/hicommonwealth/commonwealth/assets/4791635/a372876a-0f79-45b6-8828-557245f3a25c)
 
-
 ### Scheduling Options
 - **Frequency**: Options include every 10 minutes, hourly, or daily.
   ![Scheduling UI](https://github.com/hicommonwealth/commonwealth/assets/4791635/492ef824-c5df-4389-bd9b-aa32db048608)
-
-### Testing
-- It's recommended to test on the Heroku Scheduler in the development environment before deploying to production.
 
 ### Deployment
 - **UI Dependency**: Jobs can only be added through the UI.
@@ -43,6 +43,18 @@
   yarn --cwd packages/commonwealth recompute-counts
   ```
 
+## Scheduling externally vs in-memory
+In general, scheduling externally is better than using javascript `settimeout`
+
+ `settimeout`
+- it can be unreliable, especially during server restarts. 
+- Coordinating tasks across multiple servers using locks in Redis can be complex.
+- In-house solutions for in-memory scheduling lack maturity in terms of how to time jobs across multiple server and lacks visibility.
+
+`scheduling externally` 
+- Operates on a separate dyno, ensuring the main server's compute resources are not utilized.
+- Offers superior scheduling capabilities.
+- Provides a dashboard to monitor all scheduled jobs and their last execution times.
 
 ## Cron To Go: An Alternative
 https://devcenter.heroku.com/articles/crontogo
