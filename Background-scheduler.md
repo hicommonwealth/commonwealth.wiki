@@ -1,14 +1,33 @@
 # Background Scheduler Overview
 
 ## Heroku Scheduler
-https://devcenter.heroku.com/articles/scheduler
 
 ### Overview
 - **Cost**: Free for experimentation on the development environment.
-- **Dynos**: Utilizes [one-off dynos](https://devcenter.heroku.com/articles/one-off-dynos) similar to the `heroku run` command for job execution.
-- **Environment**: All app environment variables, such as DATABASE_URL, are accessible.
-- **Entry Point**: After installation, the entry point of the dyno is the user's script.
-- **Integration with Datadog**: One-off dynos might not register correctly with Datadog, but this can be verified.
+- **Dynos**: Uses [one-off dynos](https://devcenter.heroku.com/articles/one-off-dynos) akin to the `heroku run` command for executing jobs.
+- **Environment**: All app environment variables, including DATABASE_URL, are readily available.
+- **Entry Point**: Post-installation, the user's script serves as the dyno's entry point.
+- **Integration with Datadog**: There's a possibility that one-off dynos may not integrate seamlessly with Datadog. However, this can be confirmed upon testing.
+- **Commandline**: Tools like psql, yarn, and others are accessible via the command line. This flexibility allows for the scheduling of raw commands. For instance:
+  ```bash
+  psql $DATABASE_URL -c "SELECT * FROM \"Threads\" LIMIT 1"
+  ```
+
+### Best Practice
+- **Script Exit**: Ensure scripts terminate correctly in both successful and error scenarios.
+- **Error Handling**: In case of errors, utilize `process.exit(non-zero code)` to exit the script.
+- **Logging**: Implement console logs at the beginning and end of the script. Also, log the duration it took for the script to execute.
+
+### Debugging
+- **Console Logs**: Use console logs for initial debugging during trial runs.
+- **Streaming Logs**: To monitor logs in real-time, stream them to your local machine using the following commands:
+  ```bash
+  heroku logs -a commonwealth-frick -t
+  heroku logs -a commonwealth-frick -t | grep "app\[scheduler"
+  ```
+
+![image](https://github.com/hicommonwealth/commonwealth/assets/4791635/a372876a-0f79-45b6-8828-557245f3a25c)
+
 
 ### Scheduling Options
 - **Frequency**: Options include every 10 minutes, hourly, or daily.
@@ -23,6 +42,7 @@ https://devcenter.heroku.com/articles/scheduler
   ```
   yarn --cwd packages/commonwealth recompute-counts
   ```
+
 
 ## Cron To Go: An Alternative
 https://devcenter.heroku.com/articles/crontogo
